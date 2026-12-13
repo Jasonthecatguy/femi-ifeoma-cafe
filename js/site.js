@@ -1,7 +1,7 @@
 /* Fémi & Ifẹọma Cat Café: shared settings for every page (and the admin page) */
 
 /* ── Paste your Google Apps Script web app URL here (ends in /exec) ── */
-const BOOKING_API = "";
+const BOOKING_API = "https://script.google.com/macros/s/AKfycbznGIIicpsqq5L9G8vx0fz9DZ5N7tSYLvudn8L67hVV_i_OOpeiq9VgtPyLB2-evKrS/exec";
 /* ──────────────────────────────────────────────────────────────────── */
 
 const CAFE_WA = "2349119092562";
