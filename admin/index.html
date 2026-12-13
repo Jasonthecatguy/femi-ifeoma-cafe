@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Fémi &amp; Ifẹọma Cat Café</title>
+<link rel="icon" type="image/png" href="/img/logo_orange.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@800;900&family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#FFF0E9;--pe:#FFE1D4;--card:#fff;--ink:#0C0C0C;--soft:#5E5550;--mute:#8A807A;--gr:#3E6C61;--mi:#CCFCEE;--or:#F85E28;--ord:#D9481A;--line:rgba(12,12,12,.1);--grid:rgba(12,12,12,.07)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Inter Tight','Helvetica Neue',Arial,sans-serif}
+h1,h2,h3{margin:0;font-family:Grandstander,'Arial Rounded MT Bold',sans-serif;font-weight:900;letter-spacing:-.01em;line-height:1.05}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:#fff;font-weight:800;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.or{background:var(--or);color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login form{background:#fff;border:2.5px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);padding:32px 28px;width:min(400px,100%);display:grid;gap:14px}
+.login img{height:64px;width:auto;justify-self:start}
+.login input{min-height:48px;border:2px solid var(--ink);border-radius:14px;padding:0 14px;font-size:16px}
+.err{color:var(--ord);font-weight:700;font-size:14px;margin:0}
+.err:empty{display:none}
+/* top */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,240,233,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
+.top img{height:38px;width:auto}
+.top .t{font:900 20px Grandstander,sans-serif}
+@media(max-width:600px){.top{position:static}.upd{display:none}.top .btn{min-height:36px;padding:0 12px;font-size:14px}}
+.top .sp{flex:1}
+.upd{font-size:13px;color:var(--soft)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:18px 0 4px}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:8px 14px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+main{padding-bottom:60px;transition:opacity .2s}
+main.loading{opacity:.55}
+.grid{display:grid;gap:16px;margin-top:16px}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.kpis{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:18px 20px}
+.kpi .lab{font-size:13px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.06em;display:flex;gap:8px;align-items:center}
+.kpi .val{font:900 34px/1.05 Grandstander,sans-serif;margin:10px 0 6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .sub{font-size:13px;color:var(--soft)}
+.badge{font:800 11px/1 'Inter Tight',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:999px;background:var(--mi);color:var(--gr)}
+.badge.warn{background:var(--pe);color:var(--ord)}
+.two{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.card h2{font-size:24px}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.chead input[type=date]{min-height:40px;border:2px solid var(--ink);border-radius:12px;padding:0 10px;background:#fff}
+.note{font-size:13px;color:var(--soft);margin:0}
+/* charts */
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .ax{font:500 11px 'Inter Tight',sans-serif;fill:var(--mute)}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.12);border-radius:10px;padding:8px 10px;font-size:13px;white-space:nowrap;transform:translate(-50%,-100%);opacity:0;transition:opacity .1s}
+.tip b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.tip span{color:var(--soft)}
+.hbar{display:grid;grid-template-columns:90px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.hbar .tr{height:14px;background:var(--grid);border-radius:4px;overflow:hidden}
+.hbar .fl{height:100%;background:var(--ord);border-radius:0 4px 4px 0}
+.hbar .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+/* slots */
+.slots{display:grid;gap:6px}
+.slot{display:grid;grid-template-columns:62px minmax(0,1fr) 58px;gap:10px;align-items:center;font-size:14px;cursor:default}
+.slot .tr{height:22px;background:var(--grid);border-radius:4px;overflow:hidden;position:relative}
+.slot .fl{height:100%;background:var(--gr);border-radius:0 4px 4px 0}
+.slot.full .fl{background:var(--ord)}
+.slot .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.guests{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;max-height:420px;overflow:auto}
+.guests li{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:2px}
+.guests .r1{display:flex;justify-content:space-between;gap:8px;font-weight:800}
+.guests .r2{font-size:13px;color:var(--soft)}
+/* table */
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools input,.tools select{min-height:40px;border:2px solid var(--ink);border-radius:12px;padding:0 12px;background:#fff}
+.tablewrap{overflow-x:auto;margin:0 -20px;padding:0 20px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);padding:10px 8px;border-bottom:2px solid var(--ink);white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.past td{color:var(--mute)}
+.st{font:800 11px/1 'Inter Tight',sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:5px 8px;border-radius:999px;white-space:nowrap;display:inline-flex;gap:4px;align-items:center}
+.st.paid{background:var(--mi);color:var(--gr)}
+.st.pending{background:#FFF4C2;color:#7A5A00}
+.st.unpaid,.st.expired{background:#EEE;color:#666}
+.st.check{background:var(--pe);color:var(--ord)}
+.wa{color:var(--gr);font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--gr);white-space:nowrap}
+.empty{color:var(--soft);padding:16px 0}
+.more{margin-top:12px}
+</style>
+</head>
+<body>
+<!-- The booking URL is set once, in /js/site.js -->
+<script src="/js/site.js"></script>
+
+<section class="login" id="login">
+  <form id="lform">
+    <img src="/img/logo_orange.png" alt="Fémi &amp; Ifẹọma Cat Café">
+    <h1>Admin</h1>
+    <label for="pw" class="note">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <p class="err" id="lerr" role="alert"></p>
+    <button class="btn or" type="submit" id="lgo">Sign in</button>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="top"><div class="wrap">
+    <img src="/img/logo_orange.png" alt=""><span class="t">Admin</span>
+    <span class="sp"></span>
+    <span class="upd" id="upd"></span>
+    <button class="btn" id="refresh" type="button">↻ Refresh</button>
+    <button class="btn" id="logout" type="button">Sign out</button>
+  </div></header>
+
+  <main class="wrap" id="main">
+    <div class="filters">
+      <div class="seg" role="group" aria-label="Date range" id="range">
+        <button type="button" data-r="0">Today</button>
+        <button type="button" data-r="7">7 days</button>
+        <button type="button" data-r="30">30 days</button>
+        <button type="button" data-r="90">90 days</button>
+      </div>
+      <span class="note" id="rangeNote"></span>
+    </div>
+
+    <section class="grid kpis" aria-label="Key numbers">
+      <div class="card kpi"><div class="lab">Bachs wallet <span class="badge" id="balMode"></span></div><div class="val" id="kBal">–</div><div class="sub" id="kBalSub"></div></div>
+      <div class="card kpi"><div class="lab">Booking revenue</div><div class="val" id="kRev">–</div><div class="sub" id="kRevSub"></div></div>
+      <div class="card kpi"><div class="lab">Visitors</div><div class="val" id="kVis">–</div><div class="sub" id="kVisSub"></div></div>
+      <div class="card kpi"><div class="lab">Coming up</div><div class="val" id="kUp">–</div><div class="sub" id="kUpSub"></div></div>
+    </section>
+
+    <section class="grid two">
+      <div class="card">
+        <div class="chead"><h2>Daily visitors</h2><span class="note" id="visNote"></span></div>
+        <div class="chart" id="visChart"></div>
+      </div>
+      <div class="card">
+        <div class="chead"><h2>Where visitors come from</h2></div>
+        <div id="srcBars"></div>
+      </div>
+    </section>
+
+    <section class="grid two">
+      <div class="card">
+        <div class="chead"><h2>Day sheet</h2><input type="date" id="day" aria-label="Day"></div>
+        <div class="slots" id="slots"></div>
+        <p class="note" id="dayNote" style="margin-top:10px"></p>
+      </div>
+      <div class="card">
+        <div class="chead"><h2>Guests that day</h2><span class="note" id="gCount"></span></div>
+        <ul class="guests" id="guests"></ul>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <div class="chead"><h2>All bookings</h2>
+          <div class="tools">
+            <input type="search" id="q" placeholder="Search name, phone, ref…" aria-label="Search bookings">
+            <select id="fwhen" aria-label="When"><option value="up">Upcoming</option><option value="past">Past</option><option value="all">All</option></select>
+            <select id="fst" aria-label="Status"><option value="paid">Paid</option><option value="all">All statuses</option><option value="pending">Pending</option><option value="unpaid">Unpaid / expired</option></select>
+          </div>
+        </div>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Date</th><th>Time</th><th>Pass</th><th class="num">People</th><th>Name</th><th>Phone</th><th class="num">Paid</th><th>Status</th><th>Ref</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table></div>
+        <p class="empty" id="tempty" hidden>No bookings match.</p>
+        <button class="btn more" id="more" type="button" hidden>Show more</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const naira=n=>"₦"+Math.round(n||0).toLocaleString("en-NG");
+const fmtN=n=>Number(n||0).toLocaleString("en-NG");
+const t12=t=>/^\d\d:00$/.test(t)?((+t.slice(0,2))%12||12)+(+t.slice(0,2)<12?"am":"pm"):t;
+const dLong=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
+const addDays=(d,n)=>{const x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const el=(tag,props={},kids=[])=>{const e=document.createElement(tag);for(const k in props){if(k==="text")e.textContent=props[k];else if(k==="cls")e.className=props[k];else e.setAttribute(k,props[k])}kids.forEach(c=>c&&e.appendChild(typeof c==="string"?document.createTextNode(c):c));return e};
+let D=null,range=7,shown=40,timer=null;
+try{range=+(localStorage.getItem("fi-admin-range")??7)}catch(e){}
+
+async function fetchData(pw){
+  const r=await fetch(BOOKING_API,{method:"POST",body:JSON.stringify({action:"admin",password:pw})});
+  return r.json();
+}
+async function load(){
+  const pw=sessionStorage.getItem("fi-admin");if(!pw)return showLogin();
+  $("main").classList.add("loading");
+  try{
+    const j=await fetchData(pw);
+    if(!j.ok){if(j.auth===false){sessionStorage.removeItem("fi-admin");return showLogin(j.error)}$("upd").textContent=j.error;return}
+    D=j;$("upd").textContent="Updated "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+    if(!$("day").value)$("day").value=D.today;
+    render();
+  }catch(e){$("upd").textContent="Couldn't connect. Check your internet."}
+  finally{$("main").classList.remove("loading")}
+}
+function showLogin(msg){$("app").hidden=true;$("login").hidden=false;$("lerr").textContent=msg||"";$("pw").focus();clearInterval(timer)}
+function showApp(){$("login").hidden=true;$("app").hidden=false;clearInterval(timer);timer=setInterval(load,120000)}
+
+$("lform").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!BOOKING_API){$("lerr").textContent="The booking system isn't connected yet (paste the URL into js/site.js).";return}
+  $("lgo").disabled=true;$("lgo").textContent="Checking…";$("lerr").textContent="";
+  try{const j=await fetchData($("pw").value);
+    if(j.ok){sessionStorage.setItem("fi-admin",$("pw").value);$("pw").value="";D=j;$("day").value=D.today;showApp();render();$("upd").textContent="Updated "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}
+    else $("lerr").textContent=j.error||"Could not sign in.";
+  }catch(e2){$("lerr").textContent="Couldn't connect. Check your internet."}
+  $("lgo").disabled=false;$("lgo").textContent="Sign in";
+});
+$("logout").onclick=()=>{sessionStorage.removeItem("fi-admin");D=null;showLogin()};
+$("refresh").onclick=load;
+$("range").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;range=+b.dataset.r;try{localStorage.setItem("fi-admin-range",range)}catch(_){}render()});
+$("day").onchange=()=>D&&renderDay();
+["q","fwhen","fst"].forEach(id=>$(id).addEventListener("input",()=>{shown=40;renderTable()}));
+$("more").onclick=()=>{shown+=40;renderTable()};
+
+function inRange(d){const from=range===0?D.today:addDays(D.today,-(range-1));return d>=from&&d<=D.today}
+function render(){
+  document.querySelectorAll("#range [data-r]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.r===range));
+  const from=range===0?D.today:addDays(D.today,-(range-1));
+  $("rangeNote").textContent=range===0?dLong(D.today):`${dLong(from)} – ${dLong(D.today)}`;
+  // wallet
+  const b=D.balance||{};
+  if(b.error){$("kBal").textContent="–";$("kBalSub").textContent="Couldn't reach Bachs: "+b.error;$("balMode").textContent=""}
+  else{$("kBal").textContent=naira(b.available);$("kBalSub").textContent=`Available now · ${naira(b.pending)} pending. Whole Bachs account.`;$("balMode").textContent=b.mode;$("balMode").className="badge"+(b.mode==="live"?"":" warn")}
+  // revenue (paid bookings, by date paid)
+  const paid=D.bookings.filter(x=>x.status==="paid"),pr=paid.filter(x=>inRange((x.paidAt||x.created).slice(0,10)));
+  $("kRev").textContent=naira(pr.reduce((s,x)=>s+x.amount,0));
+  $("kRevSub").textContent=`${pr.length} paid booking${pr.length===1?"":"s"} · ${fmtN(pr.reduce((s,x)=>s+x.ppl,0))} guests`;
+  // visitors
+  const tr=D.traffic.filter(x=>inRange(x.date));
+  $("kVis").textContent=fmtN(tr.reduce((s,x)=>s+x.visitors,0));
+  $("kVisSub").textContent=`${fmtN(tr.reduce((s,x)=>s+x.views,0))} page views`;
+  // upcoming
+  const up=paid.filter(x=>x.date>=D.today);
+  $("kUp").textContent=fmtN(up.length);
+  const tdy=paid.filter(x=>x.date===D.today);
+  $("kUpSub").textContent=`bookings · ${fmtN(up.reduce((s,x)=>s+x.ppl,0))} guests · today: ${fmtN(tdy.reduce((s,x)=>s+x.ppl,0))}`;
+  renderVisitors();renderSources(tr);renderDay();renderTable();
+}
+
+function renderVisitors(){
+  const n=range===0?7:range,days=[];for(let i=n-1;i>=0;i--)days.push(addDays(D.today,-i));
+  const by=Object.fromEntries(D.traffic.map(x=>[x.date,x]));
+  const pts=days.map(d=>({d,v:(by[d]||{}).visitors||0,pv:(by[d]||{}).views||0}));
+  const box=$("visChart");box.textContent="";
+  $("visNote").textContent=range===0?"Last 7 days":"";
+  const W=640,H=220,L=36,R=8,T=12,B=28,iw=W-L-R,ih=H-T-B;
+  const max=Math.max(4,...pts.map(p=>p.v)),raw=max/4,mag=Math.pow(10,Math.floor(Math.log10(raw))),tick=[1,2,2.5,5,10].map(m=>m*mag).find(t=>t>=raw&&Number.isInteger(t))||Math.ceil(raw),nice=tick*4;
+  const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("role","img");
+  svg.setAttribute("aria-label",`Daily visitors: ${pts.reduce((s,p)=>s+p.v,0)} in total over ${n} days`);
+  const mk=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
+  for(let i=0;i<=4;i++){const y=T+ih-ih*i/4;mk("line",{x1:L,x2:W-R,y1:y,y2:y,stroke:i?"rgba(12,12,12,.07)":"rgba(12,12,12,.25)","stroke-width":1});const t=mk("text",{x:L-6,y:y+4,"text-anchor":"end",class:"ax"});t.textContent=fmtN(nice*i/4)}
+  const bw=iw/pts.length,gap=Math.max(2,bw*.25),tip=el("div",{cls:"tip"});
+  const every=Math.ceil(pts.length/8);
+  pts.forEach((p,i)=>{
+    const h=ih*p.v/nice,x=L+i*bw+gap/2,w=Math.max(1,bw-gap),y=T+ih-h;
+    if(h>0){const r=Math.min(4,w/2,h);mk("path",{d:`M${x},${T+ih}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${T+ih}Z`,fill:"#D9481A",class:"bar","data-i":i})}
+    const hit=mk("rect",{x:L+i*bw,y:T,width:bw,height:ih,fill:"transparent",tabindex:0,"aria-label":`${dLong(p.d)}: ${p.v} visitors, ${p.pv} page views`});
+    const show=()=>{tip.textContent="";tip.append(el("b",{text:fmtN(p.v)+" visitors"}),el("span",{text:`${dLong(p.d)} · ${fmtN(p.pv)} views`}));
+      const bb=box.getBoundingClientRect(),sx=bb.width/W;tip.style.left=((x+w/2)*sx)+"px";tip.style.top=(Math.min(y,T+ih-4)*sx-6)+"px";tip.style.opacity=1;
+      svg.querySelectorAll(".bar").forEach(b=>b.setAttribute("fill",+b.dataset.i===i?"#B83A12":"#D9481A"))};
+    const hide=()=>{tip.style.opacity=0;svg.querySelectorAll(".bar").forEach(b=>b.setAttribute("fill","#D9481A"))};
+    hit.addEventListener("pointerenter",show);hit.addEventListener("focus",show);hit.addEventListener("pointerleave",hide);hit.addEventListener("blur",hide);
+    if((i%every===0&&pts.length-1-i>=every/2)||i===pts.length-1){const t=mk("text",{x:L+i*bw+bw/2,y:H-8,"text-anchor":"middle",class:"ax"});t.textContent=new Date(p.d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"})}
+  });
+  box.append(svg,tip);
+}
+function renderSources(tr){
+  const tot={};D.sources.forEach(k=>tot[k]=tr.reduce((s,x)=>s+(x.src[k]||0),0));
+  const list=D.sources.map(k=>[k,tot[k]]).sort((a,b)=>b[1]-a[1]),max=Math.max(1,...list.map(x=>x[1])),sum=list.reduce((s,x)=>s+x[1],0);
+  const box=$("srcBars");box.textContent="";
+  if(!sum){box.append(el("p",{cls:"note",text:"No visitors counted in this period yet."}));return}
+  list.forEach(([k,v])=>box.append(el("div",{cls:"hbar",title:`${k}: ${v} visitors (${Math.round(v/sum*100)}%)`},[el("span",{text:k}),el("div",{cls:"tr"},[Object.assign(el("div",{cls:"fl"}),{style:`width:${v/max*100}%`})]),el("span",{cls:"n",text:fmtN(v)})])));
+  box.append(el("p",{cls:"note",text:"Counted once per visitor per day, from the link they arrived by."}));
+}
+function renderDay(){
+  const day=$("day").value||D.today,wd=new Date(day+"T12:00:00Z").getUTCDay(),[open,close]=D.hours[wd];
+  const live=D.bookings.filter(x=>x.date===day&&(x.status==="paid"||x.status==="pending"));
+  const box=$("slots");box.textContent="";
+  for(let h=open;h<close;h++){const t=String(h).padStart(2,"0")+":00";
+    const n=live.filter(x=>x.time===t).reduce((s,x)=>s+x.ppl,0),full=n>=D.cap;
+    box.append(el("div",{cls:"slot"+(full?" full":""),title:`${t12(t)}: ${n} of ${D.cap} booked`},[el("span",{text:t12(t)}),el("div",{cls:"tr"},[Object.assign(el("div",{cls:"fl"}),{style:`width:${Math.min(100,n/D.cap*100)}%`})]),el("span",{cls:"n",text:`${n}/${D.cap}`})]))}
+  const cw=live.filter(x=>x.time==="All day").reduce((s,x)=>s+x.ppl,0);
+  box.append(el("div",{cls:"slot"+(cw>=D.coworkCap?" full":""),title:`Co-work: ${cw} of ${D.coworkCap} desks`},[el("span",{text:"Co-work"}),el("div",{cls:"tr"},[Object.assign(el("div",{cls:"fl"}),{style:`width:${Math.min(100,cw/D.coworkCap*100)}%`})]),el("span",{cls:"n",text:`${cw}/${D.coworkCap}`})]));
+  $("dayNote").textContent=`${dLong(day)} · open ${t12(String(open).padStart(2,"0")+":00")} – 8pm · counts paid bookings and payments in progress`;
+  const g=$("guests");g.textContent="";
+  const order=t=>t==="All day"?-1:+t.slice(0,2);
+  const list=live.slice().sort((a,b)=>order(a.time)-order(b.time));
+  $("gCount").textContent=`${list.reduce((s,x)=>s+x.ppl,0)} guests`;
+  if(!list.length)g.append(el("li",{cls:"empty",text:"No bookings for this day."}));
+  list.forEach(x=>g.append(el("li",{},[
+    el("div",{cls:"r1"},[el("span",{text:`${x.time==="All day"?"All day":t12(x.time)} · ${x.name}`}),statusEl(x.status)]),
+    el("div",{cls:"r2",text:`${x.ppl} × ${x.pass} · ${naira(x.amount)} · ${x.ref}`}),
+    x.snacks?el("div",{cls:"r2",text:"Snacks: "+x.snacks}):null,
+    el("div",{cls:"r2"},[waLink(x.phone)])])));
+}
+function statusEl(s){const m={paid:"Paid",pending:"Paying…",unpaid:"Unpaid",expired:"Expired","check amount":"Check amount"};return el("span",{cls:"st "+(s==="check amount"?"check":s),text:m[s]||s})}
+function waLink(p){const d=String(p||"").replace(/\D/g,""),intl=d.startsWith("0")?"234"+d.slice(1):d;return d?el("a",{cls:"wa",href:"https://wa.me/"+intl,target:"_blank",rel:"noopener",text:p}):el("span",{text:"–"})}
+function renderTable(){
+  if(!D)return;
+  const q=$("q").value.trim().toLowerCase(),w=$("fwhen").value,f=$("fst").value;
+  let list=D.bookings.filter(x=>{
+    if(w==="up"&&x.date<D.today)return false;if(w==="past"&&x.date>=D.today)return false;
+    if(f==="paid"&&x.status!=="paid")return false;if(f==="pending"&&x.status!=="pending")return false;
+    if(f==="unpaid"&&!["unpaid","expired"].includes(x.status))return false;
+    if(q&&!`${x.name} ${x.phone} ${x.email} ${x.ref}`.toLowerCase().includes(q))return false;return true});
+  const key=x=>x.date+(x.time==="All day"?"00":x.time);
+  list.sort((a,b)=>w==="past"?key(b).localeCompare(key(a)):key(a).localeCompare(key(b)));
+  const tb=$("tbody");tb.textContent="";
+  list.slice(0,shown).forEach(x=>tb.append(el("tr",{cls:x.date<D.today?"past":""},[
+    el("td",{text:dLong(x.date)}),el("td",{text:x.time==="All day"?"All day":t12(x.time)}),el("td",{text:x.pass}),el("td",{cls:"num",text:x.ppl}),
+    el("td",{},[el("div",{text:x.name}),el("div",{cls:"note",text:x.email})]),el("td",{},[waLink(x.phone)]),
+    el("td",{cls:"num",text:naira(x.amount)}),el("td",{},[statusEl(x.status)]),el("td",{cls:"note",text:x.ref})])));
+  $("tempty").hidden=list.length>0;$("more").hidden=list.length<=shown;
+}
+
+if(sessionStorage.getItem("fi-admin")){showApp();load()}else showLogin();
+}
+</script>
+</body>
+</html>
