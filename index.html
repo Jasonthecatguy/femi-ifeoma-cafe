@@ -41,10 +41,16 @@ if(matchMedia("(min-width:861px)").matches)location.replace("/home/"+location.se
 .firstb{position:absolute;left:4%;bottom:4%;z-index:4;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:6px 14px 6px 6px;font-weight:800;font-size:14px;display:flex;gap:8px;align-items:center;transform:rotate(-4deg)}
 .firstb span{background:var(--or);color:#fff;border-radius:999px;padding:3px 10px}
 @media(max-width:860px){
-  .hero .wrap{grid-template-columns:minmax(0,1fr)}
-  .collage{max-width:360px;margin-top:4px}
-  .hero .lede{margin:14px 0 18px}
-  .firstb{font-size:12px}
+  .hero{padding-block:14px 4px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:6px}
+  .hero h1{font-size:clamp(50px,15vw,72px)}
+  .hero .say{font-size:20px;margin:10px 0 6px}
+  .hero .lede{font-size:16px;margin:10px 0 14px}
+  .hero .ctas{gap:10px}.hero .ctas .btn{min-height:46px;padding:0 20px}
+  .collage{max-width:250px;margin-top:0}
+  .firstb{font-size:11px;padding:4px 10px 4px 4px}
+  .collage .pol{padding:6px 6px 0}.collage .pol figcaption{font-size:12px;padding:6px 2px 8px}.collage .tape{width:54px;height:18px;top:-8px}
+  .tickwrap{padding-block:8px}
 }
 /* ticker = offer strip */
 .tickwrap{overflow:hidden;padding-block:12px;margin-top:-4px}
