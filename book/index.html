@@ -65,6 +65,21 @@
 .done .ref{font:800 20px 'Inter Tight',sans-serif;letter-spacing:.04em;background:var(--mi);padding:8px 12px;border-radius:12px;justify-self:start}
 .clr{background:none;border:0;color:var(--soft);font:700 14px 'Inter Tight',sans-serif;text-decoration:underline;cursor:pointer;justify-self:start;padding:6px 0}
 @media(max-width:860px){.plan{grid-template-columns:minmax(0,1fr)}.ticket{position:static;transform:none}}
+.snk summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2.5px solid var(--ink);background:#fff;font:700 15px 'Inter Tight',sans-serif}
+.snk summary::-webkit-details-marker{display:none}
+.snk summary::after{content:"+";font-size:18px}
+.snk[open] summary::after{content:"–"}
+.snk .mtabs{display:flex;gap:8px;margin:14px 0 6px}
+.snk .mlist{list-style:none;margin:0;padding:0;background:#fff;border:2.5px solid var(--ink);border-radius:18px}
+.snk .mlist li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px dashed var(--line)}
+.snk .mlist li:last-child{border-bottom:0}
+.snk .mlist b{flex:1;font-weight:700;font-size:15px}
+.snk .mlist .p{font-weight:800;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.qty{display:inline-flex;align-items:center;gap:4px}
+.qty button{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);background:#fff;font:800 17px/1 'Inter Tight',sans-serif;cursor:pointer;color:var(--ink)}
+.qty button.pl{background:var(--mi)}
+.qty output{min-width:1.6em;text-align:center;font-weight:800}
+.ticket li.sn{color:var(--soft)}
 
 </style>
 </head>
@@ -86,6 +101,7 @@
         <div class="step"><span class="num">2</span><div><h3>How many people?</h3><div class="stepper"><button type="button" id="ppl-minus" aria-label="Fewer people">−</button><output id="ppl" aria-live="polite">1</output><button type="button" id="ppl-plus" aria-label="More people">+</button></div></div></div>
         <div class="step"><span class="num">3</span><div><h3>When are you coming?</h3><div class="dt"><label for="vdate" class="note">Date</label><input type="date" id="vdate"><span class="note" id="dnote"></span></div><div class="times" id="times" role="group" aria-label="Time"></div></div></div>
         <div class="step"><span class="num">4</span><div><h3>Your details</h3><div class="fields"><label class="full">Full name<input id="bname" autocomplete="name" maxlength="80"></label><label>Email<input id="bemail" type="email" autocomplete="email" maxlength="120"></label><label>Phone / WhatsApp<input id="bphone" type="tel" autocomplete="tel" maxlength="30" placeholder="080..."></label></div></div></div>
+        <div class="step"><span class="num">5</span><div><h3>Snacks &amp; drinks <span class="note" style="font-weight:600">(optional)</span></h3><details class="snk" id="snk"><summary id="snksum">Add snacks &amp; drinks</summary><div class="mtabs" role="group" aria-label="Menu section"><button type="button" class="chip" data-mt="s" aria-pressed="true">Snacks &amp; coffee</button><button type="button" class="chip" data-mt="d" aria-pressed="false">Drinks</button></div><ul class="mlist" id="mlist"></ul><p class="note" style="margin:8px 0 0">We'll have them ready. You pay for snacks at the café.</p></details></div></div>
       </div>
       <aside class="ticket" aria-live="polite" id="ticket">
         <div id="tmain" style="display:grid;gap:12px">
@@ -94,7 +110,7 @@
           <div class="tot"><span>To pay</span><b id="ttotal">₦0</b></div>
           <p class="bmsg" id="bmsg" role="alert"></p>
           <button type="button" class="btn bo" id="paybtn">Pay &amp; book</button>
-          <small>Secure payment by Bachs (card or bank transfer). Snacks and drinks are ordered at the café, see the <a href="/menu/">menu</a>.</small>
+          <small>Secure payment by Bachs (card or bank transfer). Snacks are paid at the café.</small>
           <a class="wa" id="wa" href="https://wa.me/2349119092562">Questions? Ask us on WhatsApp →</a>
         </div>
         <div class="done" id="tdone" hidden></div>
@@ -125,6 +141,9 @@ let P=[
  {id:"cowork",name:"Co-work",price:6000,dur:"All day",img:"p_pair.webp",lab:"Work",type:"day"}];
 const PIMG={solo:"p_wave.webp",kids:"p_kitten.webp",play:"p_stretch.webp",cowork:"p_pair.webp"};
 const isDay=()=>(P.find(p=>p.id===st.pass)||{}).type==="day";
+const M={s:[["Bonitas Coconut Chip",2300],["Greenbaskit Nutty",5106],["Reelfruit Toasted",3280],["Nescafé Latte Kekuat",3720],["Nescafé Mocha Kekuat",3720],["Nescafé Kopi-O Coffee",3720],["Healthy Choice Basil",4610],["Jason Basil Seed Gre",4730],["Healthy Choice Basil ",4620],["Banana Bread",5000]],
+ d:[["Pulpy Orange",2100],["Berry Blast",2500],["Capri-Sun",500],["Schweppes",960],["Lipton Tea",700]]};
+let mtab="s";
 const H=[["Mon","10am – 8pm",10],["Tue","10am – 8pm",10],["Wed","10am – 8pm",10],["Thu","10am – 8pm",10],["Fri","10am – 8pm",10],["Sat","10am – 8pm",10],["Sun","12pm – 8pm",12]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -135,7 +154,7 @@ const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const t12=t=>{const h=+t.slice(0,2);return (h%12||12)+(h<12?"am":"pm")};
 const live=!!BOOKING_API;
 const PROMO_END="2026-12-30",inShrine=d=>d>="2026-12-08"&&d<=PROMO_END,promoOn=ymd(lagos)<=PROMO_END;
-let st={pass:"solo",ppl:1,date:ymd(lagos),time:"",name:"",email:"",phone:""};
+let st={pass:"solo",ppl:1,date:ymd(lagos),time:"",name:"",email:"",phone:"",cart:{}};
 try{const s=JSON.parse(localStorage.getItem("fi-plan")||"null");if(s&&s.pass&&P.some(p=>p.id===s.pass))st={...st,...s,time:"",date:s.date&&s.date>=ymd(lagos)?s.date:ymd(lagos)}}catch(e){}
 const save=()=>{try{localStorage.setItem("fi-plan",JSON.stringify({...st,time:""}))}catch(e){}};
 
@@ -171,7 +190,9 @@ function calc(){
   const p=P.find(x=>x.id===st.pass)||P[0],lines=[],gross=p.price*st.ppl;let pay=gross;
   lines.push([`${p.name} × ${st.ppl}`,naira(gross),""]);
   if(inShrine(st.date)){const d=Math.round(gross*.2);pay-=d;lines.push(["Cat Shrine 20% off","−"+naira(d),"disc"])}
-  return {p,lines,pay};
+  const snacks=[];let sn=0;
+  Object.entries(st.cart||{}).forEach(([k,q])=>{const it=[...M.s,...M.d].find(x=>x[0]===k);if(it&&q>0){sn+=it[1]*q;snacks.push([it[0].trim(),q]);lines.push([`${it[0].trim()} × ${q} (pay at café)`,naira(it[1]*q),"sn"])}});
+  return {p,lines,pay,snacks,sn};
 }
 function render(){
   loadSlots(st.date);
@@ -181,6 +202,10 @@ function render(){
   const dd=new Date(st.date+"T12:00:00"),wd=(dd.getDay()+6)%7;
   $("dnote").textContent=isNaN(dd)?"":`${H[wd][0]}: open ${H[wd][1]}`;
   renderTimes();
+  document.querySelectorAll("[data-mt]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mt===mtab));
+  $("mlist").innerHTML=M[mtab].map(([n,pr])=>{const q=(st.cart||{})[n]||0;return `<li><b>${esc(n.trim())}</b><span class="p">${naira(pr)}</span><span class="qty">${q?`<button type="button" data-sub="${esc(n)}" aria-label="One less ${esc(n.trim())}">−</button><output>${q}</output>`:""}<button type="button" class="pl" data-add="${esc(n)}" aria-label="Add ${esc(n.trim())}">+</button></span></li>`}).join("");
+  const nItems=Object.values(st.cart||{}).reduce((a,b)=>a+b,0);
+  $("snksum").textContent=nItems?`${nItems} snack${nItems===1?"":"s"} added`:"Add snacks & drinks";
   const {lines,pay}=calc();
   const when=st.time?`${dd.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}, ${st.time==="All day"?"all day":t12(st.time)}`:"Pick a time";
   $("tlines").innerHTML=`<li><span>When</span><span>${esc(when)}</span></li>`+lines.map(l=>`<li class="${l[2]}"><span>${esc(l[0])}</span><span>${esc(l[1])}</span></li>`).join("");
@@ -204,7 +229,7 @@ async function pay(){
   if(st.phone.replace(/\D/g,"").length<7){m.textContent="Please enter your phone number.";$("bphone").focus();return}
   b.disabled=true;b.textContent="Holding your spot…";
   try{
-    const c=await post({action:"create",pass:st.pass,ppl:st.ppl,date:st.date,time:st.time,name:st.name,email:st.email,phone:st.phone,snacks:[]});
+    const c=await post({action:"create",pass:st.pass,ppl:st.ppl,date:st.date,time:st.time,name:st.name,email:st.email,phone:st.phone,snacks:calc().snacks});
     if(!c.ok||!c.checkout_url){loadSlots(st.date,true);return fail(c.error||"Could not start your booking.")}
     b.textContent="Opening secure payment…";location.href=c.checkout_url;
   }catch(e){fail("Couldn't connect. Please check your internet and try again.")}
@@ -219,7 +244,7 @@ async function confirmReturn(ref){
   }
 }
 function done(k){
-  delete slotCache[st.date];
+  st.cart={};save();delete slotCache[st.date];
   const time=/^\d\d:00$/.test(k.time)?t12(k.time):k.time;
   const msg=`Hi Fémi & Ifẹọma! I just booked: ${k.ref}\n${k.ppl} × ${k.pass}\n${k.dateLong}, ${time}\nName: ${k.name}`;
   $("tmain").hidden=true;const d=$("tdone");d.hidden=false;
@@ -230,6 +255,9 @@ function done(k){
 document.addEventListener("click",e=>{
   const pk=e.target.closest("[data-pick]");if(pk){st.pass=pk.dataset.pick;render();return}
   const tm=e.target.closest("[data-time]");if(tm){st.time=tm.dataset.time;$("bmsg").textContent="";render();return}
+  const ad=e.target.closest("[data-add]");if(ad){const n=ad.dataset.add;st.cart={...st.cart,[n]:(st.cart[n]||0)+1};render();return}
+  const sb=e.target.closest("[data-sub]");if(sb){const n=sb.dataset.sub,c={...st.cart};c[n]=(c[n]||0)-1;if(c[n]<=0)delete c[n];st.cart=c;render();return}
+  const mt=e.target.closest("[data-mt]");if(mt){mtab=mt.dataset.mt;render();return}
   if(e.target.closest("#retry")){slotErr="";loadSlots(st.date,true);render();return}
   if(e.target.closest("#again")){$("tdone").hidden=true;$("tmain").hidden=false;$("paybtn").disabled=false;st.time="";loadSlots(st.date,true);render()}
 });

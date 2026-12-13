@@ -56,8 +56,8 @@ h2{font-size:clamp(40px,6vw,84px)}
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Home"><img src="/img/logo_orange.png" alt="Fémi &amp; Ifẹọma Cat Café"></a>
-    <nav aria-label="Sections"><a href="#visit">Visit</a><a href="#residents">Residents</a><a href="/moments/">Moments</a><a href="#plan">Plan</a><a href="#menu">Menu</a><a href="#faq">FAQ</a><a href="#find">Find us</a></nav>
-    <a class="btn bo" href="#plan">Book a visit</a>
+    <nav aria-label="Sections"><a href="#visit">Visit</a><a href="#residents">Residents</a><a href="/moments/">Moments</a><a href="/book/">Book</a><a href="#menu">Menu</a><a href="#faq">FAQ</a><a href="#find">Find us</a></nav>
+    <a class="btn bo" href="/book/">Book a visit</a>
   </div>
 </header>
 
@@ -94,7 +94,7 @@ h2{font-size:clamp(40px,6vw,84px)}
       <span class="tag g" style="transform:rotate(-2deg)">Lagos's cat café · Surulere</span><br><span class="say">Say hello at</span>
       <h1 id="hero-h">Fémi <span class="amp">&amp;</span><span class="l2">Ifẹọma</span></h1>
       <p class="lede">Coffee, calm and a room full of cats in Surulere, Lagos. Pick a pass, grab a snack, stay a while.</p>
-      <div class="ctas"><a class="btn bo" href="#plan">Plan your visit →</a><a class="btn bc" href="#visit">Ways to visit</a></div>
+      <div class="ctas"><a class="btn bo" href="/book/">Book your visit →</a><a class="btn bc" href="#visit">Ways to visit</a></div>
       <a class="rate" href="https://www.google.com/maps/search/?api=1&amp;query=Femi+and+Ifeoma+Cat+Caf%C3%A9%2C+84+Adetola+Street%2C+Aguda%2C+Surulere%2C+Lagos"><span aria-hidden="true">★★★★★</span> <b>5.0</b> on Google · read our reviews</a>
     </div>
     <div class="collage" aria-hidden="false">
@@ -218,7 +218,7 @@ h2{font-size:clamp(40px,6vw,84px)}
       <div class="big" aria-hidden="true">20<span>%</span></div>
       <h2 id="offer-h">The Cat Shrine is open</h2>
       <p>20% off every visit, 8 – 30 December 2026. Open 10am – 8pm. <span class="clock" id="offer-left"></span></p>
-      <a class="btn bc" href="#plan">Plan a visit →</a>
+      <a class="btn bc" href="/book/">Book a visit →</a>
     </div>
     <div class="ph"><span class="badge2" aria-hidden="true">every<b>visit!</b></span><span class="pill2" aria-hidden="true">8 – 30 Dec</span><figure class="pol" style="margin:0"><span class="tape"></span><img src="/img/p_eight.webp" alt="Eight cats posing together on cream blocks"><figcaption>the whole gang says hi</figcaption></figure></div>
   </div></div>
@@ -296,36 +296,7 @@ h2{font-size:clamp(40px,6vw,84px)}
 .done .ref{font:800 20px 'Inter Tight',sans-serif;letter-spacing:.04em;background:var(--mi);padding:8px 12px;border-radius:12px;justify-self:start}
 @media(max-width:860px){.plan{grid-template-columns:minmax(0,1fr)}.ticket{position:static;transform:none}}
 </style>
-<section class="planbg" id="plan" aria-labelledby="plan-h">
-  <div class="wrap">
-    <div class="shead"><div><span class="tag g">Book online</span><h2 id="plan-h" style="margin-top:14px">Book your visit</h2></div><p>Pick a pass, a day and a time, then pay securely online. You'll get a confirmation email straight away.</p></div>
-    <div class="plan">
-      <div class="steps">
-        <div class="step"><span class="num">1</span><div><h3>Choose a pass</h3><div class="chips" id="pchips" role="group" aria-label="Pass"></div></div></div>
-        <div class="step"><span class="num">2</span><div><h3>How many people?</h3><div class="stepper"><button type="button" id="ppl-minus" aria-label="Fewer people">−</button><output id="ppl" aria-live="polite">1</output><button type="button" id="ppl-plus" aria-label="More people">+</button></div></div></div>
-        <div class="step"><span class="num">3</span><div><h3>When are you coming?</h3><div class="dt"><label for="vdate" class="note">Date</label><input type="date" id="vdate"><span class="note" id="dnote"></span></div><div class="times" id="times" role="group" aria-label="Time"></div></div></div>
-        <div class="step"><span class="num">4</span><div><h3>Your details</h3><div class="fields"><label class="full">Full name<input id="bname" autocomplete="name" maxlength="80"></label><label>Email<input id="bemail" type="email" autocomplete="email" maxlength="120"></label><label>Phone / WhatsApp<input id="bphone" type="tel" autocomplete="tel" maxlength="30" placeholder="080..."></label></div></div></div>
-        <div class="step"><span class="num">5</span><div><h3>Snacks and drinks <span style="font:600 15px 'Inter Tight',sans-serif;color:var(--soft)">(optional)</span></h3><p style="margin:0;color:var(--soft)">Tap + on the menu below and they'll land on your ticket.</p><a class="btn bc" href="#menu" style="margin-top:14px;min-height:44px">Open the menu ↓</a></div></div>
-      </div>
-      <aside class="ticket" aria-live="polite" id="ticket">
-        <div id="tmain">
-        <h3>Your visit</h3>
-        <div class="sub">Fémi &amp; Ifẹọma · Surulere</div>
-        <ul id="tlines"></ul>
-        <div class="tot"><span>Total</span><b id="ttotal">₦0</b></div>
-        <div class="acts">
-          <p class="bmsg" id="bmsg" role="alert"></p>
-          <button type="button" class="btn bo" id="paybtn">Pay &amp; book</button>
-          <a class="btn bg" id="wa" href="https://wa.me/2349119092562">Questions? Ask us on WhatsApp</a>
-        </div>
-        <button type="button" class="clr" id="clear">Clear snacks</button>
-        <small>You pay for the pass online (card or bank transfer, secured by Bachs). Snacks are paid at the café. The Cat Shrine 20% applies to passes, 8 – 30 Dec.</small>
-        </div>
-        <div class="done" id="tdone" hidden></div>
-      </aside>
-    </div>
-  </div>
-</section>
+
 
 <style>
 .menu{padding-block:clamp(50px,7vw,100px)}
@@ -354,7 +325,7 @@ h2{font-size:clamp(40px,6vw,84px)}
         <button class="chip" role="tab" id="tab-d" aria-selected="false" aria-pressed="false" data-t="d">Drinks</button>
       </div>
       <div class="mgrid" id="mgrid" role="tabpanel"></div>
-      <p class="hint">Tap + to add to your booking (you pay for snacks at the café). Right-click + to take one away.</p>
+      <p class="hint">Pay for snacks and drinks at the café, or add them when you <a href="/book/" style="color:inherit;font-weight:800">book online</a>.</p>
     </div>
   </div>
 </section>
@@ -425,7 +396,7 @@ h2{font-size:clamp(40px,6vw,84px)}
         <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><div><b>Address</b>84 Adetola Street, Aguda, Surulere, Lagos</div></li>
         <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><div><b>Phone &amp; WhatsApp</b><a href="tel:+2349119092562">+234 911 909 2562</a></div></li>
         <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="7" r="1.2" fill="currentColor"/></svg></span><div><b>Instagram</b><a href="https://www.instagram.com/femiandifeoma/">@femiandifeoma</a></div></li>
-        <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><b>Bookings</b><a href="#plan">Book online on this site</a></div></li>
+        <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><b>Bookings</b><a href="/book/">Book online on this site</a></div></li>
       </ul>
       <a class="btn bo" href="https://www.google.com/maps/search/?api=1&amp;query=Femi+and+Ifeoma+Cat+Caf%C3%A9%2C+84+Adetola+Street%2C+Aguda%2C+Surulere%2C+Lagos" style="margin-top:18px;width:100%">Get directions →</a>
       <iframe title="Map showing Fémi &amp; Ifẹọma Cat Café, 84 Adetola Street, Aguda, Surulere" src="https://maps.google.com/maps?q=84%20Adetola%20Street%2C%20Aguda%2C%20Surulere%2C%20Lagos&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="display:block;width:100%;height:220px;border:2px solid var(--ink);border-radius:16px;margin-top:14px"></iframe>
@@ -452,7 +423,7 @@ h2{font-size:clamp(40px,6vw,84px)}
   <div class="wrap">
     <div class="side"><span class="tag g">FAQ</span><h2 id="faq-h" style="margin-top:14px">Good questions</h2><p style="color:var(--soft);font-size:17px;margin:16px 0 0">Anything else? Message us on WhatsApp at <a href="https://wa.me/2349119092562">+234 911 909 2562</a>.</p><img src="/img/sphynx_new.webp" alt=""></div>
     <div class="qs">
-      <details open><summary>How do I book a visit?</summary><p>Right here on this site: choose a pass, a date and a time in the <a href="#plan">booking section</a>, then pay online. You'll get a confirmation email with your booking reference.</p></details>
+      <details open><summary>How do I book a visit?</summary><p>Right here on this site: choose a pass, a date and a time on the <a href="/book/">booking page</a>, then pay online. You'll get a confirmation email with your booking reference.</p></details>
       <details><summary>Can children come?</summary><p>Yes. The Kids café pass is for little ones aged 0 to 8: ₦15,000 for 60 minutes.</p></details>
       <details><summary>How long is a visit?</summary><p>The Solo, Kids and PlayDate passes are 60 minutes each. The Co-work pass is 600 minutes, so you can stay and work for the day.</p></details>
       <details><summary>When are you open?</summary><p>Monday to Saturday 10am – 8pm, and Sunday 12pm – 8pm.</p></details>
@@ -502,132 +473,22 @@ const lagos=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Lagos"}
 const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const t12=t=>{const h=+t.slice(0,2);return (h%12||12)+(h<12?"am":"pm")};
-const live=!!BOOKING_API;
-let st={pass:"solo",ppl:1,date:ymd(lagos),time:"",cart:{},tab:"s",name:"",email:"",phone:""};
-try{const s=JSON.parse(localStorage.getItem("fi-plan")||"null");if(s&&s.pass)st={...st,...s,time:"",date:s.date&&s.date>=ymd(lagos)?s.date:ymd(lagos)}}catch(e){}
-const save=()=>{try{localStorage.setItem("fi-plan",JSON.stringify({...st,time:""}))}catch(e){}};
 const tk=["Coffee","Cats","Co-work","PlayDates","Kids welcome","Surulere, Lagos","Cat Shrine 20% off"];
 $("tickrow").innerHTML=[...tk,...tk,...tk,...tk].map(t=>`<span>${esc(t)} <i>✦</i></span>`).join("");
-const isDay=()=>(P.find(p=>p.id===st.pass)||{}).type==="day";
 const PMETA={};P.forEach(p=>PMETA[p.id]=p);
-const drawPasses=()=>{$("plist").innerHTML=P.map(p=>`<article class="pass">${p.lab?`<span class="lab">${esc(p.lab)}</span>`:""}<img src="/img/${p.img}" alt=""><div class="body"><h3>${esc(p.name)}</h3><div class="price">${naira(p.price)} <small>· ${esc(p.dur)}</small></div><p>${esc(p.txt)}</p><button class="btn bo" type="button" data-pick="${p.id}">Book this pass</button></div></article>`).join("");};
+const drawPasses=()=>{$("plist").innerHTML=P.map(p=>`<article class="pass">${p.lab?`<span class="lab">${esc(p.lab)}</span>`:""}<img src="/img/${p.img}" alt=""><div class="body"><h3>${esc(p.name)}</h3><div class="price">${naira(p.price)} <small>· ${esc(p.dur)}</small></div><p>${esc(p.txt)}</p><a class="btn bo" href="/book/?pass=${encodeURIComponent(p.id)}">Book this pass</a></div></article>`).join("")};
 drawPasses();
-const inShrine=d=>d>="2026-12-08"&&d<="2026-12-30";
-
-/* availability */
-const slotCache={};let slotErr="";
-function localSlots(date){const wd=(new Date(date+"T12:00:00").getDay()+6)%7,open=H[wd][2],today=date===ymd(lagos),out=[];
-  for(let h=open;h<20;h++){if(today&&h<=lagos.getHours())continue;out.push({t:pad(h)+":00",left:null})}
-  return {slots:out,cowork:{left:today&&lagos.getHours()>=19?0:null}}}
-function loadSlots(date,force){
-  if(!live){slotCache[date]=localSlots(date);return}
-  if(slotCache[date]&&!force)return;
-  slotCache[date]="loading";slotErr="";
-  fetch(BOOKING_API+"?action=slots&date="+encodeURIComponent(date)).then(r=>r.json()).then(j=>{
-    if(!j.ok)throw new Error(j.error||"Could not load times");slotCache[date]=j;render()
-  }).catch(e=>{delete slotCache[date];slotErr=e.message||"Could not load times. Check your connection.";render()});
+/* menu board (prices only; snacks are added on the booking page) */
+let tab="s";
+function drawMenu(){
+  document.querySelectorAll(".tabs .chip").forEach(b=>{const on=b.dataset.t===tab;b.setAttribute("aria-selected",on);b.setAttribute("aria-pressed",on)});
+  $("mgrid").setAttribute("aria-labelledby",tab==="s"?"tab-s":"tab-d");
+  $("mgrid").innerHTML=M[tab].map(([n,pr])=>`<div class="item"><b>${esc(n.trim())}</b><i class="ld"></i><span>${naira(pr)}</span></div>`).join("");
 }
-function renderTimes(){
-  const box=$("times"),sc=slotCache[st.date];
-  if(isDay()){
-    const left=sc&&sc!=="loading"?sc.cowork.left:null;
-    st.time="All day";
-    box.innerHTML=left===0?`<span class="msg">Co-work is full that day. Please pick another date.</span>`:`<span class="msg">Co-work is all day, from opening to 8pm${left!=null?` · ${left} spot${left===1?"":"s"} left`:""}.</span>`;
-    if(left===0)st.time="";return}
-  if(st.time==="All day")st.time="";
-  if(slotErr){box.innerHTML=`<span class="msg">${esc(slotErr)}</span> <button type="button" class="chip" id="retry">Try again</button>`;return}
-  if(!sc||sc==="loading"){box.innerHTML=`<span class="msg">Checking free times…</span>`;return}
-  if(!sc.slots.length){box.innerHTML=`<span class="msg">No times left that day. Please pick another date.</span>`;st.time="";return}
-  const ok=t=>{const s=sc.slots.find(x=>x.t===t);return s&&(s.left==null||s.left>=st.ppl)};
-  if(st.time&&!ok(st.time))st.time="";
-  box.innerHTML=sc.slots.map(s=>{const full=s.left!=null&&s.left<st.ppl;return `<button type="button" class="chip" data-time="${s.t}" aria-pressed="${s.t===st.time}"${full?" disabled":""}>${t12(s.t)}${s.left!=null?`<small>${s.left===0?"full":s.left+" left"}</small>`:""}</button>`}).join("");
-}
-
-function calc(){
-  const p=P.find(x=>x.id===st.pass)||P[0];const lines=[];let tot=0;
-  const pt=p.price*st.ppl;let pay=pt;lines.push([`${p.name} × ${st.ppl}`,naira(pt),""]);
-  if(inShrine(st.date)){const d=Math.round(pt*.2);pay-=d;lines.push(["Cat Shrine 20% off","−"+naira(d),"disc"])}
-  tot=pay;const snacks=[];
-  Object.entries(st.cart).forEach(([k,q])=>{const it=[...M.s,...M.d].find(x=>x[0]===k);if(it&&q>0){tot+=it[1]*q;snacks.push([it[0].trim(),q]);lines.push([`${it[0].trim()} × ${q} (at café)`,naira(it[1]*q),""])}});
-  return {p,lines,pay,tot,snacks};
-}
-function render(){
-  loadSlots(st.date);
-  $("pchips").innerHTML=P.map(p=>`<button type="button" class="chip" aria-pressed="${p.id===st.pass}" data-pick="${p.id}">${esc(p.name)} · ${naira(p.price)}</button>`).join("");
-  $("ppl").textContent=st.ppl;$("vdate").value=st.date;$("vdate").min=ymd(lagos);
-  const mx=new Date(lagos);mx.setDate(mx.getDate()+60);$("vdate").max=ymd(mx);
-  const dd=new Date(st.date+"T12:00:00");const wd=(dd.getDay()+6)%7;
-  $("dnote").textContent=isNaN(dd)?"":`${H[wd][0]}: open ${H[wd][1]}`;
-  renderTimes();
-  const {p,lines,pay,tot}=calc();
-  const when=st.time?`${dd.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}, ${st.time==="All day"?"all day":t12(st.time)}`:"";
-  $("tlines").innerHTML=(when?`<li><span>When</span><span>${esc(when)}</span></li>`:"")+lines.map(l=>`<li class="${l[2]}"><span>${esc(l[0])}</span><span>${esc(l[1])}</span></li>`).join("")+(tot!==pay?`<li style="font-weight:800"><span>Pay online now</span><span>${naira(pay)}</span></li>`:"");
-  $("ttotal").textContent=naira(tot);
-  $("paybtn").textContent=live?`Pay ${naira(pay)} & book`:"Online booking opens soon";
-  if(!live){$("paybtn").disabled=true;$("bmsg").textContent=""}
-  const msg=`Hi Fémi & Ifẹọma! I'd like to visit on ${st.date}${st.time?` (${st.time==="All day"?"all day":t12(st.time)})`:""}.\n`+lines.map(l=>`• ${l[0]}: ${l[1]}`).join("\n")+`\nTotal: ${naira(tot)}`;
-  $("wa").href=`https://wa.me/${WA}?text=`+encodeURIComponent(msg);
-  document.querySelectorAll(".tabs .chip").forEach(b=>{const on=b.dataset.t===st.tab;b.setAttribute("aria-selected",on);b.setAttribute("aria-pressed",on)});
-  $("mgrid").setAttribute("aria-labelledby",st.tab==="s"?"tab-s":"tab-d");
-  $("mgrid").innerHTML=M[st.tab].map(([n,pr])=>{const q=st.cart[n]||0;return `<div class="item"><b>${esc(n.trim())}</b><i class="ld"></i><span>${naira(pr)}</span><button type="button" class="add${q?" on":""}" data-add="${esc(n)}" aria-label="Add ${esc(n.trim())}${q?`, ${q} in plan`:""}">${q?`<span class="q">${q}</span>`:"+"}</button></div>`}).join("");
-  save();
-}
-
-/* payment: hand over to Bachs checkout, come back to ?booked=REF */
-const post=o=>fetch(BOOKING_API,{method:"POST",body:JSON.stringify(o)}).then(r=>r.json());
-function fail(m){$("bmsg").textContent=m;$("paybtn").disabled=false;render()}
-async function pay(){
-  const b=$("paybtn"),m=$("bmsg");m.textContent="";
-  st.name=$("bname").value.trim();st.email=$("bemail").value.trim();st.phone=$("bphone").value.trim();save();
-  if(!st.time){m.textContent=isDay()?"Co-work is full that day. Please pick another date.":"Please pick a time.";$("times").scrollIntoView({behavior:"smooth",block:"center"});return}
-  if(st.name.length<2){m.textContent="Please enter your name.";$("bname").focus();return}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.email)){m.textContent="Please enter a valid email.";$("bemail").focus();return}
-  if(st.phone.replace(/\D/g,"").length<7){m.textContent="Please enter your phone number.";$("bphone").focus();return}
-  b.disabled=true;b.textContent="Holding your spot…";
-  try{
-    const {snacks}=calc();
-    const c=await post({action:"create",pass:st.pass,ppl:st.ppl,date:st.date,time:st.time,name:st.name,email:st.email,phone:st.phone,snacks});
-    if(!c.ok||!c.checkout_url){loadSlots(st.date,true);return fail(c.error||"Could not start your booking.")}
-    b.textContent="Opening secure payment…";location.href=c.checkout_url;
-  }catch(e){fail("Couldn't connect. Please check your internet and try again.")}
-}
-async function confirmReturn(ref){
-  $("paybtn").disabled=true;$("paybtn").textContent="Confirming your payment…";
-  $("plan").scrollIntoView({block:"start"});
-  for(let i=0;i<6;i++){
-    try{const r=await post({action:"confirm",ref});if(r.ok)return done(r.booking);if(r.pending===false||i===5){$("paybtn").disabled=false;return fail(r.error)}}catch(e){if(i===5){$("paybtn").disabled=false;return fail(`We couldn't confirm your payment here. Don't pay again. Message us on WhatsApp with reference ${ref}.`)}}
-    await new Promise(r=>setTimeout(r,3000));
-  }
-}
-function done(k){
-  st.cart={};save();delete slotCache[st.date];
-  const msg=`Hi Fémi & Ifẹọma! I just booked: ${k.ref}\n${k.ppl} × ${k.pass}\n${k.dateLong}, ${k.time}\nName: ${k.name}`;
-  $("tmain").hidden=true;const d=$("tdone");d.hidden=false;
-  d.innerHTML=`<div class="big">You're booked! 🐾</div><p style="margin:0">Paid ${naira(k.amount)}. A confirmation email is on its way to <b>${esc(k.email)}</b>.</p><span class="ref">${esc(k.ref)}</span><ul style="list-style:none;padding:0;margin:0;display:grid;gap:6px"><li><b>${esc(k.ppl+" × "+k.pass)}</b></li><li>${esc(k.dateLong)}, ${esc(/^\d\d:00$/.test(k.time)?t12(k.time):k.time)}</li>${k.snacks?`<li>Snacks (pay at café): ${esc(k.snacks)}</li>`:""}</ul><p style="margin:0;color:var(--soft);font-size:14px">Show your reference when you arrive.</p><a class="btn bg" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">Send it to us on WhatsApp</a><button type="button" class="clr" id="again">Make another booking</button>`;
-  $("ticket").scrollIntoView({behavior:"smooth",block:"center"});
-}
-
-document.addEventListener("click",e=>{
-  const pk=e.target.closest("[data-pick]");
-  if(pk){st.pass=pk.dataset.pick;render();if(pk.closest("#plist"))$("plan").scrollIntoView({behavior:"smooth"});return}
-  const tm=e.target.closest("[data-time]");if(tm){st.time=tm.dataset.time;$("bmsg").textContent="";render();return}
-  if(e.target.closest("#retry")){slotErr="";loadSlots(st.date,true);render();return}
-  if(e.target.closest("#again")){$("tdone").hidden=true;$("tmain").hidden=false;$("paybtn").disabled=false;st.time="";loadSlots(st.date,true);render();return}
-  const ad=e.target.closest("[data-add]");if(ad){const n=ad.dataset.add;st.cart[n]=(st.cart[n]||0)+1;render();return}
-  const tb=e.target.closest(".tabs .chip");if(tb){st.tab=tb.dataset.t;render()}
-});
-document.addEventListener("contextmenu",e=>{const ad=e.target.closest("[data-add]");if(ad){e.preventDefault();const n=ad.dataset.add;st.cart[n]=Math.max(0,(st.cart[n]||0)-1);if(!st.cart[n])delete st.cart[n];render()}});
-$("ppl-minus").onclick=()=>{st.ppl=Math.max(1,st.ppl-1);render()};
-$("ppl-plus").onclick=()=>{st.ppl=Math.min(20,st.ppl+1);render()};
-$("clear").onclick=()=>{st.cart={};render()};
-$("vdate").onchange=e=>{if(e.target.value){st.date=e.target.value;st.time="";render()}};
-$("paybtn").onclick=pay;
-{const q=new URLSearchParams(location.search),bk=q.get("booked"),cx=q.get("cancelled");
- if(bk||cx)history.replaceState(null,"",location.pathname+"#plan");
- if(live&&bk&&/^FI-\d{6}-[A-Z0-9]{6}$/.test(bk))setTimeout(()=>confirmReturn(bk),0);
- else if(cx)setTimeout(()=>{$("bmsg").textContent="Payment was cancelled, so your booking wasn't made. You can try again below.";$("plan").scrollIntoView({block:"start"})},0);}
-["bname","bemail","bphone"].forEach(id=>$(id).addEventListener("input",()=>{$("bmsg").textContent=""}));
-$("bname").value=st.name;$("bemail").value=st.email;$("bphone").value=st.phone;
+document.addEventListener("click",e=>{const tb=e.target.closest(".tabs .chip");if(tb){tab=tb.dataset.t;drawMenu()}});
+drawMenu();
+/* coming back from an older payment link that pointed here */
+{const q=new URLSearchParams(location.search);if(q.get("booked")||q.get("cancelled"))location.replace("/book/"+location.search)}
 const sp=$("strip");$("rprev").onclick=()=>sp.scrollBy({left:-300,behavior:"smooth"});$("rnext").onclick=()=>sp.scrollBy({left:300,behavior:"smooth"});
 const idx=(lagos.getDay()+6)%7;
 $("days").innerHTML=H.map((h,i)=>`<div class="day${i===idx?" now":""}"><b>${h[0]}</b><span>${h[1].replace(" – ","<br>")}</span></div>`).join("");
@@ -637,13 +498,11 @@ $("stext").textContent=open?"Open now · until 8pm":hr<H[idx][2]?`Closed · open
 const end=new Date("2026-12-30T20:00:00+01:00"),left=Math.ceil((end-new Date())/864e5);
 $("offer-left").textContent=left>1?`${left} days left`:left===1?"Last day!":"";
 if(left<=0){$("offer").hidden=true;document.querySelector(".sticker").hidden=true}
-render();
 /* live names, prices and on/off from the admin Services page */
 fiServices(list=>{
   if(!list||!list.length)return;
   P=list.map(x=>{const m=PMETA[x.id]||{};return {id:x.id,name:x.name,price:x.price,type:x.type,dur:x.type==="day"?"All day":x.mins+" mins",img:m.img||"cats_group.webp",lab:x.note||"",txt:m.txt||""}});
-  if(!P.some(p=>p.id===st.pass)){st.pass=P[0].id;st.time=""}
-  drawPasses();render();
+  drawPasses();
 });
 }
 </script>
