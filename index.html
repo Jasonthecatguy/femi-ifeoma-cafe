@@ -180,19 +180,6 @@ if(matchMedia("(min-width:861px)").matches)location.replace("/home/"+location.se
   <div class="mini"><a class="tile ta" href="/book/?pass=solo"><img src="/img/act_cattime.webp" alt="" loading="lazy" style="object-position:center 55%"><span>Cat time</span></a><a class="tile tb" href="https://www.instagram.com/femiandifeoma/"><img src="/img/act_paint.webp" alt="" loading="lazy" style="object-position:center 45%"><span>Paint &amp; Sip</span></a><a class="tile tc" href="/book/?pass=kids"><img src="/img/act_kids.webp" alt="" loading="lazy" style="object-position:center 40%"><span>Kids' café</span></a><a class="tile td" href="/book/?pass=play"><img src="/img/act_play.webp" alt="" loading="lazy" style="object-position:center 60%"><span>PlayDates</span></a><a class="tile te" href="https://www.instagram.com/femiandifeoma/"><img src="/img/act_events.webp" alt="" loading="lazy" style="object-position:center 40%"><span>Karaoke &amp; events</span></a><a class="tile tf" href="/book/?pass=cowork"><img src="/img/act_chill.webp" alt="" loading="lazy" style="object-position:center 55%"><span>Co-work &amp; chill</span></a></div>
 </section>
 
-<section class="sec pz" aria-labelledby="pz-h">
-  <div class="wrap">
-    <div class="shead"><div><span class="tag g">Passes</span><h2 id="pz-h">Pick your pass</h2></div><p id="pzNote">Book online in a minute and pay securely.</p></div>
-    <ol class="how" style="margin-bottom:22px" aria-label="How a visit works">
-      <li><b>Book a slot</b><span>Choose your pass and time, pay online.</span></li>
-      <li><b>Arrive &amp; wash hands</b><span>Show your booking reference at the door.</span></li>
-      <li><b>Meet the cats</b><span>Relax, play, order a coffee. Let the cats come to you.</span></li>
-    </ol>
-    <div class="pzl" id="pzl"></div>
-    <a class="btn bo" href="/book/" style="margin-top:24px">Book a visit →</a>
-  </div>
-</section>
-
 <section class="res sec" aria-labelledby="res-h">
   <div class="wrap">
     <div class="shead"><div><span class="tag m">The crew</span><h2 id="res-h">Meet the residents</h2></div><a class="more" href="/cats/">Meet all the cats →</a></div>
@@ -274,9 +261,6 @@ const tk=promoOn?["Cat Shrine: 20% off every visit","8 – 30 Dec",left>1?`${lef
 $("tickrow").innerHTML=[...tk,...tk,...tk,...tk].map(t=>`<span>${esc(t)} <i>✦</i></span>`).join("");
 if(!promoOn)$("sticker").hidden=true;
 
-/* passes row */
-$("pzl").innerHTML=P.map(p=>{const disc=promoOn&&inShrine(ymd(lagos));const now=disc?p.price*.8:p.price;return `<a class="pzc" href="/book/?pass=${p.id}"><img src="/img/${p.img}" alt="" loading="lazy"><span><b>${esc(p.name)}</b><span class="pr">${naira(now)}${disc?`<s>${naira(p.price)}</s>`:""}</span><span class="lb">${p.dur} · ${esc(p.lab)} · Book →</span></span></a>`}).join("");
-if(promoOn&&inShrine(ymd(lagos)))$("pzNote").textContent="Cat Shrine prices: 20% off every visit until 30 December. Book online in a minute.";
 /* old payment returns land on /book */
 {const q=location.search;if(/[?&](booked|cancelled)=/.test(q))location.replace("/book/"+q)}
 /* hours */
