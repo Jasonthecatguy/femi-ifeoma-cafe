@@ -134,6 +134,7 @@
 
 <script>
 {
+if(!/[?&](booked|cancelled)=/.test(location.search))fiEv("book");
 let P=[
  {id:"solo",name:"Solo pass",price:24000,dur:"60 min",img:"p_wave.webp",lab:"Just you",type:"slot"},
  {id:"kids",name:"Kids pass",price:15000,dur:"60 min",img:"p_kitten.webp",lab:"0–8 yrs",type:"slot"},
@@ -165,11 +166,11 @@ function localSlots(date){const wd=(new Date(date+"T12:00:00").getDay()+6)%7,ope
   return {slots:out,cowork:{left:today&&lagos.getHours()>=19?0:null}}}
 function loadSlots(date,force){
   if(!live){slotCache[date]=localSlots(date);return}
-  if(slotCache[date]&&!force)return;
+  if(!force&&(slotCache[date]||(slotErr&&slotErr.date===date)))return;
   slotCache[date]="loading";slotErr="";
   fetch(BOOKING_API+"?action=slots&date="+encodeURIComponent(date)).then(r=>r.json()).then(j=>{
-    if(!j.ok)throw new Error(j.error||"Could not load times");slotCache[date]=j;render()
-  }).catch(e=>{delete slotCache[date];slotErr=e.message||"Could not load times. Check your connection.";render()});
+    if(!j.ok||!Array.isArray(j.slots))throw new Error(j.error||"Could not load times");slotCache[date]=j;render()
+  }).catch(e=>{delete slotCache[date];slotErr=Object.assign(new String(e.message||"Could not load times. Check your connection."),{date});render()});
 }
 function renderTimes(){
   const box=$("times"),sc=slotCache[st.date];
@@ -227,7 +228,7 @@ async function pay(){
   if(st.name.length<2){m.textContent="Please enter your name.";$("bname").focus();return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.email)){m.textContent="Please enter a valid email.";$("bemail").focus();return}
   if(st.phone.replace(/\D/g,"").length<7){m.textContent="Please enter your phone number.";$("bphone").focus();return}
-  b.disabled=true;b.textContent="Holding your spot…";
+  b.disabled=true;b.textContent="Holding your spot…";fiEv("pay");
   try{
     const c=await post({action:"create",pass:st.pass,ppl:st.ppl,date:st.date,time:st.time,name:st.name,email:st.email,phone:st.phone,snacks:calc().snacks});
     if(!c.ok||!c.checkout_url){loadSlots(st.date,true);return fail(c.error||"Could not start your booking.")}
@@ -254,7 +255,7 @@ function done(k){
 
 document.addEventListener("click",e=>{
   const pk=e.target.closest("[data-pick]");if(pk){st.pass=pk.dataset.pick;render();return}
-  const tm=e.target.closest("[data-time]");if(tm){st.time=tm.dataset.time;$("bmsg").textContent="";render();return}
+  const tm=e.target.closest("[data-time]");if(tm){st.time=tm.dataset.time;fiEv("time");$("bmsg").textContent="";render();return}
   const ad=e.target.closest("[data-add]");if(ad){const n=ad.dataset.add;st.cart={...st.cart,[n]:(st.cart[n]||0)+1};render();return}
   const sb=e.target.closest("[data-sub]");if(sb){const n=sb.dataset.sub,c={...st.cart};c[n]=(c[n]||0)-1;if(c[n]<=0)delete c[n];st.cart=c;render();return}
   const mt=e.target.closest("[data-mt]");if(mt){mtab=mt.dataset.mt;render();return}

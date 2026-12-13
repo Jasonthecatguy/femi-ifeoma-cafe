@@ -51,7 +51,7 @@ a{color:inherit}
   .hello .who{display:none}
   .tabs{order:3;width:100%;overflow-x:auto;scrollbar-width:none;padding-bottom:10px}
   .tabs::-webkit-scrollbar{display:none}
-  .tabs a{font-size:15px;padding:7px 12px;flex:none}
+  .tabs a{font-size:14px;padding:6px 9px;flex:none}
 }
 
 main{padding-block:36px 70px}
@@ -156,6 +156,31 @@ dialog .btns{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
 .src{display:grid;gap:10px;margin-top:16px}
 .src .r{display:grid;grid-template-columns:90px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:14px;font-weight:600}
 .src .r span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:8px 14px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:16px}
+.card h2.ct{font-size:20px;margin-bottom:4px}
+.card .cs{color:var(--mute);font-size:13px;margin:0 0 14px}
+.hb{display:grid;gap:9px}
+.hb .r{display:grid;grid-template-columns:minmax(90px,140px) minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:14px;font-weight:600}
+.hb .r span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .r span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hb .bar{margin:0;height:10px}
+.funnel{display:grid;gap:10px}
+.funnel .f{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr) 110px;gap:12px;align-items:center;font-weight:700;font-size:14px}
+.funnel .f .bar{height:28px;border-radius:8px;margin:0}.funnel .f .bar i{border-radius:8px}
+.funnel .f small{display:block;font-weight:600;color:var(--mute);font-size:12px}
+.funnel .f span:last-child{text-align:right}
+.hours{display:flex;align-items:flex-end;gap:3px;height:120px;border-bottom:1.5px solid var(--line)}
+.hours div{flex:1;background:var(--or);border-radius:3px 3px 0 0;min-height:2px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini div{background:#FFF8F4;border-radius:14px;padding:12px}
+.mini b{display:block;font:900 24px Grandstander,sans-serif}
+.mini span{font-size:13px;color:var(--soft)}
+.wabtn{color:var(--gr);font-weight:800}
+.ok{color:var(--gr);font-weight:800}
+@media(max-width:600px){.funnel .f{grid-template-columns:110px minmax(0,1fr) 70px;gap:8px}.hb .r{grid-template-columns:112px minmax(0,1fr) 40px;gap:8px}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 </style>
 </head>
@@ -177,7 +202,7 @@ dialog .btns{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
   <header class="top"><div class="wrap">
     <a class="brand" href="#home"><img src="/img/logo_orange.png" alt=""><span>Admin</span></a>
     <nav class="tabs" aria-label="Admin pages">
-      <a href="#home">Home</a><a href="#bookings">Bookings</a><a href="#payments">Payments</a><a href="#services">Services</a>
+      <a href="#home">Home</a><a href="#bookings">Bookings</a><a href="#payments">Payments</a><a href="#services">Services</a><a href="#insights">Insights</a>
     </nav>
     <span class="sp"></span>
     <span class="hello"><span class="who">Hello Fémi &amp; Ifẹọma 🐾</span><button class="icon" id="refresh" type="button" aria-label="Refresh">↻</button><button class="icon" id="logout" type="button">Sign out</button></span>
@@ -244,6 +269,44 @@ dialog .btns{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
       <div class="phead"><h1>Services</h1><button class="btn or" type="button" id="addSvc">＋ Add a service</button></div>
       <p class="note" style="margin:-8px 0 20px">Switched-on services show on the website and can be booked straight away. Price changes apply to new bookings only.</p>
       <div class="svcs" id="svcList"></div>
+    </section>
+    <!-- INSIGHTS -->
+    <section data-page="insights" hidden>
+      <div class="phead"><h1>Insights</h1>
+        <div class="ctrl" style="align-items:center"><div class="seg" role="group" aria-label="Date range" id="iRange"><button type="button" data-r="7">7 days</button><button type="button" data-r="30">30 days</button><button type="button" data-r="90">90 days</button></div></div>
+      </div>
+      <div class="stats">
+        <div class="card stat"><div class="lab">Visitors</div><div class="val" id="iVis">–</div><div class="sub" id="iVisS"></div></div>
+        <div class="card stat"><div class="lab">Returning visitors</div><div class="val" id="iRet">–</div><div class="sub" id="iRetS"></div></div>
+        <div class="card stat"><div class="lab">Visitors who booked</div><div class="val" id="iConv">–</div><div class="sub" id="iConvS"></div></div>
+        <div class="card stat"><div class="lab">Not completed</div><div class="val" id="iLost">–</div><div class="sub" id="iLostS"></div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px"><h2 class="ct">Booking funnel</h2><p class="cs">Where people drop off between visiting the site and paying. Each step counts a visitor once a day.</p><div class="funnel" id="iFunnel"></div></div>
+
+      <div class="card" style="margin-bottom:16px">
+        <h2 class="ct">Abandoned &amp; failed payments</h2><p class="cs" id="iAbS">Bookings where the guest started paying but didn't finish. Follow up on WhatsApp to win them back.</p>
+        <div class="tw"><table><thead><tr><th>Started</th><th>Name</th><th>Pass</th><th>Visit</th><th class="num">Amount</th><th>Status</th><th>Follow up</th></tr></thead><tbody id="iAbBody"></tbody></table></div>
+        <p class="empty" id="iAbEmpty" hidden>No abandoned or failed payments in this period. 🎉</p>
+      </div>
+
+      <div class="igrid">
+        <div class="card"><h2 class="ct">Where visitors are</h2><p class="cs">From each visitor's device time zone, so it shows the country or region, not the exact city.</p><div class="hb" id="iLoc"></div></div>
+        <div class="card"><h2 class="ct">Where they come from</h2><p class="cs">The link that brought them to the site</p><div class="hb" id="iSrc"></div></div>
+        <div class="card"><h2 class="ct">Devices</h2><p class="cs">What visitors use to browse</p><div class="hb" id="iDev"></div></div>
+        <div class="card"><h2 class="ct">Most visited pages</h2><p class="cs">Page views</p><div class="hb" id="iPages"></div></div>
+        <div class="card"><h2 class="ct">Busiest hours online</h2><p class="cs">Page views by hour, Lagos time</p><div class="hours" id="iHours"></div><div class="axis"><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span><span>11pm</span></div></div>
+        <div class="card"><h2 class="ct">Browser language</h2><p class="cs">Visitors' device language</p><div class="hb" id="iLang"></div></div>
+      </div>
+
+      <div class="shead" style="margin-top:10px"><h2>Your guests</h2><span class="note">From paid bookings made in this period</span></div>
+      <div class="igrid">
+        <div class="card"><h2 class="ct">At a glance</h2><p class="cs">&nbsp;</p><div class="mini" id="iGuest"></div></div>
+        <div class="card"><h2 class="ct">Passes booked</h2><p class="cs">Number of guests</p><div class="hb" id="iPass"></div></div>
+        <div class="card"><h2 class="ct">Favourite days</h2><p class="cs">Visits by day of the week</p><div class="hb" id="iDow"></div></div>
+        <div class="card"><h2 class="ct">Favourite times</h2><p class="cs">Visits by start time</p><div class="hb" id="iTimes"></div></div>
+      </div>
+      <p class="note" style="margin-top:18px">No cookies and no personal data are used for visitor numbers. Age and gender aren't collected. Detailed visitor tracking started on 13 Dec 2026.</p>
     </section>
   </main>
 </div>
@@ -320,7 +383,7 @@ $("copy").onclick=()=>{navigator.clipboard?.writeText("https://femiandifeoma.com
 
 /* ── routing ── */
 function route(){
-  const p=(location.hash||"#home").slice(1),pg=["home","bookings","payments","services"].includes(p)?p:"home";
+  const p=(location.hash||"#home").slice(1),pg=["home","bookings","payments","services","insights"].includes(p)?p:"home";
   document.querySelectorAll("[data-page]").forEach(s=>s.hidden=s.dataset.page!==pg);
   document.querySelectorAll(".tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+pg)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   window.scrollTo(0,0);
@@ -363,7 +426,73 @@ function timeline(list,asc,limit){
 document.addEventListener("click",e=>{const s=e.target.closest(".slot");if(!s||e.target.closest("a"))return;const u=s.querySelector(".guests"),o=u.hidden;u.hidden=!o;s.setAttribute("aria-expanded",o)});
 
 /* ── render ── */
-function render(){if(!D)return;renderHome();renderBookings();renderPayments();renderServices()}
+function render(){if(!D)return;renderHome();renderBookings();renderPayments();renderServices();renderInsights()}
+
+/* ── insights ── */
+let iRange=30;try{iRange=+(localStorage.getItem("fi-irange")||30)}catch(_){}
+const TZC={"Africa/Lagos":"Nigeria","Africa/Accra":"Ghana","Africa/Abidjan":"Côte d'Ivoire / West Africa","Africa/Douala":"Cameroon","Africa/Kinshasa":"DR Congo","Africa/Johannesburg":"South Africa","Africa/Nairobi":"Kenya","Africa/Cairo":"Egypt","Africa/Casablanca":"Morocco","Europe/London":"United Kingdom","Europe/Dublin":"Ireland","Europe/Paris":"France","Europe/Berlin":"Germany","Europe/Amsterdam":"Netherlands","Europe/Madrid":"Spain","Europe/Rome":"Italy","America/Toronto":"Canada","America/Vancouver":"Canada","Asia/Dubai":"UAE","Asia/Kolkata":"India","Asia/Calcutta":"India","Asia/Shanghai":"China","Asia/Tokyo":"Japan","Australia/Sydney":"Australia","Asia/Riyadh":"Saudi Arabia","Asia/Qatar":"Qatar"};
+const tzLabel=t=>TZC[t]||(/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Detroit|Indiana|Kentucky|Anchorage|Boise)/.test(t)?"United States":/^Europe\//.test(t)?"Europe ("+t.split("/")[1].replace(/_/g," ")+")":t==="unknown"?"Unknown":t.split("/").pop().replace(/_/g," "));
+let LN;try{LN=new Intl.DisplayNames(["en"],{type:"language"})}catch(_){}
+const langLabel=c=>c==="xx"?"Unknown":(LN?LN.of(c):c)||c;
+const PAGES={"/":"Home","/home/":"Home (laptop)","/book/":"Book","/cats/":"The cats","/moments/":"Moments","/menu/":"Menu","/faq/":"FAQ","/find-us/":"Find us"};
+function bars(id,obj,fmtK,limit=8,color){
+  const e=Object.entries(obj).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,limit),mx=Math.max(1,...e.map(x=>x[1])),tot=Object.values(obj).reduce((a,b)=>a+b,0)||1;
+  $(id).innerHTML=e.length?e.map(([k,n])=>`<div class="r"><span title="${esc(fmtK?fmtK(k):k)}">${esc(fmtK?fmtK(k):k)}</span><div class="bar"><i style="width:${Math.round(n/mx*100)}%;${color?`background:${color}`:""}"></i></div><span>${Math.round(n/tot*100)}%</span></div>`).join(""):`<p class="note" style="margin:0">No data yet for this period.</p>`;
+}
+function renderInsights(){
+  document.querySelectorAll("#iRange [data-r]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.r===iRange));
+  const from=addDays(D.today,-(iRange-1)),inR=d=>d>=from&&d<=D.today;
+  // aggregate insight counts
+  const C={};(D.insights||[]).filter(x=>inR(x.date)).forEach(x=>{for(const k in x.c)C[k]=(C[k]||0)+x.c[k]});
+  const pick=pre=>{const o={};for(const k in C)if(k.startsWith(pre))o[k.slice(pre.length)]=C[k];return o};
+  const T=(D.traffic||[]).filter(t=>inR(t.date));
+  const vis=T.reduce((s,t)=>s+t.visitors,0),views=T.reduce((s,t)=>s+t.views,0);
+  const src={};D.sources.forEach(k=>src[k]=0);T.forEach(t=>D.sources.forEach(k=>src[k]+=t.src[k]||0));
+  // bookings created in range
+  const B=D.bookings.filter(b=>inR((b.created||"").slice(0,10)));
+  const paidB=B.filter(b=>b.status==="paid");
+  const lostB=B.filter(b=>b.status==="unpaid"||b.status==="expired"||b.status==="check amount");
+  $("iVis").textContent=fmt(vis);$("iVisS").textContent=`${fmt(views)} page views · ${vis?(views/vis).toFixed(1):0} per visitor`;
+  const rt=pick("ret:"),rn=(rt.new||0)+(rt.returning||0);
+  $("iRet").textContent=rn?Math.round((rt.returning||0)/rn*100)+"%":"–";$("iRetS").textContent=rn?`${fmt(rt.returning||0)} came back · ${fmt(rt.new||0)} new`:"Starts counting from today";
+  $("iConv").textContent=vis?((paidB.length/vis)*100).toFixed(1)+"%":"–";$("iConvS").textContent=`${fmt(paidB.length)} paid booking${paidB.length===1?"":"s"}`;
+  $("iLost").textContent=fmt(lostB.length);$("iLostS").textContent=lostB.length?`${naira(lostB.reduce((s,b)=>s+b.amount,0))} not collected · ${B.length?Math.round(paidB.length/(paidB.length+lostB.length||1)*100):0}% of started payments succeeded`:"No lost payments";
+  // funnel
+  const iDays=new Set((D.insights||[]).filter(x=>inR(x.date)).map(x=>x.date)),fVis=T.filter(t=>iDays.has(t.date)).reduce((s,t)=>s+t.visitors,0);
+  const steps=[["Visited the site","Any page",fVis],["Opened booking page","/book",C["f:book"]||0],["Picked a time","Chose a slot",C["f:time"]||0],["Pressed Pay","Went to Bachs",Math.max(C["f:pay"]||0,0)],["Paid","Booking confirmed",paidB.length]];
+  const top=Math.max(1,steps[0][2]);
+  $("iFunnel").innerHTML=steps.map((s,i)=>{const prev=i?steps[i-1][2]:0,drop=i&&prev?Math.round((1-s[2]/prev)*100):null;
+    return `<div class="f"><span>${s[0]}<small>${s[1]}</small></span><div class="bar"><i style="width:${Math.max(1,Math.round(s[2]/top*100))}%;background:${i===4?"var(--gr)":"var(--or)"}"></i></div><span>${fmt(s[2])}${drop!=null&&drop>0?`<small>−${drop}% from last step</small>`:""}</span></div>`}).join("");
+  // abandoned list
+  const laterPaid=b=>D.bookings.some(x=>x.status==="paid"&&x.created>=b.created&&(String(x.phone).replace(/\D/g,"").slice(-10)===String(b.phone).replace(/\D/g,"").slice(-10)||(x.email&&x.email===b.email)));
+  const L=lostB.slice().sort((a,b)=>b.created.localeCompare(a.created));
+  $("iAbEmpty").hidden=!!L.length;
+  $("iAbBody").innerHTML=L.map(b=>{
+    const wa=String(b.phone).replace(/\D/g,"").replace(/^0/,"234");
+    const msg=`Hi ${String(b.name).split(" ")[0]}, this is Fémi & Ifẹọma Cat Café 🐾 We noticed your booking for ${b.pass} on ${DM(b.date)} didn't go through. Would you like help finishing it? You can book again here: https://femiandifeoma.com/book/`;
+    const st=b.status==="check amount"?`<span class="badge warn">Amount mismatch</span>`:b.status==="expired"?`<span class="badge grey">Expired</span>`:`<span class="badge grey">Not paid</span>`;
+    const fu=laterPaid(b)?`<span class="ok">✓ Booked later</span>`:`<a class="wabtn" href="https://wa.me/${esc(wa)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp →</a> · <a href="tel:${esc(b.phone)}">Call</a>`;
+    return `<tr><td>${esc(b.created.replace("T"," "))}</td><td>${esc(b.name)}</td><td>${esc(b.pass)} × ${b.ppl}</td><td>${esc(DM(b.date))}, ${esc(b.time==="All day"?"all day":ampm(+String(b.time).slice(0,2)))}</td><td class="num">${naira(b.amount)}</td><td>${st}</td><td>${fu}</td></tr>`}).join("");
+  // breakdowns
+  const loc={};for(const [k,n] of Object.entries(pick("tz:"))){const l=tzLabel(k);loc[l]=(loc[l]||0)+n}
+  bars("iLoc",loc);bars("iSrc",src,null,8,"var(--gr)");
+  bars("iDev",pick("dev:"),k=>({phone:"Phone",tablet:"Tablet",desktop:"Laptop / desktop",other:"Other"}[k]||k));
+  bars("iPages",pick("page:"),k=>PAGES[k]||k,8,"var(--gr)");
+  bars("iLang",pick("lang:"),langLabel);
+  const hrs=pick("hour:"),hm=Math.max(1,...Object.values(hrs));
+  $("iHours").innerHTML=Array.from({length:24},(_,h)=>`<div style="height:${Math.round((hrs[h]||0)/hm*100)}%" title="${ampm(h)}: ${hrs[h]||0} views"></div>`).join("");
+  // guests
+  const guests=paidB.reduce((s,b)=>s+b.ppl,0);
+  const key=b=>String(b.phone).replace(/\D/g,"").slice(-10)||b.email;
+  const allPaid=D.bookings.filter(b=>b.status==="paid"),cnt={};allPaid.forEach(b=>cnt[key(b)]=(cnt[key(b)]||0)+1);
+  const people=new Set(paidB.map(key)),rep=[...people].filter(k=>cnt[k]>1).length;
+  const lead=paidB.map(b=>Math.max(0,(dObj(b.date)-dObj(b.created.slice(0,10)))/864e5));
+  const snk=paidB.filter(b=>b.snacks).length;
+  $("iGuest").innerHTML=[[fmt(guests),"guests"],[paidB.length?(guests/paidB.length).toFixed(1):"–","people per booking"],[people.size?Math.round(rep/people.size*100)+"%":"–","repeat guests"],[paidB.length?naira(paidB.reduce((s,b)=>s+b.amount,0)/paidB.length):"–","average booking"],[lead.length?(lead.reduce((a,b)=>a+b,0)/lead.length).toFixed(1)+" days":"–","booked ahead"],[paidB.length?Math.round(snk/paidB.length*100)+"%":"–","add snacks"]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
+  const pp={},dw={},tm={};paidB.forEach(b=>{pp[b.pass]=(pp[b.pass]||0)+b.ppl;const w=WD(b.date);dw[w]=(dw[w]||0)+b.ppl;const t=b.time==="All day"?"All day":ampm(+String(b.time).slice(0,2));tm[t]=(tm[t]||0)+b.ppl});
+  bars("iPass",pp);bars("iDow",dw,null,7,"var(--gr)");bars("iTimes",tm,null,8);
+}
+$("iRange").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;iRange=+b.dataset.r;try{localStorage.setItem("fi-irange",iRange)}catch(_){}renderInsights()});
 function renderHome(){
   const P=paid(),m=D.today.slice(0,7),PM=P.filter(b=>b.date.slice(0,7)===m);
   $("hBkM").textContent=fmt(PM.length);$("hBkMs").textContent=fmt(PM.reduce((s,b)=>s+b.ppl,0))+" guests";

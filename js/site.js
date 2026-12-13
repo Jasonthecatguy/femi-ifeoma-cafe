@@ -20,9 +20,28 @@ const CAFE_WA = "2349119092562";
     const src = /instagram|\big\b/.test(t) ? "Instagram" : /google/.test(t) ? "Google" : /whatsapp|wa\.me/.test(t) ? "WhatsApp"
       : /tiktok/.test(t) ? "TikTok" : /facebook|\bfb\b/.test(t) ? "Facebook"
       : (!r && !u) || r.indexOf(location.hostname) >= 0 ? "Direct" : "Other";
-    fetch(BOOKING_API + "?action=hit&v=" + (seen ? 0 : 1) + "&src=" + src, { mode: "no-cors", keepalive: true }).catch(function () {});
+    let first = localStorage.getItem("fi-first");
+    if (!first) { first = day; localStorage.setItem("fi-first", day); }
+    const w = Math.min(screen.width || innerWidth, screen.height || innerHeight);
+    const dev = /iPad|Tablet/i.test(navigator.userAgent) || (w >= 600 && w < 1000 && "ontouchstart" in window) ? "tablet" : w < 600 ? "phone" : "desktop";
+    let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    const qs = "&src=" + src + "&p=" + encodeURIComponent(location.pathname) + "&d=" + dev + "&tz=" + encodeURIComponent(tz)
+      + "&lang=" + encodeURIComponent((navigator.language || "").slice(0, 5)) + "&r=" + (first !== day ? 1 : 0);
+    fetch(BOOKING_API + "?action=hit&v=" + (seen ? 0 : 1) + qs, { mode: "no-cors", keepalive: true }).catch(function () {});
   } catch (e) {}
 })();
+
+/* Booking funnel: book page opened, time picked, Pay pressed. Once per visitor per day, no personal data. */
+function fiEv(e) {
+  if (!BOOKING_API) return;
+  try {
+    const d = new Date(new Date().toLocaleString("en-US", { timeZone: "Africa/Lagos" }));
+    const day = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(), k = "fi-ev-" + e;
+    if (localStorage.getItem(k) === day) return;
+    localStorage.setItem(k, day);
+    fetch(BOOKING_API + "?action=ev&e=" + e, { mode: "no-cors", keepalive: true }).catch(function () {});
+  } catch (x) {}
+}
 
 /* Live services (names, prices, on/off) set on the admin Services page.
    fiServices(cb): cb(list) with the switched-on services, or cb(null) if they can't be loaded.
