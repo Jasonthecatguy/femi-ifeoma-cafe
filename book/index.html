@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a visit · Fémi &amp; Ifẹọma Cat Café</title>
+<meta name="description" content="Book a Solo, Kids, PlayDate or Co-work pass at Fémi &amp; Ifẹọma Cat Café, 84 Adetola Street, Aguda, Surulere, Lagos. Pick a time and pay online.">
+<meta property="og:title" content="Book a visit · Fémi &amp; Ifẹọma Cat Café">
+<meta property="og:description" content="Pick a pass and a time, pay online, and come meet the cats.">
+<meta property="og:image" content="https://femiandifeoma.com/img/p_eight.webp">
+<link rel="icon" type="image/png" href="/img/logo_orange.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800;900&family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js"></script>
+<style>
+/* booking */
+.planbg{background:var(--bg)}
+.plan{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+.steps{display:grid;gap:28px}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.num{width:42px;height:42px;border-radius:50%;background:var(--gr);color:var(--bg);display:grid;place-items:center;font:900 20px/1 Grandstander,sans-serif}
+.step h3{font-size:24px;margin:8px 0 12px}
+.passes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pc{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:8px 12px 8px 8px;cursor:pointer;font:inherit;color:inherit;box-shadow:3px 3px 0 var(--ink);transition:transform .12s}
+.pc img{width:64px;height:64px;border-radius:12px;object-fit:cover;object-position:center 30%}
+.pc b{display:block;font:900 18px/1.05 Grandstander,sans-serif}
+.pc .pr{display:block;font-weight:800;color:var(--ord);margin-top:4px}
+.pc .pr small{color:var(--soft);font-weight:600}
+.pc .lb{display:block;font-size:12px;color:var(--soft);margin-top:2px}
+.pc[aria-pressed=true]{background:var(--or);color:#fff;transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.pc[aria-pressed=true] .pr,.pc[aria-pressed=true] .pr small,.pc[aria-pressed=true] .lb{color:#fff}
+.stepper{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:4px}
+.stepper button{width:40px;height:40px;border-radius:50%;border:0;background:var(--mi);color:var(--ink);font:800 20px/1 'Inter Tight',sans-serif;cursor:pointer}
+.stepper output{min-width:2.4em;text-align:center;font-weight:800;font-size:18px}
+.dt{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dt input{font:16px 'Inter Tight',sans-serif;min-height:46px;padding:0 14px;border-radius:14px;border:2.5px solid var(--ink);background:#fff;color:var(--ink)}
+.note{font-size:14px;color:var(--soft)}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2.5px solid var(--ink);background:#fff;color:var(--ink);font:700 15px 'Inter Tight',sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--or);color:#fff}
+.times{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.times .chip{min-width:78px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:6px 10px}
+.times .chip small{font:600 11px 'Inter Tight',sans-serif;opacity:.75;margin-top:2px}
+.times .chip:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fields label{display:grid;gap:6px;font-size:14px;font-weight:700}
+.fields label.full{grid-column:1/-1}
+.fields input{font:16px 'Inter Tight',sans-serif;min-height:48px;padding:0 14px;border-radius:14px;border:2.5px solid var(--ink);background:#fff;color:var(--ink);width:100%}
+@media(max-width:560px){.fields{grid-template-columns:minmax(0,1fr)}.passes{gap:8px}.pc{grid-template-columns:48px minmax(0,1fr);gap:8px;padding:6px 8px 6px 6px;border-radius:14px}.pc img{width:48px;height:48px;border-radius:10px}.pc b{font-size:16px}.pc .pr{font-size:14px}.step{grid-template-columns:minmax(0,1fr)}.num{width:34px;height:34px;font-size:17px;position:absolute;margin-top:4px}.step>div{padding-left:46px}.step{position:relative}.passes{margin-left:-46px}}
+.ticket{position:sticky;top:110px;background:#fff;color:var(--ink);padding:26px 24px 38px;display:grid;gap:12px;transform:rotate(1.2deg);box-shadow:0 18px 40px rgba(12,12,12,.2);border-top:12px solid var(--gr);--z:14px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--z) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--z) 100%}
+.ticket h3{font-size:28px}
+.ticket ul{list-style:none;margin:4px 0 0;padding:12px 0 0;display:grid;gap:8px;border-top:2px dashed var(--line)}
+.ticket li{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.ticket li span:last-child{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.ticket li.disc{color:var(--ord);font-weight:800}
+.ticket .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--line);padding-top:12px}
+.ticket .tot b{font:900 40px/1 Grandstander,sans-serif;white-space:nowrap;color:var(--or)}
+.ticket .btn{width:100%}
+.ticket small{font-size:13px;color:var(--soft)}
+.ticket .wa{font-size:14px;font-weight:700;color:var(--gr)}
+.bmsg{font-size:14px;font-weight:700;margin:0;padding:10px 12px;border-radius:12px;background:var(--pe);color:var(--ord)}
+.bmsg:empty{display:none}
+.done{display:grid;gap:12px}
+.done .big{font:900 32px/1 Grandstander,sans-serif;color:var(--gr)}
+.done .ref{font:800 20px 'Inter Tight',sans-serif;letter-spacing:.04em;background:var(--mi);padding:8px 12px;border-radius:12px;justify-self:start}
+.clr{background:none;border:0;color:var(--soft);font:700 14px 'Inter Tight',sans-serif;text-decoration:underline;cursor:pointer;justify-self:start;padding:6px 0}
+@media(max-width:860px){.plan{grid-template-columns:minmax(0,1fr)}.ticket{position:static;transform:none}}
+
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="/" aria-label="Fémi &amp; Ifẹọma Cat Café, home"><img src="/img/logo_orange.png" alt="Fémi &amp; Ifẹọma Cat Café"></a>
+  <nav aria-label="Pages"><a href="/book/" aria-current="page">Book</a><a href="/cats/">The cats</a><a href="/menu/">Menu</a><a href="/faq/">FAQ</a><a href="/#find">Find us</a></nav>
+  <a class="btn bo" href="/book/">Book a visit</a>
+</div></header>
+
+<main>
+<section class="planbg sec" id="plan" aria-labelledby="plan-h" style="padding-top:clamp(28px,5vw,56px)">
+  <div class="wrap">
+    <div class="shead"><div><span class="tag g">Book online</span><h1 id="plan-h" style="font-size:clamp(44px,7vw,96px);color:var(--or);margin-top:14px">Book your visit</h1></div><p>Pick a pass, a day and a time, then pay securely online. You'll get a confirmation email straight away.</p></div>
+    <div class="plan">
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><h3>Choose a pass</h3><div class="passes" id="passes" role="group" aria-label="Pass"></div></div></div>
+        <div class="step"><span class="num">2</span><div><h3>How many people?</h3><div class="stepper"><button type="button" id="ppl-minus" aria-label="Fewer people">−</button><output id="ppl" aria-live="polite">1</output><button type="button" id="ppl-plus" aria-label="More people">+</button></div></div></div>
+        <div class="step"><span class="num">3</span><div><h3>When are you coming?</h3><div class="dt"><label for="vdate" class="note">Date</label><input type="date" id="vdate"><span class="note" id="dnote"></span></div><div class="times" id="times" role="group" aria-label="Time"></div></div></div>
+        <div class="step"><span class="num">4</span><div><h3>Your details</h3><div class="fields"><label class="full">Full name<input id="bname" autocomplete="name" maxlength="80"></label><label>Email<input id="bemail" type="email" autocomplete="email" maxlength="120"></label><label>Phone / WhatsApp<input id="bphone" type="tel" autocomplete="tel" maxlength="30" placeholder="080..."></label></div></div></div>
+      </div>
+      <aside class="ticket" aria-live="polite" id="ticket">
+        <div id="tmain" style="display:grid;gap:12px">
+          <h3>Your visit</h3>
+          <ul id="tlines"></ul>
+          <div class="tot"><span>To pay</span><b id="ttotal">₦0</b></div>
+          <p class="bmsg" id="bmsg" role="alert"></p>
+          <button type="button" class="btn bo" id="paybtn">Pay &amp; book</button>
+          <small>Secure payment by Bachs (card or bank transfer). Snacks and drinks are ordered at the café, see the <a href="/menu/">menu</a>.</small>
+          <a class="wa" id="wa" href="https://wa.me/2349119092562">Questions? Ask us on WhatsApp →</a>
+        </div>
+        <div class="done" id="tdone" hidden></div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="mark" aria-hidden="true">Fémi <span>&amp;</span> Ifẹọma</div>
+    <nav class="links" aria-label="Footer"><a href="/book/">Book a visit</a><a href="/cats/">The cats</a><a href="/menu/">Menu</a><a href="/faq/">FAQ</a><a href="https://www.instagram.com/femiandifeoma/">Instagram</a></nav>
+    <div class="row">
+      <img src="/img/logo_cream.png" alt="Fémi &amp; Ifẹọma Cat Café" loading="lazy">
+      <span>84 Adetola Street, Aguda, Surulere, Lagos · Mon – Sat 10am – 8pm · Sun 12pm – 8pm</span>
+      <span>© 2026 Fémi &amp; Ifẹọma Cat Café · from <a href="https://jasonthecatguy.com/">Jason the Cat Guy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const P=[
+ {id:"solo",name:"Solo pass",price:24000,dur:"60 min",img:"p_wave.webp",lab:"Just you"},
+ {id:"kids",name:"Kids pass",price:15000,dur:"60 min",img:"p_kitten.webp",lab:"0–8 yrs"},
+ {id:"play",name:"PlayDate",price:10000,dur:"60 min",img:"p_stretch.webp",lab:"Playtime"},
+ {id:"cowork",name:"Co-work",price:6000,dur:"All day",img:"p_pair.webp",lab:"Work"}];
+const H=[["Mon","10am – 8pm",10],["Tue","10am – 8pm",10],["Wed","10am – 8pm",10],["Thu","10am – 8pm",10],["Fri","10am – 8pm",10],["Sat","10am – 8pm",10],["Sun","12pm – 8pm",12]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const naira=n=>"₦"+Math.round(n).toLocaleString("en-NG");
+const lagos=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Lagos"}));
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const t12=t=>{const h=+t.slice(0,2);return (h%12||12)+(h<12?"am":"pm")};
+const live=!!BOOKING_API;
+const PROMO_END="2026-12-30",inShrine=d=>d>="2026-12-08"&&d<=PROMO_END,promoOn=ymd(lagos)<=PROMO_END;
+let st={pass:"solo",ppl:1,date:ymd(lagos),time:"",name:"",email:"",phone:""};
+try{const s=JSON.parse(localStorage.getItem("fi-plan")||"null");if(s&&s.pass&&P.some(p=>p.id===s.pass))st={...st,...s,time:"",date:s.date&&s.date>=ymd(lagos)?s.date:ymd(lagos)}}catch(e){}
+const save=()=>{try{localStorage.setItem("fi-plan",JSON.stringify({...st,time:""}))}catch(e){}};
+
+/* availability */
+const slotCache={};let slotErr="";
+function localSlots(date){const wd=(new Date(date+"T12:00:00").getDay()+6)%7,open=H[wd][2],today=date===ymd(lagos),out=[];
+  for(let h=open;h<20;h++){if(today&&h<=lagos.getHours())continue;out.push({t:pad(h)+":00",left:null})}
+  return {slots:out,cowork:{left:today&&lagos.getHours()>=19?0:null}}}
+function loadSlots(date,force){
+  if(!live){slotCache[date]=localSlots(date);return}
+  if(slotCache[date]&&!force)return;
+  slotCache[date]="loading";slotErr="";
+  fetch(BOOKING_API+"?action=slots&date="+encodeURIComponent(date)).then(r=>r.json()).then(j=>{
+    if(!j.ok)throw new Error(j.error||"Could not load times");slotCache[date]=j;render()
+  }).catch(e=>{delete slotCache[date];slotErr=e.message||"Could not load times. Check your connection.";render()});
+}
+function renderTimes(){
+  const box=$("times"),sc=slotCache[st.date];
+  if(st.pass==="cowork"){
+    const left=sc&&sc!=="loading"?sc.cowork.left:null;
+    st.time="All day";
+    box.innerHTML=left===0?`<span class="note">Co-work is full that day. Please pick another date.</span>`:`<span class="note">Co-work is all day, from opening to 8pm${left!=null?` · ${left} spot${left===1?"":"s"} left`:""}.</span>`;
+    if(left===0)st.time="";return}
+  if(st.time==="All day")st.time="";
+  if(slotErr){box.innerHTML=`<span class="note">${esc(slotErr)}</span> <button type="button" class="chip" id="retry">Try again</button>`;return}
+  if(!sc||sc==="loading"){box.innerHTML=`<span class="note">Checking free times…</span>`;return}
+  if(!sc.slots.length){box.innerHTML=`<span class="note">No times left that day. Please pick another date.</span>`;st.time="";return}
+  const ok=t=>{const s=sc.slots.find(x=>x.t===t);return s&&(s.left==null||s.left>=st.ppl)};
+  if(st.time&&!ok(st.time))st.time="";
+  box.innerHTML=sc.slots.map(s=>{const full=s.left!=null&&s.left<st.ppl;return `<button type="button" class="chip" data-time="${s.t}" aria-pressed="${s.t===st.time}"${full?" disabled":""}>${t12(s.t)}${s.left!=null?`<small>${s.left===0?"full":s.left+" left"}</small>`:""}</button>`}).join("");
+}
+function calc(){
+  const p=P.find(x=>x.id===st.pass)||P[0],lines=[],gross=p.price*st.ppl;let pay=gross;
+  lines.push([`${p.name} × ${st.ppl}`,naira(gross),""]);
+  if(inShrine(st.date)){const d=Math.round(gross*.2);pay-=d;lines.push(["Cat Shrine 20% off","−"+naira(d),"disc"])}
+  return {p,lines,pay};
+}
+function render(){
+  loadSlots(st.date);
+  $("passes").innerHTML=P.map(p=>`<button type="button" class="pc" data-pick="${p.id}" aria-pressed="${p.id===st.pass}"><img src="/img/${p.img}" alt=""><span><b>${esc(p.name)}</b><span class="pr">${naira(p.price)}</span><span class="lb">${p.dur} · ${esc(p.lab)}</span></span></button>`).join("");
+  $("ppl").textContent=st.ppl;$("vdate").value=st.date;$("vdate").min=ymd(lagos);
+  const mx=new Date(lagos);mx.setDate(mx.getDate()+60);$("vdate").max=ymd(mx);
+  const dd=new Date(st.date+"T12:00:00"),wd=(dd.getDay()+6)%7;
+  $("dnote").textContent=isNaN(dd)?"":`${H[wd][0]}: open ${H[wd][1]}`;
+  renderTimes();
+  const {lines,pay}=calc();
+  const when=st.time?`${dd.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}, ${st.time==="All day"?"all day":t12(st.time)}`:"Pick a time";
+  $("tlines").innerHTML=`<li><span>When</span><span>${esc(when)}</span></li>`+lines.map(l=>`<li class="${l[2]}"><span>${esc(l[0])}</span><span>${esc(l[1])}</span></li>`).join("");
+  $("ttotal").textContent=naira(pay);
+  if(live){if(!$("paybtn").disabled)$("paybtn").textContent=`Pay ${naira(pay)} & book`}
+  else{$("paybtn").disabled=true;$("paybtn").textContent="Online booking opens soon"}
+  const msg=`Hi Fémi & Ifẹọma! I'd like to visit on ${st.date}${st.time?` (${st.time==="All day"?"all day":t12(st.time)})`:""}: ${lines[0][0]}.`;
+  $("wa").href=`https://wa.me/${CAFE_WA}?text=`+encodeURIComponent(msg);
+  save();
+}
+
+/* payment: Bachs checkout, then back to ?booked=REF */
+const post=o=>fetch(BOOKING_API,{method:"POST",body:JSON.stringify(o)}).then(r=>r.json());
+function fail(m){$("bmsg").textContent=m;$("paybtn").disabled=false;render()}
+async function pay(){
+  const b=$("paybtn"),m=$("bmsg");m.textContent="";
+  st.name=$("bname").value.trim();st.email=$("bemail").value.trim();st.phone=$("bphone").value.trim();save();
+  if(!st.time){m.textContent=st.pass==="cowork"?"Co-work is full that day. Please pick another date.":"Please pick a time.";$("times").scrollIntoView({behavior:"smooth",block:"center"});return}
+  if(st.name.length<2){m.textContent="Please enter your name.";$("bname").focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.email)){m.textContent="Please enter a valid email.";$("bemail").focus();return}
+  if(st.phone.replace(/\D/g,"").length<7){m.textContent="Please enter your phone number.";$("bphone").focus();return}
+  b.disabled=true;b.textContent="Holding your spot…";
+  try{
+    const c=await post({action:"create",pass:st.pass,ppl:st.ppl,date:st.date,time:st.time,name:st.name,email:st.email,phone:st.phone,snacks:[]});
+    if(!c.ok||!c.checkout_url){loadSlots(st.date,true);return fail(c.error||"Could not start your booking.")}
+    b.textContent="Opening secure payment…";location.href=c.checkout_url;
+  }catch(e){fail("Couldn't connect. Please check your internet and try again.")}
+}
+async function confirmReturn(ref){
+  $("paybtn").disabled=true;$("paybtn").textContent="Confirming your payment…";
+  window.scrollTo(0,0);
+  for(let i=0;i<6;i++){
+    try{const r=await post({action:"confirm",ref});if(r.ok)return done(r.booking);if(r.pending===false||i===5)return fail(r.error)}
+    catch(e){if(i===5)return fail(`We couldn't confirm your payment here. Don't pay again. Message us on WhatsApp with reference ${ref}.`)}
+    await new Promise(r=>setTimeout(r,3000));
+  }
+}
+function done(k){
+  delete slotCache[st.date];
+  const time=/^\d\d:00$/.test(k.time)?t12(k.time):k.time;
+  const msg=`Hi Fémi & Ifẹọma! I just booked: ${k.ref}\n${k.ppl} × ${k.pass}\n${k.dateLong}, ${time}\nName: ${k.name}`;
+  $("tmain").hidden=true;const d=$("tdone");d.hidden=false;
+  d.innerHTML=`<div class="big">You're booked! 🐾</div><p style="margin:0">Paid ${naira(k.amount)}. A confirmation email is on its way to <b>${esc(k.email)}</b>.</p><span class="ref">${esc(k.ref)}</span><ul style="list-style:none;padding:0;margin:0;display:grid;gap:6px"><li><b>${esc(k.ppl+" × "+k.pass)}</b></li><li>${esc(k.dateLong)}, ${esc(time)}</li></ul><p style="margin:0;color:var(--soft);font-size:14px">Show your reference when you arrive. Peek at the <a href="/menu/">menu</a> before you come.</p><a class="btn bg" href="https://wa.me/${CAFE_WA}?text=${encodeURIComponent(msg)}">Send it to us on WhatsApp</a><button type="button" class="clr" id="again">Make another booking</button>`;
+  $("ticket").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+document.addEventListener("click",e=>{
+  const pk=e.target.closest("[data-pick]");if(pk){st.pass=pk.dataset.pick;render();return}
+  const tm=e.target.closest("[data-time]");if(tm){st.time=tm.dataset.time;$("bmsg").textContent="";render();return}
+  if(e.target.closest("#retry")){slotErr="";loadSlots(st.date,true);render();return}
+  if(e.target.closest("#again")){$("tdone").hidden=true;$("tmain").hidden=false;$("paybtn").disabled=false;st.time="";loadSlots(st.date,true);render()}
+});
+$("ppl-minus").onclick=()=>{st.ppl=Math.max(1,st.ppl-1);render()};
+$("ppl-plus").onclick=()=>{st.ppl=Math.min(20,st.ppl+1);render()};
+$("vdate").onchange=e=>{if(e.target.value){st.date=e.target.value;st.time="";render()}};
+$("paybtn").onclick=pay;
+["bname","bemail","bphone"].forEach(id=>$(id).addEventListener("input",()=>{$("bmsg").textContent=""}));
+$("bname").value=st.name;$("bemail").value=st.email;$("bphone").value=st.phone;
+{const q=new URLSearchParams(location.search),bk=q.get("booked"),cx=q.get("cancelled");
+ const pq=q.get("pass");if(pq&&P.some(p=>p.id===pq)){st.pass=pq;st.time=""}
+ if(bk||cx||pq)history.replaceState(null,"",location.pathname);
+ if(live&&bk&&/^FI-\d{6}-[A-Z0-9]{6}$/.test(bk))setTimeout(()=>confirmReturn(bk),0);
+ else if(cx)setTimeout(()=>{$("bmsg").textContent="Payment was cancelled, so your booking wasn't made. You can try again below."},0);}
+
+render();
+}
+</script>
+</body>
+</html>
