@@ -486,11 +486,11 @@ h2{font-size:clamp(40px,6vw,84px)}
 
 <script>
 {
-const P=[
- {id:"solo",name:"Solo pass",price:24000,dur:"60 mins",img:"p_wave.webp",lab:"Just you",txt:"An hour in the cat lounge, just you and the cats."},
- {id:"kids",name:"Kids café pass",price:15000,dur:"60 mins",img:"p_kitten.webp",lab:"Ages 0–8",txt:"An hour with the cats for little ones aged 0 to 8."},
- {id:"play",name:"PlayDate",price:10000,dur:"60 mins",img:"p_stretch.webp",lab:"",txt:"A one-hour PlayDate session at the café."},
- {id:"cowork",name:"Co-work space",price:6000,dur:"600 mins",img:"p_pair.webp",lab:"All day",txt:"Bring your laptop and work from the café, with cats for company."}];
+let P=[
+ {id:"solo",name:"Solo pass",price:24000,dur:"60 mins",img:"p_wave.webp",lab:"Just you",type:"slot",txt:"An hour in the cat lounge, just you and the cats."},
+ {id:"kids",name:"Kids café pass",price:15000,dur:"60 mins",img:"p_kitten.webp",lab:"Ages 0–8",type:"slot",txt:"An hour with the cats for little ones aged 0 to 8."},
+ {id:"play",name:"PlayDate",price:10000,dur:"60 mins",img:"p_stretch.webp",lab:"",type:"slot",txt:"A one-hour PlayDate session at the café."},
+ {id:"cowork",name:"Co-work space",price:6000,dur:"600 mins",img:"p_pair.webp",lab:"All day",type:"day",txt:"Bring your laptop and work from the café, with cats for company."}];
 const M={s:[["Bonitas Coconut Chip",2300],["Greenbaskit Nutty",5106],["Reelfruit Toasted",3280],["Nescafé Latte Kekuat",3720],["Nescafé Mocha Kekuat",3720],["Nescafé Kopi-O Coffee",3720],["Healthy Choice Basil",4610],["Jason Basil Seed Gre",4730],["Healthy Choice Basil ",4620],["Banana Bread",5000]],
  d:[["Pulpy Orange",2100],["Berry Blast",2500],["Capri-Sun",500],["Schweppes",960],["Lipton Tea",700]]};
 const H=[["Mon","10am – 8pm",10],["Tue","10am – 8pm",10],["Wed","10am – 8pm",10],["Thu","10am – 8pm",10],["Fri","10am – 8pm",10],["Sat","10am – 8pm",10],["Sun","12pm – 8pm",12]];
@@ -508,7 +508,10 @@ try{const s=JSON.parse(localStorage.getItem("fi-plan")||"null");if(s&&s.pass)st=
 const save=()=>{try{localStorage.setItem("fi-plan",JSON.stringify({...st,time:""}))}catch(e){}};
 const tk=["Coffee","Cats","Co-work","PlayDates","Kids welcome","Surulere, Lagos","Cat Shrine 20% off"];
 $("tickrow").innerHTML=[...tk,...tk,...tk,...tk].map(t=>`<span>${esc(t)} <i>✦</i></span>`).join("");
-$("plist").innerHTML=P.map(p=>`<article class="pass">${p.lab?`<span class="lab">${esc(p.lab)}</span>`:""}<img src="/img/${p.img}" alt=""><div class="body"><h3>${esc(p.name)}</h3><div class="price">${naira(p.price)} <small>· ${esc(p.dur)}</small></div><p>${esc(p.txt)}</p><button class="btn bo" type="button" data-pick="${p.id}">Book this pass</button></div></article>`).join("");
+const isDay=()=>(P.find(p=>p.id===st.pass)||{}).type==="day";
+const PMETA={};P.forEach(p=>PMETA[p.id]=p);
+const drawPasses=()=>{$("plist").innerHTML=P.map(p=>`<article class="pass">${p.lab?`<span class="lab">${esc(p.lab)}</span>`:""}<img src="/img/${p.img}" alt=""><div class="body"><h3>${esc(p.name)}</h3><div class="price">${naira(p.price)} <small>· ${esc(p.dur)}</small></div><p>${esc(p.txt)}</p><button class="btn bo" type="button" data-pick="${p.id}">Book this pass</button></div></article>`).join("");};
+drawPasses();
 const inShrine=d=>d>="2026-12-08"&&d<="2026-12-30";
 
 /* availability */
@@ -526,7 +529,7 @@ function loadSlots(date,force){
 }
 function renderTimes(){
   const box=$("times"),sc=slotCache[st.date];
-  if(st.pass==="cowork"){
+  if(isDay()){
     const left=sc&&sc!=="loading"?sc.cowork.left:null;
     st.time="All day";
     box.innerHTML=left===0?`<span class="msg">Co-work is full that day. Please pick another date.</span>`:`<span class="msg">Co-work is all day, from opening to 8pm${left!=null?` · ${left} spot${left===1?"":"s"} left`:""}.</span>`;
@@ -576,7 +579,7 @@ function fail(m){$("bmsg").textContent=m;$("paybtn").disabled=false;render()}
 async function pay(){
   const b=$("paybtn"),m=$("bmsg");m.textContent="";
   st.name=$("bname").value.trim();st.email=$("bemail").value.trim();st.phone=$("bphone").value.trim();save();
-  if(!st.time){m.textContent=st.pass==="cowork"?"Co-work is full that day. Please pick another date.":"Please pick a time.";$("times").scrollIntoView({behavior:"smooth",block:"center"});return}
+  if(!st.time){m.textContent=isDay()?"Co-work is full that day. Please pick another date.":"Please pick a time.";$("times").scrollIntoView({behavior:"smooth",block:"center"});return}
   if(st.name.length<2){m.textContent="Please enter your name.";$("bname").focus();return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.email)){m.textContent="Please enter a valid email.";$("bemail").focus();return}
   if(st.phone.replace(/\D/g,"").length<7){m.textContent="Please enter your phone number.";$("bphone").focus();return}
@@ -635,6 +638,13 @@ const end=new Date("2026-12-30T20:00:00+01:00"),left=Math.ceil((end-new Date())/
 $("offer-left").textContent=left>1?`${left} days left`:left===1?"Last day!":"";
 if(left<=0){$("offer").hidden=true;document.querySelector(".sticker").hidden=true}
 render();
+/* live names, prices and on/off from the admin Services page */
+fiServices(list=>{
+  if(!list||!list.length)return;
+  P=list.map(x=>{const m=PMETA[x.id]||{};return {id:x.id,name:x.name,price:x.price,type:x.type,dur:x.type==="day"?"All day":x.mins+" mins",img:m.img||"cats_group.webp",lab:x.note||"",txt:m.txt||""}});
+  if(!P.some(p=>p.id===st.pass)){st.pass=P[0].id;st.time=""}
+  drawPasses();render();
+});
 }
 </script>
 </body>

@@ -23,3 +23,34 @@ const CAFE_WA = "2349119092562";
     fetch(BOOKING_API + "?action=hit&v=" + (seen ? 0 : 1) + "&src=" + src, { mode: "no-cors", keepalive: true }).catch(function () {});
   } catch (e) {}
 })();
+
+/* Live services (names, prices, on/off) set on the admin Services page.
+   fiServices(cb): cb(list) with the switched-on services, or cb(null) if they can't be loaded.
+   Also updates any static price tags marked data-svc-price="id" and hides cards marked data-svc="id" that are switched off. */
+function fiServices(cb) {
+  if (!BOOKING_API) { cb && cb(null); return; }
+  const use = function (list) {
+    try {
+      document.querySelectorAll("[data-svc-price]").forEach(function (el) {
+        const s = list.find(function (x) { return x.id === el.dataset.svcPrice; });
+        if (s) el.textContent = "₦" + Math.round(s.price).toLocaleString("en-NG");
+      });
+      document.querySelectorAll("[data-svc]").forEach(function (el) {
+        el.hidden = !list.some(function (x) { return x.id === el.dataset.svc; });
+      });
+    } catch (e) {}
+    cb && cb(list);
+  };
+  try {
+    const c = JSON.parse(sessionStorage.getItem("fi-svc") || "null");
+    if (c && Date.now() - c.t < 300000) { use(c.list); return; }
+  } catch (e) {}
+  fetch(BOOKING_API + "?action=services").then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.ok || !Array.isArray(j.services)) throw 0;
+    try { sessionStorage.setItem("fi-svc", JSON.stringify({ t: Date.now(), list: j.services })); } catch (e) {}
+    use(j.services);
+  }).catch(function () { cb && cb(null); });
+}
+document.addEventListener("DOMContentLoaded", function () {
+  if (document.querySelector("[data-svc-price],[data-svc]") && !window.FI_SVC_MANUAL) fiServices();
+});

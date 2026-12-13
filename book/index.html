@@ -118,11 +118,13 @@
 
 <script>
 {
-const P=[
- {id:"solo",name:"Solo pass",price:24000,dur:"60 min",img:"p_wave.webp",lab:"Just you"},
- {id:"kids",name:"Kids pass",price:15000,dur:"60 min",img:"p_kitten.webp",lab:"0–8 yrs"},
- {id:"play",name:"PlayDate",price:10000,dur:"60 min",img:"p_stretch.webp",lab:"Playtime"},
- {id:"cowork",name:"Co-work",price:6000,dur:"All day",img:"p_pair.webp",lab:"Work"}];
+let P=[
+ {id:"solo",name:"Solo pass",price:24000,dur:"60 min",img:"p_wave.webp",lab:"Just you",type:"slot"},
+ {id:"kids",name:"Kids pass",price:15000,dur:"60 min",img:"p_kitten.webp",lab:"0–8 yrs",type:"slot"},
+ {id:"play",name:"PlayDate",price:10000,dur:"60 min",img:"p_stretch.webp",lab:"Playtime",type:"slot"},
+ {id:"cowork",name:"Co-work",price:6000,dur:"All day",img:"p_pair.webp",lab:"Work",type:"day"}];
+const PIMG={solo:"p_wave.webp",kids:"p_kitten.webp",play:"p_stretch.webp",cowork:"p_pair.webp"};
+const isDay=()=>(P.find(p=>p.id===st.pass)||{}).type==="day";
 const H=[["Mon","10am – 8pm",10],["Tue","10am – 8pm",10],["Wed","10am – 8pm",10],["Thu","10am – 8pm",10],["Fri","10am – 8pm",10],["Sat","10am – 8pm",10],["Sun","12pm – 8pm",12]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -152,7 +154,7 @@ function loadSlots(date,force){
 }
 function renderTimes(){
   const box=$("times"),sc=slotCache[st.date];
-  if(st.pass==="cowork"){
+  if(isDay()){
     const left=sc&&sc!=="loading"?sc.cowork.left:null;
     st.time="All day";
     box.innerHTML=left===0?`<span class="note">Co-work is full that day. Please pick another date.</span>`:`<span class="note">Co-work is all day, from opening to 8pm${left!=null?` · ${left} spot${left===1?"":"s"} left`:""}.</span>`;
@@ -196,7 +198,7 @@ function fail(m){$("bmsg").textContent=m;$("paybtn").disabled=false;render()}
 async function pay(){
   const b=$("paybtn"),m=$("bmsg");m.textContent="";
   st.name=$("bname").value.trim();st.email=$("bemail").value.trim();st.phone=$("bphone").value.trim();save();
-  if(!st.time){m.textContent=st.pass==="cowork"?"Co-work is full that day. Please pick another date.":"Please pick a time.";$("times").scrollIntoView({behavior:"smooth",block:"center"});return}
+  if(!st.time){m.textContent=isDay()?"Co-work is full that day. Please pick another date.":"Please pick a time.";$("times").scrollIntoView({behavior:"smooth",block:"center"});return}
   if(st.name.length<2){m.textContent="Please enter your name.";$("bname").focus();return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.email)){m.textContent="Please enter a valid email.";$("bemail").focus();return}
   if(st.phone.replace(/\D/g,"").length<7){m.textContent="Please enter your phone number.";$("bphone").focus();return}
@@ -238,12 +240,20 @@ $("paybtn").onclick=pay;
 ["bname","bemail","bphone"].forEach(id=>$(id).addEventListener("input",()=>{$("bmsg").textContent=""}));
 $("bname").value=st.name;$("bemail").value=st.email;$("bphone").value=st.phone;
 {const q=new URLSearchParams(location.search),bk=q.get("booked"),cx=q.get("cancelled");
- const pq=q.get("pass");if(pq&&P.some(p=>p.id===pq)){st.pass=pq;st.time=""}
+ const pq=q.get("pass");if(pq&&P.some(p=>p.id===pq)){st.pass=pq;st.time=""}if(pq)window.FI_PQ=pq;
  if(bk||cx||pq)history.replaceState(null,"",location.pathname);
  if(live&&bk&&/^FI-\d{6}-[A-Z0-9]{6}$/.test(bk))setTimeout(()=>confirmReturn(bk),0);
  else if(cx)setTimeout(()=>{$("bmsg").textContent="Payment was cancelled, so your booking wasn't made. You can try again below."},0);}
 
 render();
+/* live names, prices and on/off from the admin Services page */
+fiServices(list=>{
+  if(!list||!list.length)return;
+  P=list.map(x=>({id:x.id,name:x.name,price:x.price,type:x.type,dur:x.type==="day"?"All day":x.mins+" min",img:PIMG[x.id]||"cats_group.webp",lab:x.note||""}));
+  if(!P.some(p=>p.id===st.pass)){st.pass=P[0].id;st.time=""}
+  if(window.FI_PQ&&P.some(p=>p.id===window.FI_PQ))st.pass=window.FI_PQ;
+  render();
+});
 }
 </script>
 </body>
