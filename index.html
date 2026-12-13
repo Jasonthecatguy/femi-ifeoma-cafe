@@ -81,27 +81,17 @@ if(matchMedia("(min-width:861px)").matches)location.replace("/home/"+location.se
 @media(max-width:860px){.hf .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.days span{display:none}.day{padding:8px 0}.day b{font-size:14px}}
 
-/* things to do (photo strip) */
-.acts{background:var(--or);border-block:2.5px solid var(--ink);padding-block:clamp(28px,4vw,44px) 10px;overflow:hidden}
+/* things to do (mini gallery) */
+.acts{background:var(--or);border-block:2.5px solid var(--ink);padding-block:clamp(28px,4vw,44px)}
 .acts .shead{margin-bottom:16px}
 .acts h2{font-size:clamp(28px,3.6vw,44px);color:var(--ink)}.acts .shead p{color:var(--ink);font-size:15px}.acts .shead a{font-weight:800}
-.marquee{overflow:hidden;padding-block:6px 14px}
-.track{display:flex;width:max-content;animation:slide 50s linear infinite}
-.marquee:hover .track,.marquee:focus-within .track,.acts.paused .track{animation-play-state:paused}
-.set{display:flex;gap:16px;padding-right:16px}
-@keyframes slide{to{transform:translateX(-50%)}}
-.act{flex:0 0 clamp(190px,17vw,220px);background:var(--bg);border:2.5px solid var(--ink);border-radius:18px;padding:8px 8px 12px;box-shadow:4px 4px 0 var(--ink);display:flex;flex-direction:column;gap:2px;text-decoration:none;color:inherit;transition:transform .15s}
-.act:nth-child(odd){transform:rotate(-1.2deg)}.act:nth-child(even){transform:rotate(1deg) translateY(6px)}
-.act:hover{transform:rotate(0) translateY(-3px)}
-.ph{position:relative;display:block;margin-bottom:8px}
-.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
-.when{position:absolute;left:8px;top:8px;font:800 11px/1 'Inter Tight',sans-serif;letter-spacing:.05em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:5px 8px;border-radius:999px}
-.act b{font:900 20px/1.05 Grandstander,sans-serif;padding:0 4px}
-.act .tx{font-size:13.5px;color:var(--soft);padding:0 4px}
-.mctl{display:flex;justify-content:flex-end}
-.pp{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:6px 12px;font:700 12px 'Inter Tight',sans-serif;cursor:pointer}
-@media(max-width:600px){.act{flex-basis:56vw}.set{gap:12px;padding-right:12px}.track{animation-duration:38s}}
-@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto;scroll-snap-type:x mandatory}.set[aria-hidden]{display:none}.act{scroll-snap-align:start}.pp{display:none}}
+.acts .more{border-color:var(--ink)}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{position:relative;display:block;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--pe)}
+.tile img{width:100%;aspect-ratio:1;object-fit:cover;display:block;transition:transform .3s}
+.tile:hover img{transform:scale(1.05)}
+.tile span{position:absolute;left:6px;right:6px;bottom:6px;font:800 12px/1.15 'Inter Tight',sans-serif;color:#fff;background:rgba(12,12,12,.72);padding:5px 7px;border-radius:8px}
+@media(min-width:700px){.mini{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.tile span{font-size:13px}}
 /* how it works */
 .how{list-style:none;counter-reset:h;margin:0 0 clamp(24px,4vw,40px);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .how li{counter-increment:h;background:var(--mi);border:2px solid var(--ink);border-radius:18px;padding:14px 16px 14px 56px;position:relative}
@@ -189,11 +179,11 @@ if(matchMedia("(min-width:861px)").matches)location.replace("/home/"+location.se
 </section>
 
 <section class="acts" id="things" aria-labelledby="act-h">
-  <div class="wrap shead"><div><span class="tag" style="background:var(--ink)">Things to do</span><h2 id="act-h">Come for the cats, stay for the fun</h2></div><p>From quiet cat time to Karaoke Fridays. Events are announced on <a href="https://www.instagram.com/femiandifeoma/">Instagram</a> first.</p></div>
-  <div class="marquee" id="marquee">
-    <div class="track"><div class="set"><a class="act" href="/book/?pass=solo"><span class="ph"><img src="/img/cafe_guests.jpg" alt="" loading="lazy" style="object-position:center 60%"><span class="when">Every day</span></span><b>Cat time</b><span class="tx">Play, cuddle and relax with the crew.</span></a><a class="act" href="https://www.instagram.com/femiandifeoma/"><span class="ph"><img src="/img/b_passport1.webp" alt="" loading="lazy" style="object-position:center 40%"><span class="when">Fridays</span></span><b>Karaoke Fridays</b><span class="tx">Sing with the cats as your audience.</span></a><a class="act" href="https://www.instagram.com/femiandifeoma/"><span class="ph"><img src="/img/b_passport2.webp" alt="" loading="lazy" style="object-position:center 40%"><span class="when">Events</span></span><b>Paint &amp; Sip</b><span class="tx">Paint, sip and get photobombed.</span></a><a class="act" href="/book/?pass=kids"><span class="ph"><img src="/img/p_kitten.webp" alt="" loading="lazy" style="object-position:center 40%"><span class="when">Ages 0–8</span></span><b>Kids' café</b><span class="tx">A gentle first hello for little ones.</span></a><a class="act" href="/book/?pass=play"><span class="ph"><img src="/img/p_stretch.webp" alt="" loading="lazy" style="object-position:center 40%"><span class="when">Every day</span></span><b>PlayDates</b><span class="tx">Feather wands, yarn and zoomies.</span></a><a class="act" href="/book/?pass=cowork"><span class="ph"><img src="/img/p_pair.webp" alt="" loading="lazy" style="object-position:center 35%"><span class="when">All day</span></span><b>Co-working</b><span class="tx">Work with a cat for company.</span></a></div><div class="set" aria-hidden="true"><a class="act" href="/book/?pass=solo" tabindex="-1"><span class="ph"><img src="/img/cafe_guests.jpg" alt="" loading="lazy" style="object-position:center 60%"><span class="when">Every day</span></span><b>Cat time</b><span class="tx">Play, cuddle and relax with the crew.</span></a><a class="act" href="https://www.instagram.com/femiandifeoma/" tabindex="-1"><span class="ph"><img src="/img/b_passport1.webp" alt="" loading="lazy" style="object-position:center 40%"><span class="when">Fridays</span></span><b>Karaoke Fridays</b><span class="tx">Sing with the cats as your audience.</span></a><a class="act" href="https://www.instagram.com/femiandifeoma/" tabindex="-1"><span class="ph"><img src="/img/b_passport2.webp" alt="" loading="lazy" style="object-position:center 40%"><span class="when">Events</span></span><b>Paint &amp; Sip</b><span class="tx">Paint, sip and get photobombed.</span></a><a class="act" href="/book/?pass=kids" tabindex="-1"><span class="ph"><img src="/img/p_kitten.webp" alt="" loading="lazy" style="object-position:center 40%"><span class="when">Ages 0–8</span></span><b>Kids' café</b><span class="tx">A gentle first hello for little ones.</span></a><a class="act" href="/book/?pass=play" tabindex="-1"><span class="ph"><img src="/img/p_stretch.webp" alt="" loading="lazy" style="object-position:center 40%"><span class="when">Every day</span></span><b>PlayDates</b><span class="tx">Feather wands, yarn and zoomies.</span></a><a class="act" href="/book/?pass=cowork" tabindex="-1"><span class="ph"><img src="/img/p_pair.webp" alt="" loading="lazy" style="object-position:center 35%"><span class="when">All day</span></span><b>Co-working</b><span class="tx">Work with a cat for company.</span></a></div></div>
+  <div class="wrap">
+    <div class="shead"><div><span class="tag" style="background:var(--ink)">Things to do</span><h2 id="act-h">Come for the cats, stay for the fun</h2></div><p>From quiet cat time to Karaoke Fridays. Events are announced on <a href="https://www.instagram.com/femiandifeoma/">Instagram</a> first.</p></div>
+    <div class="mini"><a class="tile" href="/book/?pass=solo"><img src="/img/cafe_guests.jpg" alt="" loading="lazy" style="object-position:center 60%"><span>Cat time</span></a><a class="tile" href="https://www.instagram.com/femiandifeoma/"><img src="/img/b_passport1.webp" alt="" loading="lazy" style="object-position:center 40%"><span>Karaoke Fridays</span></a><a class="tile" href="https://www.instagram.com/femiandifeoma/"><img src="/img/b_passport2.webp" alt="" loading="lazy" style="object-position:center 40%"><span>Paint &amp; Sip</span></a><a class="tile" href="/book/?pass=kids"><img src="/img/p_kitten.webp" alt="" loading="lazy" style="object-position:center 40%"><span>Kids' café</span></a><a class="tile" href="/book/?pass=play"><img src="/img/p_stretch.webp" alt="" loading="lazy" style="object-position:center 40%"><span>PlayDates</span></a><a class="tile" href="/book/?pass=cowork"><img src="/img/p_pair.webp" alt="" loading="lazy" style="object-position:center 35%"><span>Co-working</span></a></div>
+    <a class="more" href="/cats/" style="display:inline-block;margin-top:16px">See the full gallery →</a>
   </div>
-  <div class="wrap mctl"><button type="button" class="pp" id="pp" aria-pressed="false">❚❚ Pause</button></div>
 </section>
 
 <section class="sec pz" aria-labelledby="pz-h">
@@ -293,8 +283,6 @@ if(!promoOn)$("sticker").hidden=true;
 /* passes row */
 $("pzl").innerHTML=P.map(p=>{const disc=promoOn&&inShrine(ymd(lagos));const now=disc?p.price*.8:p.price;return `<a class="pzc" href="/book/?pass=${p.id}"><img src="/img/${p.img}" alt="" loading="lazy"><span><b>${esc(p.name)}</b><span class="pr">${naira(now)}${disc?`<s>${naira(p.price)}</s>`:""}</span><span class="lb">${p.dur} · ${esc(p.lab)} · Book →</span></span></a>`}).join("");
 if(promoOn&&inShrine(ymd(lagos)))$("pzNote").textContent="Cat Shrine prices: 20% off every visit until 30 December. Book online in a minute.";
-/* activities marquee pause */
-$("pp").onclick=()=>{const a=$("things"),on=!a.classList.toggle("paused");$("pp").setAttribute("aria-pressed",String(!on));$("pp").textContent=on?"❚❚ Pause":"▶ Play"};
 /* old payment returns land on /book */
 {const q=location.search;if(/[?&](booked|cancelled)=/.test(q))location.replace("/book/"+q)}
 /* hours */
