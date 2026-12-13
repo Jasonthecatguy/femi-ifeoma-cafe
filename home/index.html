@@ -12,6 +12,7 @@
 <script>/* phones and small tablets use the shorter home page */
 if(matchMedia("(max-width:860px)").matches)location.replace("/"+location.search+location.hash);</script>
 <script src="/js/site.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Fémi & Ifẹọma Cat Café","url":"https://femiandifeoma.com/","image":"https://femiandifeoma.com/img/p_eight.webp","telephone":"+2349119092562","address":{"@type":"PostalAddress","streetAddress":"84 Adetola Street, Aguda","addressLocality":"Surulere","addressRegion":"Lagos","postalCode":"101283","addressCountry":"NG"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"12:00","closes":"20:00"}],"sameAs":["https://www.instagram.com/femiandifeoma/","https://www.tiktok.com/@femiandifeoma"]}</script>
 <link rel="icon" type="image/png" href="/img/logo_orange.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800;900&family=Inter+Tight:wght@400;500;600;700;800&display=swap">
@@ -90,10 +91,11 @@ h2{font-size:clamp(40px,6vw,84px)}
 <section class="hero" aria-labelledby="hero-h">
   <div class="wrap">
     <div class="copy">
-      <span class="say">Say hello at</span>
+      <span class="tag g" style="transform:rotate(-2deg)">Lagos's cat café · Surulere</span><br><span class="say">Say hello at</span>
       <h1 id="hero-h">Fémi <span class="amp">&amp;</span><span class="l2">Ifẹọma</span></h1>
       <p class="lede">Coffee, calm and a room full of cats in Surulere, Lagos. Pick a pass, grab a snack, stay a while.</p>
       <div class="ctas"><a class="btn bo" href="#plan">Plan your visit →</a><a class="btn bc" href="#visit">Ways to visit</a></div>
+      <a class="rate" href="https://www.google.com/maps/search/?api=1&amp;query=Femi+and+Ifeoma+Cat+Caf%C3%A9%2C+84+Adetola+Street%2C+Aguda%2C+Surulere%2C+Lagos"><span aria-hidden="true">★★★★★</span> <b>5.0</b> on Google · read our reviews</a>
     </div>
     <div class="collage" aria-hidden="false">
       <div class="blob"></div>
@@ -119,6 +121,33 @@ h2{font-size:clamp(40px,6vw,84px)}
 @keyframes tick{to{transform:translateX(-50%)}}
 </style>
 <div class="tickwrap"><div class="ticker" aria-hidden="true"><div class="row" id="tickrow"></div></div></div>
+
+<style>
+.rate{display:inline-flex;gap:6px;align-items:center;margin-top:18px;font-size:15px;color:var(--soft);text-decoration:none}
+.rate span{color:#F5A623;font-size:18px;letter-spacing:1px}.rate b{color:var(--ink)}
+.rate:hover{color:var(--ink)}
+.revs{padding-block:clamp(40px,5vw,64px) 0}
+.revs .rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 40px;margin-bottom:22px}
+.revs h2{font-size:clamp(34px,4vw,54px);margin-top:6px}
+.revs .stars{color:#F5A623;font-size:26px;letter-spacing:2px}
+.revs .rhead a{font-weight:800;text-decoration:none;border-bottom:2.5px solid var(--or)}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.quotes figure{margin:0;background:#fff;border:2.5px solid var(--ink);border-radius:20px;padding:20px 22px;box-shadow:5px 5px 0 var(--ink);display:grid;gap:12px;align-content:space-between}
+.quotes figure:nth-child(2){transform:rotate(-1deg)}
+.quotes blockquote{margin:0;font-size:17px;line-height:1.45}
+.quotes figcaption{font:800 16px Grandstander,sans-serif;color:var(--ord)}
+@media(max-width:860px){.quotes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="revs" aria-labelledby="rev-h">
+  <div class="wrap">
+    <div class="rhead"><div><span class="stars" aria-hidden="true">★★★★★</span><h2 id="rev-h">5.0 on Google</h2></div><a href="https://www.google.com/maps/search/?api=1&amp;query=Femi+and+Ifeoma+Cat+Caf%C3%A9%2C+84+Adetola+Street%2C+Aguda%2C+Surulere%2C+Lagos">Read our reviews on Google →</a></div>
+    <div class="quotes">
+      <figure><blockquote>“Really wonderful experience! The area was super aesthetically pleasing, and the cats were so calm and friendly. 10/10, would definitely come again!”</blockquote><figcaption>Demilade O.</figcaption></figure>
+      <figure><blockquote>“This was honestly some of the most fun I have had in Lagos. Such a warm and friendly atmosphere.”</blockquote><figcaption>Kolapo A.</figcaption></figure>
+      <figure><blockquote>“The space was very cozy and friendly. The cat oh gosh they were like gentle kids, wow Femi and Ifeoma are doing a great job.”</blockquote><figcaption>Reuben G.</figcaption></figure>
+    </div>
+  </div>
+</section>
 
 <style>
 .visit{padding-block:clamp(60px,8vw,110px) clamp(40px,6vw,80px)}
@@ -338,20 +367,23 @@ h2{font-size:clamp(40px,6vw,84px)}
 .mason figure:hover{transform:rotate(0) scale(1.02)}
 .mason img{width:100%}
 .gal .wide{margin:0 0 clamp(14px,2vw,24px);border-radius:22px;overflow:hidden;border:2.5px solid var(--ink);transform:rotate(-.6deg);box-shadow:6px 6px 0 var(--gr)}.gal .wide img{width:100%}
+.mason figure{position:relative}.mason figcaption{position:absolute;left:10px;bottom:10px;font:800 13px/1.1 'Inter Tight',sans-serif;color:#fff;background:rgba(12,12,12,.7);padding:6px 10px;border-radius:999px}
+.gal .real{margin:6px 0 0;color:var(--soft)}.gal .real a{font-weight:800;color:var(--ink)}
 @media(max-width:600px){.mason{columns:2}.mason figure{border-width:2px;border-radius:12px}}
 </style>
 <section class="gal" id="gallery" aria-labelledby="gal-h">
   <div class="wrap">
-    <div class="shead"><div><span class="tag m">Gallery</span><h2 id="gal-h" style="margin-top:14px">Life with the cats</h2></div></div>
+    <div class="shead"><div><span class="tag m">Gallery</span><h2 id="gal-h" style="margin-top:14px">Life at the café</h2></div></div>
     <figure class="wide"><img src="/img/b_wall.webp" alt="Fémi &amp; Ifẹọma posters on a street wall: Relax, Purr and Community; Treat Time; Playtime, but make it purrfect; Moments at the café"></figure>
     <div class="mason">
-      <figure><img src="/img/b_passport2.webp" alt="Tabby cat walking through the café with a cat passport in its mouth"></figure>
-      <figure><img src="/img/g1.webp" alt="Grey kitten reaching for a butterfly beside a ginger cat and a white cat"></figure>
-      <figure><img src="/img/b_billboard.webp" alt="Fémi &amp; Ifẹọma billboard with a grey cat: Relax, Purr and Community"></figure>
-      <figure><img src="/img/b_passhand.webp" alt="Hand holding two Fémi &amp; Ifẹọma cat passports"></figure>
-      <figure><img src="/img/g4.webp" alt="Grey kitten pawing at a butterfly"></figure>
-      <figure><img src="/img/g3.webp" alt="Ginger and white cat resting among flowers"></figure>
+      <figure><img src="/img/act_paint.webp" alt="Two guests holding the cat paintings they made at a Paint &amp; Sip session" loading="lazy"><figcaption>Paint &amp; Sip night</figcaption></figure>
+      <figure><img src="/img/act_cattime.webp" alt="A guest playing chess on the floor with a white cat watching" loading="lazy"><figcaption>Chess with a furry spectator</figcaption></figure>
+      <figure><img src="/img/act_kids.webp" alt="A little boy reaching up to a cat on the cat tree" loading="lazy"><figcaption>Kids' café</figcaption></figure>
+      <figure><img src="/img/act_play.webp" alt="Two kittens play-fighting on the orange sofa next to a guest" loading="lazy"><figcaption>PlayDate zoomies</figcaption></figure>
+      <figure><img src="/img/act_events.webp" alt="Guests chatting at a café event, one with a cat on his shoulder" loading="lazy"><figcaption>Events &amp; meetups</figcaption></figure>
+      <figure><img src="/img/act_chill.webp" alt="A guest relaxing in a lounge chair by the window" loading="lazy"><figcaption>Slow afternoons</figcaption></figure>
     </div>
+    <p class="real">Real moments from our guests at 84 Adetola Street. <a href="https://www.instagram.com/femiandifeoma/">More on Instagram →</a></p>
   </div>
 </section>
 
@@ -390,11 +422,13 @@ h2{font-size:clamp(40px,6vw,84px)}
       <span class="tag" style="background:var(--or)">Find us</span>
       <h2 style="margin-top:14px">Come say hello</h2>
       <ul class="contact">
-        <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><div><b>Address</b>84 Adetola Street, Aguda, Surulere, Lagos · <a href="https://www.google.com/maps/search/?api=1&amp;query=Femi+and+Ifeoma+Cat+Caf%C3%A9%2C+84+Adetola+Street%2C+Aguda%2C+Surulere%2C+Lagos">Directions</a></div></li>
+        <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><div><b>Address</b>84 Adetola Street, Aguda, Surulere, Lagos</div></li>
         <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><div><b>Phone &amp; WhatsApp</b><a href="tel:+2349119092562">+234 911 909 2562</a></div></li>
         <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="7" r="1.2" fill="currentColor"/></svg></span><div><b>Instagram</b><a href="https://www.instagram.com/femiandifeoma/">@femiandifeoma</a></div></li>
         <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><b>Bookings</b><a href="#plan">Book online on this site</a></div></li>
       </ul>
+      <a class="btn bo" href="https://www.google.com/maps/search/?api=1&amp;query=Femi+and+Ifeoma+Cat+Caf%C3%A9%2C+84+Adetola+Street%2C+Aguda%2C+Surulere%2C+Lagos" style="margin-top:18px;width:100%">Get directions →</a>
+      <iframe title="Map showing Fémi &amp; Ifẹọma Cat Café, 84 Adetola Street, Aguda, Surulere" src="https://maps.google.com/maps?q=84%20Adetola%20Street%2C%20Aguda%2C%20Surulere%2C%20Lagos&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="display:block;width:100%;height:220px;border:2px solid var(--ink);border-radius:16px;margin-top:14px"></iframe>
     </div>
   </div>
   <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="background:var(--bg)"><path d="M0 0V30c120 30 240 30 360 6s240-36 360-12 240 48 360 24 240-36 360-18V0z" fill="#3E6C61"/></svg>
