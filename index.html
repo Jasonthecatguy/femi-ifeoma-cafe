@@ -90,6 +90,11 @@ if(matchMedia("(min-width:861px)").matches)location.replace("/home/"+location.se
 .tile:hover img{transform:scale(1.04)}
 .tile span{position:absolute;left:8px;bottom:8px;font:800 12.5px/1.1 'Inter Tight',sans-serif;color:#fff;background:rgba(12,12,12,.72);padding:5px 8px;border-radius:999px}
 @media(min-width:620px){.acts{padding:20px}.mini{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:120px;grid-template-areas:"a b c c" "a b d e" "f f d e"}}
+/* book a visit band */
+.bookcta{padding-block:clamp(36px,6vw,64px);text-align:center}
+.bookcta h2{font-size:clamp(40px,10vw,72px);color:var(--or);margin:12px 0 10px}
+.bookcta p{margin:0 auto 20px;max-width:26em;color:var(--soft);font-size:17px}
+.bookcta .btn{min-width:min(320px,100%)}
 /* how it works */
 .how{list-style:none;counter-reset:h;margin:0 0 clamp(24px,4vw,40px);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .how li{counter-increment:h;background:var(--mi);border:2px solid var(--ink);border-radius:18px;padding:14px 16px 14px 56px;position:relative}
@@ -178,6 +183,15 @@ if(matchMedia("(min-width:861px)").matches)location.replace("/home/"+location.se
 
 <section class="acts" id="things" aria-label="Moments at the café">
   <div class="mini"><a class="tile ta" href="/book/?pass=solo"><img src="/img/act_cattime.webp" alt="" loading="lazy" style="object-position:center 55%"><span>Cat time</span></a><a class="tile tb" href="https://www.instagram.com/femiandifeoma/"><img src="/img/act_paint.webp" alt="" loading="lazy" style="object-position:center 45%"><span>Paint &amp; Sip</span></a><a class="tile tc" href="/book/?pass=kids"><img src="/img/act_kids.webp" alt="" loading="lazy" style="object-position:center 40%"><span>Kids' café</span></a><a class="tile td" href="/book/?pass=play"><img src="/img/act_play.webp" alt="" loading="lazy" style="object-position:center 60%"><span>PlayDates</span></a><a class="tile te" href="https://www.instagram.com/femiandifeoma/"><img src="/img/act_events.webp" alt="" loading="lazy" style="object-position:center 40%"><span>Karaoke &amp; events</span></a><a class="tile tf" href="/book/?pass=cowork"><img src="/img/act_chill.webp" alt="" loading="lazy" style="object-position:center 55%"><span>Co-work &amp; chill</span></a></div>
+</section>
+
+<section class="bookcta" aria-labelledby="bk-h">
+  <div class="wrap">
+    <span class="tag g">Book online</span>
+    <h2 id="bk-h">Book a visit</h2>
+    <p>Pick a pass and a time, then pay securely online. It takes about a minute.</p>
+    <a class="btn bo" href="/book/">Book a visit →</a>
+  </div>
 </section>
 
 <section class="res sec" aria-labelledby="res-h">
