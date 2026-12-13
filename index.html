@@ -81,17 +81,15 @@ if(matchMedia("(min-width:861px)").matches)location.replace("/home/"+location.se
 @media(max-width:860px){.hf .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.days span{display:none}.day{padding:8px 0}.day b{font-size:14px}}
 
-/* things to do (mini gallery) */
-.acts{background:var(--or);border-block:2.5px solid var(--ink);padding-block:clamp(28px,4vw,44px)}
-.acts .shead{margin-bottom:16px}
-.acts h2{font-size:clamp(28px,3.6vw,44px);color:var(--ink)}.acts .shead p{color:var(--ink);font-size:15px}.acts .shead a{font-weight:800}
-.acts .more{border-color:var(--ink)}
-.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.tile{position:relative;display:block;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--pe)}
-.tile img{width:100%;aspect-ratio:1;object-fit:cover;display:block;transition:transform .3s}
-.tile:hover img{transform:scale(1.05)}
-.tile span{position:absolute;left:6px;right:6px;bottom:6px;font:800 12px/1.15 'Inter Tight',sans-serif;color:#fff;background:rgba(12,12,12,.72);padding:5px 7px;border-radius:8px}
-@media(min-width:700px){.mini{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.tile span{font-size:13px}}
+/* things to do (photo collage) */
+.acts{background:var(--or);border-block:2.5px solid var(--ink);padding:14px 10px 18px}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(78px,22vw,120px);gap:10px;grid-template-areas:"a b" "a b" "a c" "d c" "d e" "f e" "f e"}
+.tile{position:relative;display:block;border:2.5px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--pe);box-shadow:3px 3px 0 var(--ink)}
+.ta{grid-area:a;transform:rotate(-1.2deg)}.tb{grid-area:b;transform:rotate(1.4deg)}.tc{grid-area:c;transform:rotate(-.8deg)}.td{grid-area:d;transform:rotate(1deg)}.te{grid-area:e;transform:rotate(-1.4deg)}.tf{grid-area:f;transform:rotate(.9deg)}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.tile:hover img{transform:scale(1.04)}
+.tile span{position:absolute;left:8px;bottom:8px;font:800 12.5px/1.1 'Inter Tight',sans-serif;color:#fff;background:rgba(12,12,12,.72);padding:5px 8px;border-radius:999px}
+@media(min-width:620px){.acts{padding:20px}.mini{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:120px;grid-template-areas:"a b c c" "a b d e" "f f d e"}}
 /* how it works */
 .how{list-style:none;counter-reset:h;margin:0 0 clamp(24px,4vw,40px);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .how li{counter-increment:h;background:var(--mi);border:2px solid var(--ink);border-radius:18px;padding:14px 16px 14px 56px;position:relative}
@@ -178,12 +176,8 @@ if(matchMedia("(min-width:861px)").matches)location.replace("/home/"+location.se
   </div>
 </section>
 
-<section class="acts" id="things" aria-labelledby="act-h">
-  <div class="wrap">
-    <div class="shead"><div><span class="tag" style="background:var(--ink)">Things to do</span><h2 id="act-h">Come for the cats, stay for the fun</h2></div><p>From quiet cat time to Karaoke Fridays. Events are announced on <a href="https://www.instagram.com/femiandifeoma/">Instagram</a> first.</p></div>
-    <div class="mini"><a class="tile" href="/book/?pass=solo"><img src="/img/act_cattime.webp" alt="" loading="lazy"><span>Cat time</span></a><a class="tile" href="https://www.instagram.com/femiandifeoma/"><img src="/img/act_events.webp" alt="" loading="lazy"><span>Karaoke &amp; events</span></a><a class="tile" href="https://www.instagram.com/femiandifeoma/"><img src="/img/act_paint.webp" alt="" loading="lazy"><span>Paint &amp; Sip</span></a><a class="tile" href="/book/?pass=kids"><img src="/img/act_kids.webp" alt="" loading="lazy"><span>Kids' café</span></a><a class="tile" href="/book/?pass=play"><img src="/img/act_play.webp" alt="" loading="lazy"><span>PlayDates</span></a><a class="tile" href="/book/?pass=cowork"><img src="/img/act_chill.webp" alt="" loading="lazy"><span>Co-work &amp; chill</span></a></div>
-    <a class="more" href="/cats/" style="display:inline-block;margin-top:16px">See the full gallery →</a>
-  </div>
+<section class="acts" id="things" aria-label="Moments at the café">
+  <div class="mini"><a class="tile ta" href="/book/?pass=solo"><img src="/img/act_cattime.webp" alt="" loading="lazy" style="object-position:center 55%"><span>Cat time</span></a><a class="tile tb" href="https://www.instagram.com/femiandifeoma/"><img src="/img/act_paint.webp" alt="" loading="lazy" style="object-position:center 45%"><span>Paint &amp; Sip</span></a><a class="tile tc" href="/book/?pass=kids"><img src="/img/act_kids.webp" alt="" loading="lazy" style="object-position:center 40%"><span>Kids' café</span></a><a class="tile td" href="/book/?pass=play"><img src="/img/act_play.webp" alt="" loading="lazy" style="object-position:center 60%"><span>PlayDates</span></a><a class="tile te" href="https://www.instagram.com/femiandifeoma/"><img src="/img/act_events.webp" alt="" loading="lazy" style="object-position:center 40%"><span>Karaoke &amp; events</span></a><a class="tile tf" href="/book/?pass=cowork"><img src="/img/act_chill.webp" alt="" loading="lazy" style="object-position:center 55%"><span>Co-work &amp; chill</span></a></div>
 </section>
 
 <section class="sec pz" aria-labelledby="pz-h">
