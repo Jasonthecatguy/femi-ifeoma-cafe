@@ -41,15 +41,18 @@ function fiServices(cb) {
     } catch (e) {}
     cb && cb(list);
   };
+  // Show the last known list straight away, then always check for changes made in the admin.
+  let shown = "";
   try {
-    const c = JSON.parse(sessionStorage.getItem("fi-svc") || "null");
-    if (c && Date.now() - c.t < 300000) { use(c.list); return; }
+    const c = localStorage.getItem("fi-svc2");
+    if (c) { shown = c; use(JSON.parse(c)); }
   } catch (e) {}
-  fetch(BOOKING_API + "?action=services").then(function (r) { return r.json(); }).then(function (j) {
+  fetch(BOOKING_API + "?action=services", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
     if (!j.ok || !Array.isArray(j.services)) throw 0;
-    try { sessionStorage.setItem("fi-svc", JSON.stringify({ t: Date.now(), list: j.services })); } catch (e) {}
-    use(j.services);
-  }).catch(function () { cb && cb(null); });
+    const fresh = JSON.stringify(j.services);
+    try { localStorage.setItem("fi-svc2", fresh); } catch (e) {}
+    if (fresh !== shown) use(j.services);
+  }).catch(function () { if (!shown) cb && cb(null); });
 }
 document.addEventListener("DOMContentLoaded", function () {
   if (document.querySelector("[data-svc-price],[data-svc]") && !window.FI_SVC_MANUAL) fiServices();
