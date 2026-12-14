@@ -18,8 +18,14 @@
 html{scroll-padding-top:110px}
 .ghero{padding-block:clamp(36px,5vw,70px) clamp(10px,2vw,20px);position:relative;overflow-x:clip}
 .ghero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center}
-.ghero h1{font-size:clamp(56px,8vw,128px);line-height:.88;letter-spacing:-.035em;color:var(--or)}
-.ghero h1 span{color:var(--gr)}
+.ghero h1{font-size:clamp(48px,6.6vw,104px);line-height:.92;letter-spacing:-.035em;color:var(--or)}
+.ghero h1 .rest{color:var(--gr)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rot{isolation:isolate;display:inline-grid;vertical-align:bottom;overflow:hidden;padding:.06em .02em .1em;margin-bottom:-.1em}
+.rot b{grid-area:1/1;font:inherit;color:var(--or);white-space:nowrap;text-decoration:underline;text-decoration-color:var(--mi);text-decoration-thickness:.12em;text-underline-offset:.08em;text-decoration-skip-ink:none;transform:translateY(105%);opacity:0;transition:transform .55s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
+.rot b.on{transform:none;opacity:1}
+.rot b.out{transform:translateY(-105%);opacity:0}
+@media (prefers-reduced-motion:reduce){.rot b{transition:none}}
 .ghero p{font-size:clamp(17px,1.6vw,20px);font-weight:600;max-width:28em;margin:22px 0 26px}
 .stack{position:relative;aspect-ratio:1.2/1;max-width:580px;width:100%;justify-self:center}
 .stack img{position:absolute;width:80%;filter:drop-shadow(6px 8px 0 rgba(12,12,12,.9))}
@@ -83,7 +89,7 @@ legend span{width:34px;height:34px;border-radius:50%;background:var(--gr);color:
   <div class="wrap">
     <div>
       <span class="tag g">Gift cards</span>
-      <h1 id="gh" style="margin-top:18px">Gift a visit <span>to the cats</span></h1>
+      <h1 id="gh" style="margin-top:18px"><span class="sr">Gift a loved one, friend, partner or colleague a visit to the cat café</span><span aria-hidden="true">Gift a <span class="rot" id="rot"><b class="on">Loved one</b><b>Friend</b><b>Partner</b><b>Colleague</b></span><br><span class="rest">a visit to the cat café</span></span></h1>
       <p>Pick a pass, add their name and a little note, and see the card come to life. Send us the order on WhatsApp, and once it's paid we'll give you the voucher code to add to the card.</p>
       <a class="btn bo" href="#make">Make a gift card →</a>
     </div>
@@ -252,6 +258,11 @@ setPasses(null);
 if(window.fiServices)fiServices(function(list){if(list)setPasses(list)});
 if(document.fonts){Promise.all(["900 60px Grandstander","800 30px 'Inter Tight'","700 30px 'Inter Tight'"].map(function(f){return document.fonts.load(f)})).then(draw).catch(function(){});document.fonts.ready.then(draw)}
 })();
+</script>
+<script>
+(function(){var r=document.getElementById("rot");if(!r)return;var w=[].slice.call(r.children),i=0;
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+setInterval(function(){var a=w[i];i=(i+1)%w.length;var b=w[i];a.classList.remove("on");a.classList.add("out");b.classList.remove("out");b.classList.add("on");setTimeout(function(){a.classList.remove("out")},600)},2200);})();
 </script>
 </body>
 </html>
