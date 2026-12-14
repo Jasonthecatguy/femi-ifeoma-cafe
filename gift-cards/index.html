@@ -32,7 +32,18 @@ html{scroll-padding-top:110px}
 .stack .g1{left:0;top:2%;transform:rotate(-10deg)}
 .stack .g2{right:0;top:14%;transform:rotate(8deg)}
 .stack .g3{left:9%;bottom:0;transform:rotate(-2deg)}
+.ghero .sm{display:none}
 @media(max-width:860px){.ghero .wrap{grid-template-columns:minmax(0,1fr)}.stack{max-width:420px}}
+@media(max-width:600px){
+ .ghero{padding-block:24px 0}
+ .ghero .wrap{gap:6px}
+ .ghero h1{font-size:clamp(38px,11vw,46px);line-height:.98}
+ .ghero p{font-size:16px;margin:14px 0 18px}
+ .ghero .lg{display:none}.ghero .sm{display:inline}
+ .ghero .btn{min-height:46px;padding:0 20px}
+ .stack{display:none}
+ .make{padding-top:28px}
+}
 .make{padding-block:clamp(30px,5vw,60px) clamp(60px,8vw,110px)}
 .make .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:start}
 .preview{position:sticky;top:96px;display:grid;gap:16px}
@@ -89,8 +100,8 @@ legend span{width:34px;height:34px;border-radius:50%;background:var(--gr);color:
   <div class="wrap">
     <div>
       <span class="tag g">Gift cards</span>
-      <h1 id="gh" style="margin-top:18px"><span class="sr">Gift a loved one, friend, partner or colleague a visit to the cat café</span><span aria-hidden="true">Gift a <span class="rot" id="rot"><b class="on">Loved one</b><b>Friend</b><b>Partner</b><b>Colleague</b></span><br><span class="rest">a visit to the cat café</span></span></h1>
-      <p>Pick a pass, add their name and a little note, and see the card come to life. Send us the order on WhatsApp, and once it's paid we'll give you the voucher code to add to the card.</p>
+      <h1 id="gh" style="margin-top:18px"><span class="sr">Gift a loved one, friend, partner or colleague a visit to the cat&nbsp;café</span><span aria-hidden="true">Gift a <span class="rot" id="rot"><b class="on">Loved one</b><b>Friend</b><b>Partner</b><b>Colleague</b></span><br><span class="rest">a visit to the cat&nbsp;café</span></span></h1>
+      <p><span class="lg">Pick a pass, add their name and a little note, and see the card come to life. Send us the order on WhatsApp, and once it's paid we'll give you the voucher code to add to the card.</span><span class="sm">Pick a pass, add a note, and send it on WhatsApp.</span></p>
       <a class="btn bo" href="#make">Make a gift card →</a>
     </div>
     <div class="stack" aria-hidden="true">
