@@ -51,7 +51,7 @@ legend span{width:34px;height:34px;border-radius:50%;background:var(--gr);color:
 .pc{position:relative;cursor:pointer}
 .pc input{position:absolute;opacity:0;width:1px;height:1px}
 .pc span{display:grid;gap:2px;padding:14px 16px;border:2px solid var(--ink);border-radius:16px;background:#fff;min-height:74px}
-.pc b{font-size:16px}.pc i{font-style:normal;font-size:14px;color:var(--soft)}
+.pc b{font-size:16px}.pc i{font-style:normal;font-size:14px;color:var(--soft)}.pc i.inc{font-weight:800;color:var(--gr);font-size:13px}.pc input:checked+span i.inc{color:#fff}
 .pc input:checked+span{background:var(--or);color:#fff;box-shadow:3px 3px 0 var(--ink)}.pc input:checked+span i{color:#FFF0E9}
 .pc input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
 .qty{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
@@ -169,7 +169,7 @@ var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&
 function setPasses(list){
   P=(list&&list.length?list:FALLBACK).slice();
   if(!P.some(function(p){return p.id===st.pass}))st.pass=P[0].id;
-  $("passes").innerHTML=P.map(function(p){return '<label class="pc"><input type="radio" name="pass" value="'+esc(p.id)+'"'+(p.id===st.pass?" checked":"")+'><span><b>'+esc(p.name)+'</b><i>'+naira(p.price)+' · '+dur(p)+(p.note?' · '+esc(p.note):'')+'</i></span></label>'}).join("");
+  $("passes").innerHTML=P.map(function(p){return '<label class="pc"><input type="radio" name="pass" value="'+esc(p.id)+'"'+(p.id===st.pass?" checked":"")+'><span><b>'+esc(p.name)+'</b><i>'+naira(p.price)+' · '+dur(p)+(p.note?' · '+esc(p.note):'')+'</i>'+(p.id==='solo'?'<i class="inc">+ souvenir merch, coffee &amp; cake</i>':'')+'</span></label>'}).join("");
   sync();
 }
 var cv=$("card"),cx=cv.getContext("2d");
@@ -239,7 +239,7 @@ $("gform").addEventListener("submit",function(e){
  [["to","Please add their name."],["from","Please add your name."],["bphone","Please add your WhatsApp number."]].forEach(function(a){var id=a[0],m=a[1],v=$(id).value.trim(),bad=!v;if(id==="bphone"&&v&&v.replace(/\D/g,"").length<10){bad=true;m="Please check your number. It looks too short."}$(id+"-e").textContent=bad?m:"";$(id).setAttribute("aria-invalid",bad?"true":"false");if(bad&&!first)first=$(id)});
  if(first){first.focus();return}
  var p=P.find(function(x){return x.id===st.pass});
- var lines=["Hi Fémi & Ifẹọma! I'd like to buy a gift card. 🎁","","• Gift: "+p.name+" × "+st.qty+" ("+dur(p)+")","• Total: "+naira(p.price*st.qty),"• For: "+$("to").value.trim(),$("rphone").value.trim()?"• Their phone: "+$("rphone").value.trim():null,"• From: "+$("from").value.trim(),"• My WhatsApp: "+$("bphone").value.trim(),$("msg").value.trim()?'• Message on the card: "'+$("msg").value.trim()+'"':null,"• Card colour: "+st.theme,"","Please send me payment details and the voucher code."].filter(function(l){return l!==null});
+ var lines=["Hi Fémi & Ifẹọma! I'd like to buy a gift card. 🎁","","• Gift: "+p.name+" × "+st.qty+" ("+dur(p)+(p.id==="solo"?", with souvenir merch, coffee and cake":"")+")","• Total: "+naira(p.price*st.qty),"• For: "+$("to").value.trim(),$("rphone").value.trim()?"• Their phone: "+$("rphone").value.trim():null,"• From: "+$("from").value.trim(),"• My WhatsApp: "+$("bphone").value.trim(),$("msg").value.trim()?'• Message on the card: "'+$("msg").value.trim()+'"':null,"• Card colour: "+st.theme,"","Please send me payment details and the voucher code."].filter(function(l){return l!==null});
  var url="https://wa.me/2349119092562?text="+encodeURIComponent(lines.join("\n"));
  $("wa2").href=url;$("wa2").hidden=false;window.open(url,"_blank","noopener");
 });

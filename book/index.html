@@ -82,6 +82,9 @@
 .qty output{min-width:1.6em;text-align:center;font-weight:800}
 .ticket li.sn{color:var(--soft)}
 
+.pc .inc{display:block;font-size:11.5px;font-weight:800;color:var(--gr);margin-top:2px;line-height:1.2}
+#tlines li.inc{color:var(--gr);font-weight:700;font-size:14px}
+.pc[aria-pressed=true] .inc{color:#fff}
 </style>
 </head>
 <body>
@@ -191,6 +194,7 @@ function renderTimes(){
 function calc(){
   const p=P.find(x=>x.id===st.pass)||P[0],lines=[],gross=p.price*st.ppl;let pay=gross;
   lines.push([`${p.name} × ${st.ppl}`,naira(gross),""]);
+  if(p.id==="solo")lines.push([`Includes souvenir merch, a coffee and cake${st.ppl>1?" each":""}`,"Included","inc"]);
   if(inShrine(st.date)){const d=Math.round(gross*.2);pay-=d;lines.push(["Cat Shrine 20% off","−"+naira(d),"disc"])}
   const snacks=[];let sn=0;
   Object.entries(st.cart||{}).forEach(([k,q])=>{const it=[...M.s,...M.d].find(x=>x[0]===k);if(it&&q>0){sn+=it[1]*q;snacks.push([it[0].trim(),q]);lines.push([`${it[0].trim()} × ${q} (pay at café)`,naira(it[1]*q),"sn"])}});
@@ -198,7 +202,7 @@ function calc(){
 }
 function render(){
   loadSlots(st.date);
-  $("passes").innerHTML=P.map(p=>`<button type="button" class="pc" data-pick="${p.id}" aria-pressed="${p.id===st.pass}"><img src="/img/${p.img}" alt=""><span><b>${esc(p.name)}</b><span class="pr">${naira(p.price)}</span><span class="lb">${p.dur} · ${esc(p.lab)}</span></span></button>`).join("");
+  $("passes").innerHTML=P.map(p=>`<button type="button" class="pc" data-pick="${p.id}" aria-pressed="${p.id===st.pass}"><img src="/img/${p.img}" alt=""><span><b>${esc(p.name)}</b><span class="pr">${naira(p.price)}</span><span class="lb">${p.dur} · ${esc(p.lab)}</span>${p.id==="solo"?`<span class="inc">+ merch, coffee &amp; cake</span>`:""}</span></button>`).join("");
   $("ppl").textContent=st.ppl;$("vdate").value=st.date;$("vdate").min=ymd(lagos);
   const mx=new Date(lagos);mx.setDate(mx.getDate()+60);$("vdate").max=ymd(mx);
   const dd=new Date(st.date+"T12:00:00"),wd=(dd.getDay()+6)%7;
