@@ -133,22 +133,20 @@
     return FORM+(FORM.indexOf("?")<0?"?":"&")+"usp=pp_url"+(ENTRY?"&entry."+ENTRY+"="+encodeURIComponent(name):"");
   }
   function card(k){
-    var ph=k.photos||[],res=k.status==="reserved",a=age(k.born);
+    var ph=k.photos||[],a=age(k.born);
     var imgs=ph.length?ph.map(function(p,i){return '<img src="'+photo(p)+'" alt="'+esc(k.name)+(ph.length>1?", photo "+(i+1)+" of "+ph.length:"")+'" loading="'+(i?"lazy":"eager")+'" onerror="this.onerror=null;this.src=\'https://drive.google.com/thumbnail?id='+encodeURIComponent(p)+'&sz=w800\'">'}).join(""):'<div class="none">'+paw+'</div>';
     var nav=ph.length>1?'<button class="nav l" type="button" aria-label="Previous photo of '+esc(k.name)+'">‹</button><button class="nav r" type="button" aria-label="Next photo of '+esc(k.name)+'">›</button><div class="dots" aria-hidden="true">'+ph.map(function(_,i){return '<i'+(i?"":' class="on"')+'></i>'}).join("")+'</div>':"";
     var row=function(l,v){return v?'<div><dt>'+l+'</dt><dd>'+esc(v)+'</dd></div>':""};
     return '<article class="kc" aria-labelledby="k-'+esc(k.id)+'">'+
-      '<div class="ph"><span class="badge '+(res?"rs":"av")+'">'+(res?"Reserved":"Available")+'</span><div class="strip" tabindex="-1">'+imgs+'</div>'+nav+'</div>'+
+      '<div class="ph"><span class="badge av">Available</span><div class="strip" tabindex="-1">'+imgs+'</div>'+nav+'</div>'+
       '<div class="kb"><h3 id="k-'+esc(k.id)+'">'+esc(k.name)+'</h3><dl>'+row("Age",a)+row("Sex",k.sex)+row("Breed",k.breed||"Mixed")+row("Colour",k.colour)+'</dl>'+
-      '<a class="btn '+(res?"bc":"bo")+'" href="'+esc(apply(k.name))+'" target="_blank" rel="noopener">'+(res?"Join the waitlist for "+esc(k.name):"Apply to adopt "+esc(k.name))+'</a>'+
-      (res?'<p class="wait">Someone has reserved '+esc(k.name)+'. If it falls through, we\'ll contact the waitlist.</p>':"")+'</div></article>';
+      '<a class="btn bo" href="'+esc(apply(k.name))+'" target="_blank" rel="noopener">Apply to adopt '+esc(k.name)+'</a></div></article>';
   }
   function render(){
-    var open=ALL.filter(function(k){return k.status==="available"||k.status==="reserved"});
+    var open=ALL.filter(function(k){return k.status==="available"});
     var list=open.filter(function(k){return F==="all"||k.sex===F});
     grid.setAttribute("aria-busy","false");
-    var av=open.filter(function(k){return k.status==="available"}).length;
-    $("count").textContent=open.length?av+" available"+(open.length>av?" · "+(open.length-av)+" reserved":""):"";
+    $("count").textContent=open.length?open.length+" available":"";
     if(!list.length){
       grid.innerHTML='<div class="empty"><h3>'+(open.length?"No "+(F==="Female"?"girls":"boys")+" right now":"No kittens looking for homes right now")+'</h3><p>'+(open.length?"Try showing all kittens.":"New kittens are listed here as soon as they're ready. Follow us on Instagram to hear first, or send an application and we'll match you with the next kitten.")+'</p><a class="btn bo" href="'+esc(apply("Any kitten"))+'" target="_blank" rel="noopener">Apply for the next kitten →</a></div>';
     } else grid.innerHTML=list.map(card).join("");

@@ -462,7 +462,7 @@ tbody tr:hover td{background:#FFF8F4}
       <label><span>Breed <span class="note" style="font-weight:500">(blank = Mixed)</span></span><input id="kBreed" maxlength="40" placeholder="e.g. Domestic shorthair"></label>
       <label>Colour<input id="kColour" maxlength="40" placeholder="e.g. Grey tabby"></label>
     </div>
-    <label>Status<select id="kStatus"><option value="available">Available: shown, people can apply</option><option value="reserved">Reserved: shown, people can join a waitlist</option><option value="adopted">Adopted: shown under "Found their forever homes"</option><option value="hidden">Hidden: not on the website</option></select></label>
+    <label>Status<select id="kStatus"><option value="available">Available: people can apply</option><option value="adopted">Adopted: shown under "Found their forever homes"</option></select></label>
     <p class="err" id="kErr" role="alert"></p>
     <div class="btns"><button class="btn" value="cancel" formnovalidate type="submit">Cancel</button><button class="btn or" id="kSave" type="button">Save</button></div>
   </form>
@@ -724,7 +724,7 @@ $("dGo").onclick=async()=>{
 
 /* ── kittens ── */
 const KPH=(id,w)=>"https://lh3.googleusercontent.com/d/"+encodeURIComponent(id)+"=w"+(w||600);
-const KST={available:"Available",reserved:"Reserved",adopted:"Adopted",hidden:"Hidden"};
+const KST={available:"Available",adopted:"Adopted"};
 const kAge=born=>{if(!born)return"";const b=new Date(born+"T12:00:00"),n=new Date(),d=Math.floor((n-b)/864e5);if(isNaN(d)||d<0)return"";if(d<112){const w=Math.max(1,Math.floor(d/7));return w+" week"+(w===1?"":"s")}const m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth()-(n.getDate()<b.getDate()?1:0);return m<24?m+" months":Math.floor(m/12)+" years"};
 let kEdit=null,kPhotos=[],kBusy=0;
 function renderKittens(){
@@ -732,7 +732,7 @@ function renderKittens(){
   $("kForm").innerHTML=A.form?`<div class="t"><b>Adoption application form</b><span>People apply with this Google Form. The kitten's name is filled in for them. You get an email for each new application.</span></div><div class="ctrl"><a class="btn" href="${esc(A.form)}" target="_blank" rel="noopener">Open form</a>${A.edit?`<a class="btn" href="${esc(A.edit)}" target="_blank" rel="noopener">Edit questions</a>`:""}<a class="btn or" href="${esc((A.edit||"").replace(/\/edit.*$/,"/edit#responses"))}" target="_blank" rel="noopener">See applications</a></div>`
     :`<div class="t"><b>Adoption form not set up yet</b><span>Until it is, the "Apply" buttons open WhatsApp instead.</span></div>`;
   const c=s=>K.filter(k=>k.status===s).length;
-  $("kSum").innerHTML=K.length?`<span>${c("available")} available</span><span>${c("reserved")} reserved</span><span>${c("adopted")} adopted</span>${c("hidden")?`<span>${c("hidden")} hidden</span>`:""}`:"";
+  $("kSum").innerHTML=K.length?`<span>${c("available")} available</span><span>${c("adopted")} adopted</span>`:"";
   $("kitList").innerHTML=K.length?K.map((k,i)=>`<div class="card kit ${k.status}"><div class="im">${k.photos.length?`<img src="${KPH(k.photos[0])}" alt="" loading="lazy">${k.photos.length>1?`<span class="n">${k.photos.length} photos</span>`:""}`:`<div class="none">🐾</div>`}</div>
     <div class="bd"><h3>${esc(k.name)}<span class="pill ${k.status}">${KST[k.status]}</span></h3><div class="meta">${[kAge(k.born),k.sex,k.breed||"Mixed",k.colour].filter(Boolean).map(esc).join(" · ")}</div>
     <div class="acts"><button type="button" data-kedit="${esc(k.id)}">✎ Edit</button><button type="button" data-kmove="${esc(k.id)}" data-dir="-1" aria-label="Move ${esc(k.name)} earlier" ${i?"":"disabled"}>↑</button><button type="button" data-kmove="${esc(k.id)}" data-dir="1" aria-label="Move ${esc(k.name)} later" ${i<K.length-1?"":"disabled"}>↓</button><button type="button" data-kdel="${esc(k.id)}">Delete</button>
