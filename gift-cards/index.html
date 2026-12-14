@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift cards · Fémi &amp; Ifẹọma Cat Café</title>
+<meta name="description" content="Buy a Fémi &amp; Ifẹọma Cat Café gift card: pick a pass, personalise the card with their name and a message, and order on WhatsApp.">
+<meta property="og:title" content="Gift cards · Fémi &amp; Ifẹọma Cat Café">
+<meta property="og:description" content="Buy a Fémi &amp; Ifẹọma Cat Café gift card: pick a pass, personalise the card with their name and a message, and order on WhatsApp.">
+<meta property="og:image" content="https://femiandifeoma.com/img/gc_orange.webp">
+<link rel="canonical" href="https://femiandifeoma.com/gift-cards/">
+<link rel="icon" type="image/png" href="/img/logo_orange.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800;900&family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js"></script>
+<style>
+html{scroll-padding-top:110px}
+.ghero{padding-block:clamp(36px,5vw,70px) clamp(10px,2vw,20px);position:relative;overflow-x:clip}
+.ghero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center}
+.ghero h1{font-size:clamp(56px,8vw,128px);line-height:.88;letter-spacing:-.035em;color:var(--or)}
+.ghero h1 span{color:var(--gr)}
+.ghero p{font-size:clamp(17px,1.6vw,20px);font-weight:600;max-width:28em;margin:22px 0 26px}
+.stack{position:relative;aspect-ratio:1.2/1;max-width:580px;width:100%;justify-self:center}
+.stack img{position:absolute;width:80%;filter:drop-shadow(6px 8px 0 rgba(12,12,12,.9))}
+.stack .g1{left:0;top:2%;transform:rotate(-10deg)}
+.stack .g2{right:0;top:14%;transform:rotate(8deg)}
+.stack .g3{left:9%;bottom:0;transform:rotate(-2deg)}
+@media(max-width:860px){.ghero .wrap{grid-template-columns:minmax(0,1fr)}.stack{max-width:420px}}
+.make{padding-block:clamp(30px,5vw,60px) clamp(60px,8vw,110px)}
+.make .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:start}
+.preview{position:sticky;top:96px;display:grid;gap:16px}
+.preview canvas{width:100%;height:auto;display:block;filter:drop-shadow(8px 10px 0 rgba(12,12,12,.9))}
+.preview .acts{display:flex;flex-wrap:wrap;gap:12px}
+.preview .note{font-size:13px;color:var(--soft);margin:0}
+.formcard{background:#fff;border:2.5px solid var(--ink);border-radius:28px;padding:clamp(20px,3vw,36px);box-shadow:8px 8px 0 var(--gr)}
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend{font:900 24px/1.1 Grandstander,sans-serif;margin-bottom:14px;display:flex;align-items:center;gap:10px;padding:0}
+legend span{width:34px;height:34px;border-radius:50%;background:var(--gr);color:#fff;display:grid;place-items:center;font-size:17px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.f{display:grid;gap:6px}.f.full{grid-column:1/-1}
+.f label,.f .lab{font-weight:700;font-size:15px}
+.req{color:var(--ord)}
+.f input,.f textarea{font:16px 'Inter Tight',sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:14px;min-height:48px;padding:10px 14px;width:100%}
+.f textarea{min-height:90px;resize:vertical}
+.f input:focus,.f textarea:focus{outline:3px solid var(--or);outline-offset:1px}
+.f .hint{font-size:13px;color:var(--soft)}
+.err{font-size:13px;color:var(--ord);font-weight:700}
+[aria-invalid=true]{border-color:var(--ord)!important;background:#FFE1D4!important}
+.passes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pc{position:relative;cursor:pointer}
+.pc input{position:absolute;opacity:0;width:1px;height:1px}
+.pc span{display:grid;gap:2px;padding:14px 16px;border:2px solid var(--ink);border-radius:16px;background:#fff;min-height:74px}
+.pc b{font-size:16px}.pc i{font-style:normal;font-size:14px;color:var(--soft)}
+.pc input:checked+span{background:var(--or);color:#fff;box-shadow:3px 3px 0 var(--ink)}.pc input:checked+span i{color:#FFF0E9}
+.pc input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
+.qty{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.stepper{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px}
+.stepper button{width:40px;height:40px;border-radius:50%;border:0;background:var(--mi);color:var(--ink);font:800 20px/1 'Inter Tight',sans-serif;cursor:pointer}
+.stepper output{min-width:2.4em;text-align:center;font-weight:800;font-size:18px}
+.themes{display:flex;gap:12px;flex-wrap:wrap}
+.th{cursor:pointer;position:relative}
+.th input{position:absolute;opacity:0;width:1px;height:1px}
+.th span{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-weight:700;min-height:48px}
+.th i{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);display:block}
+.th input:checked+span{box-shadow:3px 3px 0 var(--ink);background:var(--bg);outline:2px solid var(--ink)}
+.th input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--line);padding-top:16px;margin:6px 0 18px}
+.total b{font:900 40px/1 Grandstander,sans-serif;color:var(--or)}
+.count{font-size:12px;color:var(--soft);justify-self:end}
+@media(max-width:900px){.make .wrap{grid-template-columns:minmax(0,1fr)}.preview{position:static;order:-1}}
+@media(max-width:520px){.grid2,.passes{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="/" aria-label="Fémi &amp; Ifẹọma Cat Café, home"><img src="/img/logo_orange.png" alt="Fémi &amp; Ifẹọma Cat Café"></a>
+  <nav aria-label="Pages"><a class="nb" href="/book/">Book</a><a href="/cats/"><span class="th">The </span>cats</a><a href="/adopt/">Adopt</a><a class="nb" href="/gift-cards/" aria-current="page">Gift cards</a><a href="/moments/">Moments</a><a href="/menu/">Menu</a><a href="/faq/">FAQ</a><a href="/find-us/">Find us</a></nav>
+  <a class="btn bo" href="/book/">Book a visit</a>
+</div></header>
+<main>
+<section class="ghero" aria-labelledby="gh">
+  <div class="wrap">
+    <div>
+      <span class="tag g">Gift cards</span>
+      <h1 id="gh" style="margin-top:18px">Gift a visit <span>to the cats</span></h1>
+      <p>Pick a pass, add their name and a little note, and see the card come to life. Send us the order on WhatsApp, and once it's paid we'll give you the voucher code to add to the card.</p>
+      <a class="btn bo" href="#make">Make a gift card →</a>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <img class="g1" src="/img/gc_green.webp" alt="">
+      <img class="g2" src="/img/gc_mint.webp" alt="">
+      <img class="g3" src="/img/gc_orange.webp" alt="">
+    </div>
+  </div>
+</section>
+
+<section class="make" id="make" aria-labelledby="mk-h">
+  <div class="wrap">
+    <div class="formcard">
+      <h2 id="mk-h" style="font-size:clamp(34px,4vw,52px);margin-bottom:22px">Make your gift card</h2>
+      <form id="gform" novalidate>
+        <fieldset>
+          <legend><span>1</span>Choose the gift</legend>
+          <div class="passes" id="passes" role="radiogroup" aria-label="Pass"></div>
+          <div class="qty"><span style="font-weight:700">How many passes?</span><div class="stepper"><button type="button" id="qm" aria-label="Fewer passes">−</button><output id="qty" aria-live="polite">1</output><button type="button" id="qp" aria-label="More passes">+</button></div></div>
+        </fieldset>
+        <fieldset>
+          <legend><span>2</span>Personalise it</legend>
+          <div class="grid2">
+            <div class="f"><label for="to">Who is it for? <span class="req">*</span></label><input id="to" maxlength="24" autocomplete="off" placeholder="e.g. Tolu" required aria-describedby="to-e"><span class="err" id="to-e"></span></div>
+            <div class="f"><label for="from">Who is it from? <span class="req">*</span></label><input id="from" maxlength="28" autocomplete="name" placeholder="e.g. Kenny" required aria-describedby="from-e"><span class="err" id="from-e"></span></div>
+            <div class="f full"><label for="msg">Your message</label><textarea id="msg" maxlength="120" placeholder="Happy birthday! Go and cuddle Zuzu for me."></textarea><span class="count" id="cnt">0 / 120</span></div>
+            <div class="f full"><span class="lab" id="th-l">Card colour</span><div class="themes" role="radiogroup" aria-labelledby="th-l">
+              <label class="th"><input type="radio" name="theme" value="orange" checked><span><i style="background:#F85E28"></i>Orange</span></label>
+              <label class="th"><input type="radio" name="theme" value="green"><span><i style="background:#3E6C61"></i>Green</span></label>
+              <label class="th"><input type="radio" name="theme" value="mint"><span><i style="background:#CCFCEE"></i>Mint</span></label>
+            </div></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span>3</span>Your details</legend>
+          <div class="grid2">
+            <div class="f"><label for="bphone">Your WhatsApp number <span class="req">*</span></label><input id="bphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0803 123 4567" required aria-describedby="bphone-e"><span class="err" id="bphone-e"></span></div>
+            <div class="f"><label for="rphone">Their phone number</label><input id="rphone" type="tel" inputmode="tel" placeholder="Optional"><span class="hint">In case we need to reach them about their visit.</span></div>
+            <div class="f full"><label for="code">Voucher code</label><input id="code" maxlength="16" autocomplete="off" placeholder="We'll send this after payment" style="text-transform:uppercase"><span class="hint">Leave this empty for now. Add the code we send you, then download the finished card.</span></div>
+          </div>
+        </fieldset>
+        <div class="total"><span style="font-weight:700">Total</span><b id="tot">–</b></div>
+        <button class="btn bo" type="submit" style="width:100%">Send my gift order on WhatsApp →</button>
+        <p style="font-size:13px;color:var(--soft);margin:12px 0 0">We'll confirm payment and send your voucher code on WhatsApp. Nothing you type is stored on this website.</p>
+      </form>
+    </div>
+    <div class="preview">
+      <span class="tag m" style="justify-self:start">Live preview</span>
+      <canvas id="card" width="1600" height="960" role="img" aria-label="Gift card preview"></canvas>
+      <div class="acts"><button class="btn bg" type="button" id="dl">Download the card</button><a class="btn bc" id="wa2" href="https://wa.me/2349119092562" hidden>Open WhatsApp again</a></div>
+      <p class="note">Download it once you've added your voucher code, then send it to them or print it.</p>
+    </div>
+  </div>
+</section>
+</main>
+<section class="cta"><div class="wrap"><div><h2>Come and meet them</h2><p>Book a pass online in a minute. 60-minute visits or a full co-work day.</p></div><a class="btn bo" href="/book/">Book a visit →</a></div></section>
+<footer class="foot">
+  <div class="wrap">
+    <div class="mark" aria-hidden="true">Fémi <span>&amp;</span> Ifẹọma</div>
+    <nav class="links" aria-label="Footer"><a href="/book/">Book a visit</a><a href="/cats/">The cats</a><a href="/adopt/">Adopt</a><a href="/gift-cards/">Gift cards</a><a href="/moments/">Moments</a><a href="/menu/">Menu</a><a href="/faq/">FAQ</a><a href="/find-us/">Find us</a><a href="https://www.instagram.com/femiandifeoma/">Instagram</a></nav>
+    <div class="row">
+      <img src="/img/logo_cream.png" alt="Fémi &amp; Ifẹọma Cat Café" loading="lazy">
+      <span>84 Adetola Street, Aguda, Surulere, Lagos · Mon – Sat 10am – 8pm · Sun 12pm – 8pm</span>
+      <span>© 2026 Fémi &amp; Ifẹọma Cat Café · from <a href="https://jasonthecatguy.com/">Jason the Cat Guy</a></span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var FALLBACK=[{id:"solo",name:"Solo pass",price:24000,mins:60,type:"slot",note:""},{id:"kids",name:"Kids café pass",price:15000,mins:60,type:"slot",note:"Ages 0–8"},{id:"play",name:"PlayDate",price:10000,mins:60,type:"slot",note:""},{id:"cowork",name:"Co-work space",price:6000,mins:600,type:"day",note:""}];
+var P=[];
+var dur=function(p){return p.type==="day"?"All day":p.mins+" mins"};
+var T={
+ orange:{body:"#F85E28",hi:"#FF8A5B",fg:"#FFF0E9",name:"#FFF0E9",shadow:"#3E6C61",stk:"#CCFCEE",stktxt:"#3E6C61",blob:"rgba(204,252,238,.45)",ear:"#FFB596",trail:"rgba(255,240,233,.22)",logo:"/img/logo_cream.png",cat:"/img/waver_cut.webp",pill:"#FFFFFF",pilltxt:"#0C0C0C"},
+ green:{body:"#3E6C61",hi:"#548A7D",fg:"#FFF0E9",name:"#CCFCEE",shadow:"#0C0C0C",stk:"#F85E28",stktxt:"#FFFFFF",blob:"rgba(204,252,238,.28)",ear:"#CCFCEE",trail:"rgba(204,252,238,.2)",logo:"/img/logo_cream.png",cat:"/img/zuzu_cut.webp",pill:"#FFF0E9",pilltxt:"#3E6C61"},
+ mint:{body:"#CCFCEE",hi:"#E6FFF7",fg:"#3E6C61",name:"#F85E28",shadow:"#3E6C61",stk:"#F85E28",stktxt:"#FFFFFF",blob:"rgba(248,94,40,.22)",ear:"#FFB596",trail:"rgba(62,108,97,.16)",logo:"/img/logo_orange.png",cat:"/img/emeka_cut.webp",pill:"#3E6C61",pilltxt:"#FFF0E9"}};
+var naira=function(n){return "₦"+Math.round(n).toLocaleString("en-NG")};
+var st={pass:"",qty:1,theme:"orange"};
+var imgs={};var load=function(src){return imgs[src]||(imgs[src]=new Promise(function(r){var i=new Image();i.onload=function(){r(i)};i.onerror=function(){r(null)};i.src=src}))};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+function setPasses(list){
+  P=(list&&list.length?list:FALLBACK).slice();
+  if(!P.some(function(p){return p.id===st.pass}))st.pass=P[0].id;
+  $("passes").innerHTML=P.map(function(p){return '<label class="pc"><input type="radio" name="pass" value="'+esc(p.id)+'"'+(p.id===st.pass?" checked":"")+'><span><b>'+esc(p.name)+'</b><i>'+naira(p.price)+' · '+dur(p)+(p.note?' · '+esc(p.note):'')+'</i></span></label>'}).join("");
+  sync();
+}
+var cv=$("card"),cx=cv.getContext("2d");
+function rr(x,y,w,h,r){cx.beginPath();if(cx.roundRect)cx.roundRect(x,y,w,h,r);else{cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}}
+function paw(x,y,s,rot){cx.save();cx.translate(x,y);cx.rotate(rot);cx.scale(s/100,s/100);cx.translate(-50,-50);
+ cx.fill(new Path2D("M50 50c15 0 30 15 30 30 0 11-9 15-17 13-6-1-8-4-13-4s-7 3-13 4c-8 2-17-2-17-13 0-15 15-30 30-30z"));
+ [[20,38,-22],[38,20,-6],[62,20,6],[80,38,22]].forEach(function(a){cx.beginPath();cx.ellipse(a[0],a[1],9,12,a[2]*Math.PI/180,0,Math.PI*2);cx.fill()});cx.restore()}
+function wrapT(text,maxW,maxLines){var words=text.split(/\s+/).filter(Boolean),lines=[],cur="";
+ words.forEach(function(w){var t=cur?cur+" "+w:w;if(cx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t});
+ if(cur)lines.push(cur);if(lines.length>maxLines){lines.length=maxLines;var l=lines[maxLines-1];while(cx.measureText(l+"…").width>maxW&&l.length)l=l.slice(0,-1);lines[maxLines-1]=l+"…"}return lines}
+function cardPath(){var x=20,y=120,w=1560,h=820,r=80,Pp=new Path2D();
+ Pp.moveTo(x+r,y);Pp.lineTo(150,y);Pp.lineTo(205,8);Pp.quadraticCurveTo(222,-6,240,8);Pp.lineTo(345,y);
+ Pp.lineTo(1255,y);Pp.lineTo(1360,8);Pp.quadraticCurveTo(1378,-6,1395,8);Pp.lineTo(1450,y);
+ Pp.lineTo(x+w-r,y);Pp.quadraticCurveTo(x+w,y,x+w,y+r);Pp.lineTo(x+w,y+h-r);Pp.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+ Pp.lineTo(x+r,y+h);Pp.quadraticCurveTo(x,y+h,x,y+h-r);Pp.lineTo(x,y+r);Pp.quadraticCurveTo(x,y,x+r,y);Pp.closePath();return Pp}
+function ls(px){try{cx.letterSpacing=px}catch(e){}}
+var drawing=0;
+function draw(){
+ if(!P.length)return Promise.resolve();
+ var my=++drawing,t=T[st.theme],p=P.find(function(x){return x.id===st.pass})||P[0];
+ return Promise.all([load(t.logo),load(t.cat)]).then(function(r){
+ if(my!==drawing)return;var logo=r[0],cat=r[1];
+ var W=1600,H=960;cx.clearRect(0,0,W,H);
+ var CP=cardPath();
+ var g=cx.createRadialGradient(300,200,40,600,500,1300);g.addColorStop(0,t.hi);g.addColorStop(.55,t.body);g.addColorStop(1,t.body);
+ cx.fillStyle=g;cx.fill(CP);
+ cx.fillStyle=t.ear;[[222,32],[1377,32]].forEach(function(e){cx.beginPath();cx.moveTo(e[0]-50,118);cx.lineTo(e[0],e[1]+20);cx.lineTo(e[0]+50,118);cx.closePath();cx.fill()});
+ cx.save();cx.clip(CP);
+ cx.fillStyle=t.blob;cx.beginPath();cx.arc(1390,900,360,0,Math.PI*2);cx.fill();
+ cx.fillStyle=t.trail;[[120,900,-.5],[230,840,-.2],[330,890,-.4],[450,820,-.1],[560,870,-.3]].forEach(function(a){paw(a[0],a[1],58,a[2]+.9)});
+ cx.restore();
+ cx.lineWidth=6;cx.strokeStyle="#0C0C0C";cx.stroke(CP);
+ if(cat){var ch=st.theme==="green"?380:560,cw=cat.width*ch/cat.height;cx.save();cx.clip(CP);cx.shadowColor="rgba(0,0,0,.25)";cx.shadowBlur=26;cx.shadowOffsetY=14;cx.drawImage(cat,1530-cw,940-ch,cw,ch);cx.restore()}
+ var bx=st.theme==="green"?1060:1040,by=st.theme==="green"?470:300;
+ cx.fillStyle="#FFFFFF";cx.strokeStyle="#0C0C0C";cx.lineWidth=5;rr(bx,by,210,96,48);cx.fill();cx.stroke();
+ cx.beginPath();cx.moveTo(bx+150,by+90);cx.lineTo(bx+200,by+140);cx.lineTo(bx+178,by+88);cx.fillStyle="#FFFFFF";cx.fill();cx.stroke();
+ cx.fillStyle="#FFFFFF";cx.fillRect(bx+146,by+80,36,12);
+ cx.fillStyle="#0C0C0C";cx.font="900 46px Grandstander";cx.textAlign="center";cx.textBaseline="middle";cx.fillText("Meow!",bx+105,by+50);
+ cx.textAlign="left";cx.textBaseline="alphabetic";
+ if(logo){var lh=112,lw=logo.width*lh/logo.height;cx.drawImage(logo,96,170,lw,lh)}
+ cx.save();cx.translate(100,342);cx.rotate(-.07);cx.font="800 30px 'Inter Tight'";ls("6px");var sw=cx.measureText("GIFT CARD").width+56;
+ cx.fillStyle=t.stk;cx.strokeStyle="#0C0C0C";cx.lineWidth=4;rr(0,0,sw,62,31);cx.fill();cx.stroke();cx.fillStyle=t.stktxt;cx.textBaseline="middle";cx.fillText("GIFT CARD",28,33);ls("0px");cx.restore();
+ cx.fillStyle=t.fg;cx.font="800 42px Grandstander";cx.fillText("A cat café visit for",104,470);
+ var nm=($("to").value.trim()||"Their name"),fs=150;cx.font="900 "+fs+"px Grandstander";
+ while(cx.measureText(nm).width>800&&fs>64){fs-=6;cx.font="900 "+fs+"px Grandstander"}
+ cx.save();cx.translate(98,470+fs*.98);cx.rotate(-.035);cx.fillStyle=t.shadow;cx.fillText(nm,6,7);cx.fillStyle=t.name;cx.fillText(nm,0,0);cx.restore();
+ var py=470+fs*.98+44,pl=p.name+" · "+dur(p)+" · Admit "+st.qty;cx.font="800 30px 'Inter Tight'";var pw=cx.measureText(pl).width+52;
+ cx.fillStyle=t.pill;cx.strokeStyle="#0C0C0C";cx.lineWidth=4;rr(104,py,pw,60,30);cx.fill();cx.stroke();cx.fillStyle=t.pilltxt;cx.textBaseline="middle";cx.fillText(pl,130,py+31);cx.textBaseline="alphabetic";
+ var m=$("msg").value.trim(),fr=$("from").value.trim(),y=py+120;cx.fillStyle=t.fg;
+ if(m){cx.font="700 32px Grandstander";wrapT("“"+m+"”",820,2).forEach(function(l){cx.fillText(l,106,y);y+=42})}
+ cx.font="900 36px Grandstander";cx.fillText("— "+(fr||"you")+" ♥",106,Math.min(y+8,900));
+ var code=$("code").value.trim().toUpperCase();cx.textAlign="right";cx.font="800 22px 'Inter Tight'";ls("4px");cx.globalAlpha=.85;cx.fillText("VOUCHER CODE",1500,200);ls("0px");cx.globalAlpha=1;
+ cx.font=code?"900 44px Grandstander":"700 26px 'Inter Tight'";cx.fillText(code||"Sent after payment",1500,code?250:240);cx.textAlign="left";
+ });
+}
+function sync(){
+ var p=P.find(function(x){return x.id===st.pass});if(!p)return;
+ $("qty").textContent=st.qty;$("tot").textContent=naira(p.price*st.qty);
+ $("cnt").textContent=$("msg").value.length+" / 120";draw();
+}
+document.addEventListener("change",function(e){if(e.target.name==="pass")st.pass=e.target.value;if(e.target.name==="theme")st.theme=e.target.value;sync()});
+["to","from","msg","code"].forEach(function(id){$(id).addEventListener("input",function(){var e=$(id+"-e");if(e){e.textContent="";$(id).setAttribute("aria-invalid","false")}sync()})});
+$("bphone").addEventListener("input",function(){$("bphone-e").textContent="";$("bphone").setAttribute("aria-invalid","false")});
+$("qm").onclick=function(){st.qty=Math.max(1,st.qty-1);sync()};$("qp").onclick=function(){st.qty=Math.min(10,st.qty+1);sync()};
+$("gform").addEventListener("submit",function(e){
+ e.preventDefault();var first=null;
+ [["to","Please add their name."],["from","Please add your name."],["bphone","Please add your WhatsApp number."]].forEach(function(a){var id=a[0],m=a[1],v=$(id).value.trim(),bad=!v;if(id==="bphone"&&v&&v.replace(/\D/g,"").length<10){bad=true;m="Please check your number. It looks too short."}$(id+"-e").textContent=bad?m:"";$(id).setAttribute("aria-invalid",bad?"true":"false");if(bad&&!first)first=$(id)});
+ if(first){first.focus();return}
+ var p=P.find(function(x){return x.id===st.pass});
+ var lines=["Hi Fémi & Ifẹọma! I'd like to buy a gift card. 🎁","","• Gift: "+p.name+" × "+st.qty+" ("+dur(p)+")","• Total: "+naira(p.price*st.qty),"• For: "+$("to").value.trim(),$("rphone").value.trim()?"• Their phone: "+$("rphone").value.trim():null,"• From: "+$("from").value.trim(),"• My WhatsApp: "+$("bphone").value.trim(),$("msg").value.trim()?'• Message on the card: "'+$("msg").value.trim()+'"':null,"• Card colour: "+st.theme,"","Please send me payment details and the voucher code."].filter(function(l){return l!==null});
+ var url="https://wa.me/2349119092562?text="+encodeURIComponent(lines.join("\n"));
+ $("wa2").href=url;$("wa2").hidden=false;window.open(url,"_blank","noopener");
+});
+$("dl").onclick=function(){
+ draw().then(function(){cv.toBlob(function(blob){if(!blob)return;
+ var fn="femi-ifeoma-gift-card-"+(($("to").value.trim()||"card").replace(/[^a-z0-9]+/gi,"-").toLowerCase())+".png";
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)},"image/png")});
+};
+setPasses(null);
+if(window.fiServices)fiServices(function(list){if(list)setPasses(list)});
+if(document.fonts){Promise.all(["900 60px Grandstander","800 30px 'Inter Tight'","700 30px 'Inter Tight'"].map(function(f){return document.fonts.load(f)})).then(draw).catch(function(){});document.fonts.ready.then(draw)}
+})();
+</script>
+</body>
+</html>
