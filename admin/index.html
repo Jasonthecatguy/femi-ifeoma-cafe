@@ -135,6 +135,41 @@ tr:last-child td{border-bottom:0}
 .svc .st{font-size:12px;font-weight:800;margin:10px 0 0 20px}
 .svc.off .st{color:var(--mute)}.svc .st{color:var(--gr)}
 
+/* kittens */
+.formcard{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:22px}
+.formcard .t{flex:1 1 260px}.formcard .t b{display:block;font-size:17px}.formcard .t span{font-size:14px;color:var(--soft)}
+.formcard .ctrl{display:flex;flex-wrap:wrap;gap:8px}
+.formcard a.btn{text-decoration:none}
+.ksum{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.ksum span{font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px;background:#fff;border:1.5px solid var(--line)}
+.kits{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card.kit{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.kit .im{aspect-ratio:4/3;background:var(--pe);position:relative}
+.kit .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.kit .im .n{position:absolute;right:10px;bottom:10px;background:rgba(12,12,12,.7);color:#fff;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px}
+.kit .im .none{display:grid;place-items:center;height:100%;font-size:40px;opacity:.5}
+.kit .bd{padding:16px 18px 14px;display:grid;gap:6px}
+.kit h3{font-size:21px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.kit .meta{font-size:14px;color:var(--soft);font-weight:600}
+.pill{font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.pill.available{background:var(--mi);color:var(--gr)}.pill.reserved{background:var(--or);color:#fff}.pill.adopted{background:var(--ink);color:var(--bg)}.pill.hidden{background:#eee;color:var(--mute)}
+.kit.hidden .im{opacity:.5}
+.kit .acts{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 0 -8px}
+.kit .acts button{border:0;background:none;color:var(--ord);font-weight:800;cursor:pointer;padding:6px 8px;border-radius:8px}
+.kit .acts button:hover{background:var(--pe)}.kit .acts button:disabled{color:var(--mute);cursor:default;background:none}
+.kit .acts select{min-height:34px;border:1.5px solid var(--line);border-radius:10px;font-weight:700;font-size:13px;padding:0 6px;background:#fff;margin-left:auto}
+.kempty{grid-column:1/-1;text-align:center;padding:36px 20px}
+dialog.wide{width:min(560px,96vw)}
+dialog.wide form{max-height:90vh;overflow:auto}
+.kphotos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kphotos:empty{display:none}
+.kphotos .p{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--pe);border:2px solid var(--line)}
+.kphotos .p:first-child{border-color:var(--or)}
+.kphotos .p img{width:100%;height:100%;object-fit:cover}
+.kphotos .p button{position:absolute;top:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(12,12,12,.75);color:#fff;font-weight:800;cursor:pointer;line-height:1;font-size:14px}
+.kphotos .p .x{right:4px}.kphotos .p .m{left:4px}
+.kphotos .p .up{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:800;background:rgba(255,240,233,.8)}
+.addph{justify-self:start;cursor:pointer}
 /* dialog */
 dialog{border:2.5px solid var(--ink);border-radius:22px;padding:0;width:min(460px,94vw);box-shadow:8px 8px 0 var(--ink)}
 dialog::backdrop{background:rgba(12,12,12,.5)}
@@ -238,7 +273,7 @@ tbody tr:hover td{background:#FFF8F4}
   main.wrap{padding-top:26px;padding-bottom:120px}
   .top .wrap{padding-block:0;min-height:62px;flex-wrap:nowrap}
   .top .brand img{height:36px}
-  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;order:0;width:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--ink);padding:8px 8px calc(8px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,240,233,.15);overflow:visible}
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;order:0;width:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;background:var(--ink);padding:8px 8px calc(8px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,240,233,.15);overflow:visible}
   .tabs a{flex-direction:column;gap:3px;padding:7px 2px;font-size:11px;font-weight:700;border-radius:14px;justify-content:center}
   .tabs svg{width:22px;height:22px}
   .phead{margin-bottom:20px;align-items:flex-start;flex-direction:column}
@@ -280,7 +315,7 @@ tbody tr:hover td{background:#FFF8F4}
   <header class="top"><div class="wrap">
     <a class="brand" href="#home"><img src="/img/logo_orange.png" alt=""><span>Admin</span></a>
     <nav class="tabs" aria-label="Admin pages">
-      <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="#bookings"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Bookings</span></a><a href="#payments"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg><span>Payments</span></a><a href="#services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/><circle cx="19" cy="17" r="2"/></svg><span>Services</span></a><a href="#insights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V11M12 19V5M19 19v-6"/></svg><span>Insights</span></a>
+      <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="#bookings"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Bookings</span></a><a href="#payments"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg><span>Payments</span></a><a href="#services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/><circle cx="19" cy="17" r="2"/></svg><span>Services</span></a><a href="#kittens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-9l-1-6 4 3h8l4-3-1 6v9z"/><path d="M9.5 13h.01M14.5 13h.01M11 16.5h2"/></svg><span>Kittens</span></a><a href="#insights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V11M12 19V5M19 19v-6"/></svg><span>Insights</span></a>
     </nav>
     <span class="sp"></span>
     <span class="hello"><span class="who">Hello Fémi &amp; Ifẹọma 🐾</span><button class="icon" id="refresh" type="button" aria-label="Refresh">↻</button><button class="icon" id="logout" type="button">Sign out</button></span>
@@ -348,6 +383,13 @@ tbody tr:hover td{background:#FFF8F4}
       <p class="note" style="margin:-10px 0 24px">Switched-on services show on the website and can be booked straight away. Price changes apply to new bookings only.</p>
       <div class="svcs" id="svcList"></div>
     </section>
+    <!-- KITTENS -->
+    <section data-page="kittens" hidden>
+      <div class="phead"><div><h1>Kittens</h1><p class="psub">The adoption catalog on femiandifeoma.com/adopt</p></div><button class="btn or" type="button" id="addKit">＋ Add a kitten</button></div>
+      <div class="card formcard" id="kForm"></div>
+      <div class="ksum" id="kSum"></div>
+      <div class="kits" id="kitList"></div>
+    </section>
     <!-- INSIGHTS -->
     <section data-page="insights" hidden>
       <div class="phead"><div><h1>Insights</h1><p class="psub">How people find you, and where bookings drop off</p></div>
@@ -402,6 +444,27 @@ tbody tr:hover td{background:#FFF8F4}
     <label class="chk"><input type="checkbox" id="sOn"> Show on the website</label>
     <p class="err" id="sErr" role="alert"></p>
     <div class="btns"><button class="btn" value="cancel" formnovalidate type="submit">Cancel</button><button class="btn or" id="sSave" type="button">Save</button></div>
+  </form>
+</dialog>
+
+<dialog id="kitDlg" aria-labelledby="kitTitle" class="wide">
+  <form method="dialog" id="kitForm">
+    <h2 id="kitTitle">Add a kitten</h2>
+    <div class="kphotos" id="kPh"></div>
+    <label class="addph btn" for="kFile">＋ Add photos<input id="kFile" type="file" accept="image/*" multiple hidden></label>
+    <p class="note" id="kUp" style="margin:-6px 0 0">The first photo is the main one. Up to 8 photos.</p>
+    <label>Name<input id="kName" required maxlength="40"></label>
+    <div class="row2">
+      <label><span>Birth date <span class="note" style="font-weight:500">(roughly)</span></span><input id="kBorn" type="date"></label>
+      <label>Sex<select id="kSex"><option value="">Not sure yet</option><option>Female</option><option>Male</option></select></label>
+    </div>
+    <div class="row2">
+      <label><span>Breed <span class="note" style="font-weight:500">(blank = Mixed)</span></span><input id="kBreed" maxlength="40" placeholder="e.g. Domestic shorthair"></label>
+      <label>Colour<input id="kColour" maxlength="40" placeholder="e.g. Grey tabby"></label>
+    </div>
+    <label>Status<select id="kStatus"><option value="available">Available: shown, people can apply</option><option value="reserved">Reserved: shown, people can join a waitlist</option><option value="adopted">Adopted: shown under "Found their forever homes"</option><option value="hidden">Hidden: not on the website</option></select></label>
+    <p class="err" id="kErr" role="alert"></p>
+    <div class="btns"><button class="btn" value="cancel" formnovalidate type="submit">Cancel</button><button class="btn or" id="kSave" type="button">Save</button></div>
   </form>
 </dialog>
 
@@ -461,7 +524,7 @@ $("copy").onclick=()=>{navigator.clipboard?.writeText("https://femiandifeoma.com
 
 /* ── routing ── */
 function route(){
-  const p=(location.hash||"#home").slice(1),pg=["home","bookings","payments","services","insights"].includes(p)?p:"home";
+  const p=(location.hash||"#home").slice(1),pg=["home","bookings","payments","services","kittens","insights"].includes(p)?p:"home";
   document.querySelectorAll("[data-page]").forEach(s=>s.hidden=s.dataset.page!==pg);
   document.querySelectorAll(".tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+pg)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   window.scrollTo(0,0);
@@ -504,7 +567,7 @@ function timeline(list,asc,limit){
 document.addEventListener("click",e=>{const s=e.target.closest(".slot");if(!s||e.target.closest("a"))return;const u=s.querySelector(".guests"),o=u.hidden;u.hidden=!o;s.setAttribute("aria-expanded",o)});
 
 /* ── render ── */
-function render(){if(!D)return;renderHome();renderBookings();renderPayments();renderServices();renderInsights()}
+function render(){if(!D)return;renderHome();renderBookings();renderPayments();renderServices();renderKittens();renderInsights()}
 
 /* ── insights ── */
 let iRange=30;try{iRange=+(localStorage.getItem("fi-irange")||30)}catch(_){}
@@ -635,7 +698,7 @@ $("svcList").addEventListener("click",async e=>{
   if(t){const s=D.services.find(x=>x.id===t.dataset.tog);if(!s)return;t.disabled=true;
     try{await saveSvc({...s,on:!s.on});toast(`${s.name} is ${!s.on?"now on the website":"now hidden"}`)}catch(err){toast(err.message);t.disabled=false}return}
   if(ed)return openEdit(D.services.find(x=>x.id===ed.dataset.edit));
-  if(dl){deleting=D.services.find(x=>x.id===dl.dataset.del);$("delText").textContent=`"${deleting.name}" will be removed from the website. Past bookings keep their records.`;$("dErr").textContent="";$("delDlg").showModal()}
+  if(dl){deleting=D.services.find(x=>x.id===dl.dataset.del);$("delTitle").textContent="Delete service?";$("delText").textContent=`"${deleting.name}" will be removed from the website. Past bookings keep their records.`;$("dErr").textContent="";$("delDlg").showModal()}
 });
 function openEdit(s){
   editing=s||null;$("svcTitle").textContent=s?"Edit service":"Add a service";
@@ -654,8 +717,70 @@ $("sSave").onclick=async()=>{
 };
 $("dGo").onclick=async()=>{
   $("dGo").disabled=true;
+  if(deleting&&deleting.kitten){try{await kApi({op:"deleteKitten",id:deleting.kitten.id});$("delDlg").close();toast("Kitten deleted")}catch(err){$("dErr").textContent=err.message||"Could not delete"}$("dGo").disabled=false;return}
   try{const j=await api({op:"deleteService",id:deleting.id});if(!j.ok)throw new Error(j.error);D.services=j.services;renderServices();$("delDlg").close();toast("Service deleted")}catch(err){$("dErr").textContent=err.message||"Could not delete"}
   $("dGo").disabled=false;
+};
+
+/* ── kittens ── */
+const KPH=(id,w)=>"https://lh3.googleusercontent.com/d/"+encodeURIComponent(id)+"=w"+(w||600);
+const KST={available:"Available",reserved:"Reserved",adopted:"Adopted",hidden:"Hidden"};
+const kAge=born=>{if(!born)return"";const b=new Date(born+"T12:00:00"),n=new Date(),d=Math.floor((n-b)/864e5);if(isNaN(d)||d<0)return"";if(d<112){const w=Math.max(1,Math.floor(d/7));return w+" week"+(w===1?"":"s")}const m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth()-(n.getDate()<b.getDate()?1:0);return m<24?m+" months":Math.floor(m/12)+" years"};
+let kEdit=null,kPhotos=[],kBusy=0;
+function renderKittens(){
+  const K=D.kittens||[],A=D.adopt||{};
+  $("kForm").innerHTML=A.form?`<div class="t"><b>Adoption application form</b><span>People apply with this Google Form. The kitten's name is filled in for them. You get an email for each new application.</span></div><div class="ctrl"><a class="btn" href="${esc(A.form)}" target="_blank" rel="noopener">Open form</a>${A.edit?`<a class="btn" href="${esc(A.edit)}" target="_blank" rel="noopener">Edit questions</a>`:""}<a class="btn or" href="${esc((A.edit||"").replace(/\/edit.*$/,"/edit#responses"))}" target="_blank" rel="noopener">See applications</a></div>`
+    :`<div class="t"><b>Adoption form not set up yet</b><span>Until it is, the "Apply" buttons open WhatsApp instead.</span></div>`;
+  const c=s=>K.filter(k=>k.status===s).length;
+  $("kSum").innerHTML=K.length?`<span>${c("available")} available</span><span>${c("reserved")} reserved</span><span>${c("adopted")} adopted</span>${c("hidden")?`<span>${c("hidden")} hidden</span>`:""}`:"";
+  $("kitList").innerHTML=K.length?K.map((k,i)=>`<div class="card kit ${k.status}"><div class="im">${k.photos.length?`<img src="${KPH(k.photos[0])}" alt="" loading="lazy">${k.photos.length>1?`<span class="n">${k.photos.length} photos</span>`:""}`:`<div class="none">🐾</div>`}</div>
+    <div class="bd"><h3>${esc(k.name)}<span class="pill ${k.status}">${KST[k.status]}</span></h3><div class="meta">${[kAge(k.born),k.sex,k.breed||"Mixed",k.colour].filter(Boolean).map(esc).join(" · ")}</div>
+    <div class="acts"><button type="button" data-kedit="${esc(k.id)}">✎ Edit</button><button type="button" data-kmove="${esc(k.id)}" data-dir="-1" aria-label="Move ${esc(k.name)} earlier" ${i?"":"disabled"}>↑</button><button type="button" data-kmove="${esc(k.id)}" data-dir="1" aria-label="Move ${esc(k.name)} later" ${i<K.length-1?"":"disabled"}>↓</button><button type="button" data-kdel="${esc(k.id)}">Delete</button>
+    <select data-kst="${esc(k.id)}" aria-label="Status of ${esc(k.name)}">${Object.keys(KST).map(s=>`<option value="${s}"${s===k.status?" selected":""}>${KST[s]}</option>`).join("")}</select></div></div></div>`).join("")
+    :`<div class="card kempty"><b style="font-size:18px">No kittens yet</b><p class="note">Add your first kitten and it appears on femiandifeoma.com/adopt straight away.</p><button class="btn or" type="button" onclick="document.getElementById('addKit').click()">＋ Add a kitten</button></div>`;
+}
+async function kApi(o){const j=await api(o);if(!j.ok)throw new Error(j.error||"Could not save");if(j.kittens){D.kittens=j.kittens;renderKittens()}return j}
+$("kitList").addEventListener("click",async e=>{
+  const ed=e.target.closest("[data-kedit]"),mv=e.target.closest("[data-kmove]"),dl=e.target.closest("[data-kdel]");
+  if(ed)return openKit(D.kittens.find(k=>k.id===ed.dataset.kedit));
+  if(mv){mv.disabled=true;try{await kApi({op:"moveKitten",id:mv.dataset.kmove,dir:+mv.dataset.dir})}catch(err){toast(err.message);mv.disabled=false}return}
+  if(dl){deleting={kitten:D.kittens.find(k=>k.id===dl.dataset.kdel)};$("delTitle").textContent="Delete kitten?";$("delText").textContent=`${deleting.kitten.name} and their photos will be removed. To keep them under "Found their forever homes", set them to Adopted instead.`;$("dErr").textContent="";$("delDlg").showModal()}
+});
+$("kitList").addEventListener("change",async e=>{
+  const sel=e.target.closest("[data-kst]");if(!sel)return;const k=D.kittens.find(x=>x.id===sel.dataset.kst);sel.disabled=true;
+  try{await kApi({op:"saveKitten",kitten:{...k,status:sel.value}});toast(`${k.name} is now ${KST[sel.value].toLowerCase()}`)}catch(err){toast(err.message);sel.value=k.status;sel.disabled=false}
+});
+function drawPh(){
+  $("kPh").innerHTML=kPhotos.map((p,i)=>`<div class="p">${p.id?`<img src="${KPH(p.id,300)}" alt="Photo ${i+1}">`:`<img src="${p.local}" alt=""><span class="up">${p.err?"Failed":"Uploading…"}</span>`}${i?`<button type="button" class="m" data-first="${i}" aria-label="Make photo ${i+1} the main photo" title="Make main photo">★</button>`:""}<button type="button" class="x" data-rm="${i}" aria-label="Remove photo ${i+1}">✕</button></div>`).join("");
+  $("kUp").textContent=kBusy?`Uploading ${kBusy} photo${kBusy>1?"s":""}…`:"The first photo is the main one. Up to 8 photos.";
+}
+$("kPh").addEventListener("click",e=>{const r=e.target.closest("[data-rm]"),f=e.target.closest("[data-first]");
+  if(r){kPhotos.splice(+r.dataset.rm,1);drawPh()}if(f){const [p]=kPhotos.splice(+f.dataset.first,1);kPhotos.unshift(p);drawPh()}});
+function shrink(file){return new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const m=1400,r=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.84))};img.onerror=()=>no(new Error("That file isn't a photo we can read."));img.src=u})}
+$("kFile").onchange=async e=>{
+  const files=[...e.target.files].slice(0,Math.max(0,8-kPhotos.length));e.target.value="";
+  if(!files.length){toast("Up to 8 photos per kitten");return}
+  await Promise.all(files.map(async f=>{
+    const p={local:URL.createObjectURL(f)};kPhotos.push(p);kBusy++;drawPh();
+    try{const data=await shrink(f);const j=await api({op:"uploadPhoto",data});if(!j.ok)throw new Error(j.error);p.id=j.id}
+    catch(err){p.err=1;toast(err.message||"A photo didn't upload")}
+    kBusy--;if(p.err){kPhotos.splice(kPhotos.indexOf(p),1)}drawPh();
+  }));
+};
+function openKit(k){
+  kEdit=k||null;kPhotos=(k?k.photos:[]).map(id=>({id}));kBusy=0;
+  $("kitTitle").textContent=k?"Edit "+k.name:"Add a kitten";
+  $("kName").value=k?k.name:"";$("kBorn").value=k?k.born:"";$("kBorn").max=D.today;$("kSex").value=k?k.sex:"";$("kBreed").value=k?k.breed:"";$("kColour").value=k?k.colour:"";$("kStatus").value=k?k.status:"available";$("kErr").textContent="";
+  drawPh();$("kitDlg").showModal();if(!k)$("kName").focus();
+}
+$("addKit").onclick=()=>openKit(null);
+$("kSave").onclick=async()=>{
+  if(kBusy){$("kErr").textContent="Wait for the photos to finish uploading.";return}
+  const kit={id:kEdit?kEdit.id:"",name:$("kName").value.trim(),born:$("kBorn").value,sex:$("kSex").value,breed:$("kBreed").value.trim(),colour:$("kColour").value.trim(),status:$("kStatus").value,photos:kPhotos.filter(p=>p.id).map(p=>p.id)};
+  if(kit.name.length<2){$("kErr").textContent="Give the kitten a name.";return}
+  $("kSave").disabled=true;$("kSave").textContent="Saving…";
+  try{await kApi({op:"saveKitten",kitten:kit});$("kitDlg").close();toast(kEdit?"Saved":kit.name+" is on the adoption page")}catch(err){$("kErr").textContent=err.message}
+  $("kSave").disabled=false;$("kSave").textContent="Save";
 };
 
 if(!BOOKING_API)showLogin("The booking system isn't connected yet.");

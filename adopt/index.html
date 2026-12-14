@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adopt a kitten · Fémi &amp; Ifẹọma Cat Café</title>
+<meta name="description" content="Adopt a kitten from Fémi &amp; Ifẹọma Cat Café in Surulere, Lagos. Adoption is free. See the kittens looking for a home and apply online.">
+<meta property="og:title" content="Adopt a kitten · Fémi &amp; Ifẹọma Cat Café">
+<meta property="og:description" content="Adopt a kitten from Fémi &amp; Ifẹọma Cat Café in Surulere, Lagos. Adoption is free. See the kittens looking for a home and apply online.">
+<meta property="og:image" content="https://femiandifeoma.com/img/p_kitten.webp">
+<link rel="canonical" href="https://femiandifeoma.com/adopt/">
+<link rel="icon" type="image/png" href="/img/logo_orange.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800;900&family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js"></script>
+<style>
+.phead .lead{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.free{display:inline-flex;align-items:center;gap:8px;background:var(--mi);color:var(--gr);border:2px solid var(--ink);border-radius:999px;padding:8px 14px;font-weight:800;font-size:15px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:clamp(26px,4vw,40px) 0 0}
+.filters button{font:700 15px 'Inter Tight',sans-serif;min-height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.filters .count{color:var(--soft);font-weight:600;font-size:14px;align-self:center;margin-left:4px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:clamp(18px,2.6vw,30px);padding-block:clamp(22px,3vw,32px) clamp(44px,6vw,80px)}
+.kc{background:#fff;border:2.5px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column}
+.kc:nth-child(3n+2){box-shadow:6px 6px 0 var(--gr)}.kc:nth-child(3n+3){box-shadow:6px 6px 0 var(--or)}
+.ph{position:relative;aspect-ratio:1;background:var(--pe);border-bottom:2.5px solid var(--ink)}
+.ph .strip{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.ph .strip::-webkit-scrollbar{display:none}
+.ph img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;object-position:center 30%;scroll-snap-align:start}
+.ph .none{display:grid;place-items:center;height:100%;color:var(--or)}
+.ph .none svg{width:38%;opacity:.5}
+.ph .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.ph .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.ph .dots i.on{background:#fff;width:18px;border-radius:4px}
+.ph .nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer;font:800 18px/1 'Inter Tight',sans-serif;opacity:0;transition:opacity .15s}
+.ph .nav.l{left:10px}.ph .nav.r{right:10px}
+.kc:hover .nav,.ph .nav:focus-visible{opacity:1}
+@media(hover:none){.ph .nav{display:none}}
+.badge{position:absolute;top:12px;left:12px;z-index:2;font:800 12px/1 'Inter Tight',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:8px 11px;border-radius:999px;border:2px solid var(--ink);transform:rotate(-3deg)}
+.badge.av{background:var(--mi);color:var(--gr)}.badge.rs{background:var(--or);color:#fff}
+.kb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
+.kb h3{font-size:clamp(28px,2.6vw,34px)}
+.kb dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:0}
+.kb dl div{background:var(--bg);border-radius:12px;padding:9px 12px}
+.kb dt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.kb dd{margin:2px 0 0;font-weight:800;font-size:15px;line-height:1.25}
+.kb .btn{margin-top:auto;width:100%;white-space:normal;text-align:center;line-height:1.15;padding-block:12px}
+.kb .wait{font-size:13px;color:var(--soft);text-align:center;margin:-6px 0 0}
+.sk{background:linear-gradient(90deg,#fff 0,var(--pe) 50%,#fff 100%);background-size:200% 100%;animation:sh 1.4s linear infinite;border-color:var(--line);box-shadow:none;min-height:520px}
+@keyframes sh{to{background-position:-200% 0}}
+.empty{grid-column:1/-1;text-align:center;background:#fff;border:2.5px dashed var(--ink);border-radius:24px;padding:clamp(28px,5vw,56px) 20px}
+.empty h3{font-size:clamp(28px,3vw,38px);color:var(--gr);margin-bottom:10px}
+.empty p{color:var(--soft);max-width:30em;margin:0 auto 18px}
+.how{background:var(--gr);color:var(--bg);border-block:2.5px solid var(--ink)}
+.how h2{color:var(--bg)}.how .shead p{color:var(--mi)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);counter-reset:s}
+.steps li{list-style:none;background:var(--bg);color:var(--ink);border:2.5px solid var(--ink);border-radius:22px;padding:24px;box-shadow:5px 5px 0 var(--ink)}
+.steps li:nth-child(1){transform:rotate(-1.2deg)}.steps li:nth-child(2){transform:rotate(1deg);background:var(--mi)}.steps li:nth-child(3){transform:rotate(-.6deg)}
+.steps li::before{counter-increment:s;content:counter(s);width:48px;height:48px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font:900 24px/1 Grandstander,sans-serif;margin-bottom:14px;border:2.5px solid var(--ink)}
+.steps h3{font-size:26px;margin-bottom:8px}.steps p{margin:0;color:var(--soft)}
+.steps{padding:0;margin:0}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.homes .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:clamp(14px,2vw,24px)}
+.homes .pol:nth-child(odd){transform:rotate(-2deg)}.homes .pol:nth-child(even){transform:rotate(1.6deg)}
+.homes .pol img{filter:saturate(.85)}
+@media(max-width:520px){.kgrid{grid-template-columns:minmax(0,1fr)}.homes .hgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="/" aria-label="Fémi &amp; Ifẹọma Cat Café, home"><img src="/img/logo_orange.png" alt="Fémi &amp; Ifẹọma Cat Café"></a>
+  <nav aria-label="Pages"><a class="nb" href="/book/">Book</a><a href="/cats/"><span class="th">The </span>cats</a><a href="/adopt/" aria-current="page">Adopt</a><a href="/moments/">Moments</a><a href="/menu/">Menu</a><a href="/faq/">FAQ</a><a href="/find-us/">Find us</a></nav>
+  <a class="btn bo" href="/book/">Book a visit</a>
+</div></header>
+<main>
+<section class="phead"><div class="wrap">
+  <span class="tag m">Adoption</span>
+  <h1 style="margin-top:14px">Adopt a kitten</h1>
+  <p>These kittens are looking for a safe, loving, forever home. Adoption is free. We just ask every family to apply, so each kitten goes to the right home.</p>
+  <div class="lead"><span class="free">🐾 Free adoption</span><a class="more" href="#how" style="align-self:center">How it works →</a></div>
+  <div class="filters" role="group" aria-label="Show kittens">
+    <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="Female" aria-pressed="false">Girls</button><button type="button" data-f="Male" aria-pressed="false">Boys</button><span class="count" id="count" aria-live="polite"></span>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="kgrid" id="grid" aria-busy="true"><div class="kc sk"></div><div class="kc sk"></div><div class="kc sk"></div></div></div>
+
+<section class="how sec" id="how" aria-labelledby="how-h"><div class="wrap">
+  <div class="shead"><div><span class="tag o">How it works</span><h2 id="how-h">Three steps home</h2></div><p>Adoption is free. We take our time so every kitten and every family are a good match.</p></div>
+  <ol class="steps">
+    <li><h3>Apply</h3><p>Tap "Apply to adopt" on a kitten and fill in our short form. It takes about 5 minutes.</p></li>
+    <li><h3>We get to know you</h3><p>We read every application. If you're shortlisted, we'll message you on WhatsApp for a chat or video call.</p></li>
+    <li><h3>Meet and go home</h3><p>Come to the café to meet your kitten. When everyone's happy, they go home with you.</p></li>
+  </ol>
+</div></section>
+
+<section class="homes sec" id="homes" hidden aria-labelledby="homes-h"><div class="wrap">
+  <div class="shead"><div><span class="tag g">Happy endings</span><h2 id="homes-h">Found their forever homes</h2></div></div>
+  <div class="hgrid" id="homesGrid"></div>
+</div></section>
+</main>
+<section class="cta"><div class="wrap"><div><h2>Not ready to adopt?</h2><p>Come and spend time with the cats at the café. 60-minute visits or a full co-work day.</p></div><a class="btn bo" href="/book/">Book a visit →</a></div></section>
+<footer class="foot">
+  <div class="wrap">
+    <div class="mark" aria-hidden="true">Fémi <span>&amp;</span> Ifẹọma</div>
+    <nav class="links" aria-label="Footer"><a href="/book/">Book a visit</a><a href="/cats/">The cats</a><a href="/adopt/">Adopt</a><a href="/moments/">Moments</a><a href="/menu/">Menu</a><a href="/faq/">FAQ</a><a href="/find-us/">Find us</a><a href="https://www.instagram.com/femiandifeoma/">Instagram</a></nav>
+    <div class="row">
+      <img src="/img/logo_cream.png" alt="Fémi &amp; Ifẹọma Cat Café" loading="lazy">
+      <span>84 Adetola Street, Aguda, Surulere, Lagos · Mon – Sat 10am – 8pm · Sun 12pm – 8pm</span>
+      <span>© 2026 Fémi &amp; Ifẹọma Cat Café · from <a href="https://jasonthecatguy.com/">Jason the Cat Guy</a></span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var grid=$("grid"),FORM="",ENTRY="",ALL=[],F="all";
+  var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  var photo=function(id,w){return "https://lh3.googleusercontent.com/d/"+encodeURIComponent(id)+"=w"+(w||800)};
+  var paw='<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 50c15 0 30 15 30 30 0 11-9 15-17 13-6-1-8-4-13-4s-7 3-13 4c-8 2-17-2-17-13 0-15 15-30 30-30z"/><g fill="currentColor"><ellipse cx="20" cy="38" rx="9" ry="12" transform="rotate(-22 20 38)"/><ellipse cx="38" cy="20" rx="9" ry="12" transform="rotate(-6 38 20)"/><ellipse cx="62" cy="20" rx="9" ry="12" transform="rotate(6 62 20)"/><ellipse cx="80" cy="38" rx="9" ry="12" transform="rotate(22 80 38)"/></g></svg>';
+  function age(born){
+    if(!born)return"";
+    var b=new Date(born+"T12:00:00"),n=new Date(),d=Math.floor((n-b)/864e5);
+    if(isNaN(d)||d<0)return"";
+    if(d<7*16){var w=Math.max(1,Math.floor(d/7));return w+" week"+(w===1?"":"s")}
+    var m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth()-(n.getDate()<b.getDate()?1:0);
+    if(m<24)return m+" months";
+    var y=Math.floor(m/12);return y+" years";
+  }
+  function apply(name){
+    if(!FORM)return "https://wa.me/2349119092562?text="+encodeURIComponent("Hi Fémi & Ifẹọma! I'd like to adopt "+name+". 🐾");
+    return FORM+(FORM.indexOf("?")<0?"?":"&")+"usp=pp_url"+(ENTRY?"&entry."+ENTRY+"="+encodeURIComponent(name):"");
+  }
+  function card(k){
+    var ph=k.photos||[],res=k.status==="reserved",a=age(k.born);
+    var imgs=ph.length?ph.map(function(p,i){return '<img src="'+photo(p)+'" alt="'+esc(k.name)+(ph.length>1?", photo "+(i+1)+" of "+ph.length:"")+'" loading="'+(i?"lazy":"eager")+'" onerror="this.onerror=null;this.src=\'https://drive.google.com/thumbnail?id='+encodeURIComponent(p)+'&sz=w800\'">'}).join(""):'<div class="none">'+paw+'</div>';
+    var nav=ph.length>1?'<button class="nav l" type="button" aria-label="Previous photo of '+esc(k.name)+'">‹</button><button class="nav r" type="button" aria-label="Next photo of '+esc(k.name)+'">›</button><div class="dots" aria-hidden="true">'+ph.map(function(_,i){return '<i'+(i?"":' class="on"')+'></i>'}).join("")+'</div>':"";
+    var row=function(l,v){return v?'<div><dt>'+l+'</dt><dd>'+esc(v)+'</dd></div>':""};
+    return '<article class="kc" aria-labelledby="k-'+esc(k.id)+'">'+
+      '<div class="ph"><span class="badge '+(res?"rs":"av")+'">'+(res?"Reserved":"Available")+'</span><div class="strip" tabindex="-1">'+imgs+'</div>'+nav+'</div>'+
+      '<div class="kb"><h3 id="k-'+esc(k.id)+'">'+esc(k.name)+'</h3><dl>'+row("Age",a)+row("Sex",k.sex)+row("Breed",k.breed||"Mixed")+row("Colour",k.colour)+'</dl>'+
+      '<a class="btn '+(res?"bc":"bo")+'" href="'+esc(apply(k.name))+'" target="_blank" rel="noopener">'+(res?"Join the waitlist for "+esc(k.name):"Apply to adopt "+esc(k.name))+'</a>'+
+      (res?'<p class="wait">Someone has reserved '+esc(k.name)+'. If it falls through, we\'ll contact the waitlist.</p>':"")+'</div></article>';
+  }
+  function render(){
+    var open=ALL.filter(function(k){return k.status==="available"||k.status==="reserved"});
+    var list=open.filter(function(k){return F==="all"||k.sex===F});
+    grid.setAttribute("aria-busy","false");
+    var av=open.filter(function(k){return k.status==="available"}).length;
+    $("count").textContent=open.length?av+" available"+(open.length>av?" · "+(open.length-av)+" reserved":""):"";
+    if(!list.length){
+      grid.innerHTML='<div class="empty"><h3>'+(open.length?"No "+(F==="Female"?"girls":"boys")+" right now":"No kittens looking for homes right now")+'</h3><p>'+(open.length?"Try showing all kittens.":"New kittens are listed here as soon as they're ready. Follow us on Instagram to hear first, or send an application and we'll match you with the next kitten.")+'</p><a class="btn bo" href="'+esc(apply("Any kitten"))+'" target="_blank" rel="noopener">Apply for the next kitten →</a></div>';
+    } else grid.innerHTML=list.map(card).join("");
+    grid.querySelectorAll(".ph").forEach(function(ph){
+      var s=ph.querySelector(".strip"),dots=ph.querySelectorAll(".dots i");if(!dots.length)return;
+      var idx=function(){return Math.round(s.scrollLeft/s.clientWidth)};
+      s.addEventListener("scroll",function(){var i=idx();dots.forEach(function(d,j){d.classList.toggle("on",i===j)})},{passive:true});
+      ph.querySelector(".l").onclick=function(){s.scrollTo({left:(idx()-1)*s.clientWidth,behavior:"smooth"})};
+      ph.querySelector(".r").onclick=function(){var i=idx()+1;if(i>=dots.length)i=0;s.scrollTo({left:i*s.clientWidth,behavior:"smooth"})};
+    });
+    var homes=ALL.filter(function(k){return k.status==="adopted"});
+    $("homes").hidden=!homes.length;
+    $("homesGrid").innerHTML=homes.map(function(k){return '<figure class="pol">'+(k.photos&&k.photos[0]?'<img src="'+photo(k.photos[0],500)+'" alt="'+esc(k.name)+'" loading="lazy">':'<div style="aspect-ratio:1;display:grid;place-items:center;background:var(--pe);color:var(--or)"><div style="width:40%;opacity:.5">'+paw+'</div></div>')+'<figcaption>'+esc(k.name)+'<small>Adopted 🧡</small></figcaption></figure>'}).join("");
+  }
+  document.querySelectorAll(".filters button").forEach(function(b){b.onclick=function(){F=b.dataset.f;document.querySelectorAll(".filters button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});render()}});
+  function use(d){ALL=d.kittens||[];FORM=d.form||"";ENTRY=d.entry||"";render()}
+  try{var c=JSON.parse(localStorage.getItem("fi-kit")||"null");if(c&&c.kittens)use(c)}catch(e){}
+  fetch(BOOKING_API+"?action=kittens",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){if(!d.ok)throw 0;use(d);try{localStorage.setItem("fi-kit",JSON.stringify(d))}catch(e){}})
+  .catch(function(){if(!ALL.length){grid.setAttribute("aria-busy","false");grid.innerHTML='<div class="empty"><h3>We couldn\'t load the kittens</h3><p>Check your connection and refresh the page, or ask us on WhatsApp.</p><a class="btn bg" href="https://wa.me/2349119092562">WhatsApp us</a></div>'}});
+})();
+</script>
+</body>
+</html>

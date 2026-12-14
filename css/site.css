@@ -43,8 +43,8 @@ h2{font-size:clamp(36px,6vw,76px)}
   .top nav{order:3;margin:0 calc(-1*max(4vw,18px));padding:0 max(4vw,18px) 8px;width:calc(100% + 2*max(4vw,18px));overflow-x:auto;scrollbar-width:none}
   .top nav::-webkit-scrollbar{display:none}
   .top .bar{flex-wrap:wrap;gap:8px 12px;padding-top:4px}
-  .top nav{gap:5px;justify-content:space-between}
-  .top nav a{flex:none;font-size:14px;padding:7px 8px;background:#fff;border:1.5px solid var(--line)}
+  .top nav{gap:4px;justify-content:space-between}
+  .top nav a{flex:none;font-size:13.5px;padding:7px 6px;background:#fff;border:1.5px solid var(--line)}
   .top nav a.nb,.top nav .th{display:none}
   .top nav a[href*=cats]{text-transform:capitalize}
 }
