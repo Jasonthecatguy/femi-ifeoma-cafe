@@ -76,8 +76,8 @@
 <main>
 <section class="phead"><div class="wrap">
   <span class="tag m">Free adoption</span>
-  <h1 style="margin-top:14px">Meet the cats looking for a home</h1>
-  <p>These cats are looking for a safe, loving, forever home. Come and meet them at the caf&eacute; before you apply.</p>
+  <h1 style="margin-top:14px">Cats looking for a home</h1>
+  <p>These cats are looking for a safe, loving, forever home. Apply first. Once your application is approved, adopters in Lagos meet their cat here at the caf&eacute;.</p>
   <p style="margin-top:14px"><a href="https://jasonthecatguy.com/adopt/" style="font-weight:800;text-decoration:underline;text-underline-offset:3px">Our adoptions run with Jason the Cat Guy. See this week&rsquo;s featured cat and the full adoption process &rarr;</a></p>
   <div class="filters" role="group" aria-label="Show kittens">
     <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="Female" aria-pressed="false">Girls</button><button type="button" data-f="Male" aria-pressed="false">Boys</button><span class="count" id="count" aria-live="polite"></span>
@@ -91,7 +91,7 @@
   <ol class="steps">
     <li><h3>Apply</h3><p>Tap "Apply to adopt" on a kitten and fill in our short form. It takes about 5 minutes.</p></li>
     <li><h3>We get to know you</h3><p>We read every application. If you're shortlisted, we'll message you on WhatsApp for a chat or video call.</p></li>
-    <li><h3>Meet and go home</h3><p>Come to the café to meet your kitten. When everyone's happy, they go home with you.</p></li>
+    <li><h3>Meet and go home</h3><p>Once you&rsquo;re approved, adopters in Lagos come to the café to meet their kitten. When everyone&rsquo;s happy, they go home with you. Outside Lagos, we&rsquo;ll arrange the handover with you.</p></li>
   </ol>
 </div></section>
 
@@ -140,7 +140,7 @@
     return '<article class="kc" aria-labelledby="k-'+esc(k.id)+'">'+
       '<div class="ph"><span class="badge av">Available</span><div class="strip" tabindex="-1">'+imgs+'</div>'+nav+'</div>'+
       '<div class="kb"><h3 id="k-'+esc(k.id)+'">'+esc(k.name)+'</h3><dl>'+row("Age",a)+row("Sex",k.sex)+row("Breed",k.breed||"Mixed")+row("Colour",k.colour)+'</dl>'+
-      '<a class="btn bo" href="'+esc(apply(k.name))+'" target="_blank" rel="noopener">Apply to adopt '+esc(k.name)+'</a><a href="/book/" style="text-align:center;font-weight:700;text-decoration:underline;text-underline-offset:3px">Book a visit to meet '+esc(k.name)+'</a></div></article>';
+      '<a class="btn bo" href="'+esc(apply(k.name))+'" target="_blank" rel="noopener">Apply to adopt '+esc(k.name)+'</a></div></article>';
   }
   function render(){
     var open=ALL.filter(function(k){return k.status==="available"});
