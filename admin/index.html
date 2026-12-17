@@ -135,6 +135,14 @@ tr:last-child td{border-bottom:0}
 .svc .st{font-size:12px;font-weight:800;margin:10px 0 0 20px}
 .svc.off .st{color:var(--mute)}.svc .st{color:var(--gr)}
 
+/* promotions */
+.ph2{font-size:26px;margin:0}
+.pmPasses{border:0;padding:0;margin:0;display:grid;gap:8px}
+.pmPasses legend{font-weight:700;margin-bottom:8px;padding:0}
+#pmPasses{display:flex;flex-wrap:wrap;gap:8px}
+#pmPasses label{display:flex;align-items:center;gap:8px;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+#pmPasses input{width:18px;height:18px;min-height:0;accent-color:var(--or)}
+.svc .pct{font:900 30px/1 Grandstander,sans-serif;color:var(--or);margin:10px 0 0 20px}
 /* kittens */
 .formcard{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:22px}
 .formcard .t{flex:1 1 260px}.formcard .t b{display:block;font-size:17px}.formcard .t span{font-size:14px;color:var(--soft)}
@@ -382,6 +390,8 @@ tbody tr:hover td{background:#FFF8F4}
       <div class="phead"><div><h1>Services</h1><p class="psub">What guests can book on the website</p></div><button class="btn or" type="button" id="addSvc">＋ Add a service</button></div>
       <p class="note" style="margin:-10px 0 24px">Switched-on services show on the website and can be booked straight away. Price changes apply to new bookings only.</p>
       <div class="svcs" id="svcList"></div>
+      <div class="phead" style="margin-top:44px"><div><h2 class="ph2">Promotions</h2><p class="psub">Discounts the booking page applies automatically. The website's offer sticker, banner and FAQ show the current one.</p></div><button class="btn or" type="button" id="addPromo">＋ Add a promotion</button></div>
+      <div class="svcs" id="promoList"></div>
     </section>
     <!-- KITTENS -->
     <section data-page="kittens" hidden>
@@ -444,6 +454,25 @@ tbody tr:hover td{background:#FFF8F4}
     <label class="chk"><input type="checkbox" id="sOn"> Show on the website</label>
     <p class="err" id="sErr" role="alert"></p>
     <div class="btns"><button class="btn" value="cancel" formnovalidate type="submit">Cancel</button><button class="btn or" id="sSave" type="button">Save</button></div>
+  </form>
+</dialog>
+
+<dialog id="promoDlg" aria-labelledby="promoTitle">
+  <form method="dialog" id="promoForm">
+    <h2 id="promoTitle">Add a promotion</h2>
+    <div class="row2">
+      <label>Name<input id="pmName" required maxlength="40" placeholder="e.g. Cat Shrine"></label>
+      <label>Percent off<input id="pmPct" type="number" min="1" max="100" step="1" required inputmode="numeric" placeholder="20"></label>
+    </div>
+    <div class="row2">
+      <label>First day<input id="pmFrom" type="date" required></label>
+      <label>Last day<input id="pmTo" type="date" required></label>
+    </div>
+    <fieldset class="pmPasses"><legend>Which passes get the discount?</legend><div id="pmPasses"></div></fieldset>
+    <label class="chk"><input type="checkbox" id="pmOn"> Switched on</label>
+    <p class="note" style="margin:0">The discount applies to bookings for visit dates from the first day to the last day.</p>
+    <p class="err" id="pmErr" role="alert"></p>
+    <div class="btns"><button class="btn" value="cancel" formnovalidate type="submit">Cancel</button><button class="btn or" id="pmSave" type="button">Save</button></div>
   </form>
 </dialog>
 
@@ -567,7 +596,7 @@ function timeline(list,asc,limit){
 document.addEventListener("click",e=>{const s=e.target.closest(".slot");if(!s||e.target.closest("a"))return;const u=s.querySelector(".guests"),o=u.hidden;u.hidden=!o;s.setAttribute("aria-expanded",o)});
 
 /* ── render ── */
-function render(){if(!D)return;renderHome();renderBookings();renderPayments();renderServices();renderKittens();renderInsights()}
+function render(){if(!D)return;renderHome();renderBookings();renderPayments();renderServices();renderPromos();renderKittens();renderInsights()}
 
 /* ── insights ── */
 let iRange=30;try{iRange=+(localStorage.getItem("fi-irange")||30)}catch(_){}
@@ -685,6 +714,47 @@ $("csv").onclick=()=>{
   const csv=rows.map(r=>r.map(x=>{x=String(x??"");if(/^[=+\-@]/.test(x))x="'"+x;return /[",\n]/.test(x)?`"${x.replace(/"/g,'""')}"`:x}).join(",")).join("\n");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=`cafe-payments-${D.today}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
+const PM=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const pmDate=s=>s?(+s.slice(8,10))+" "+PM[+s.slice(5,7)-1]+" "+s.slice(0,4):"";
+let pmEdit=null;
+function renderPromos(){
+  const today=D.today||new Date().toISOString().slice(0,10),P=D.promos||[];
+  const nm=id=>(D.services.find(s=>s.id===id)||{}).name||id;
+  $("promoList").innerHTML=P.map(p=>{
+    const st=!p.on?"○ Switched off":p.to<today?"○ Ended":p.from>today?"◐ Starts "+pmDate(p.from):"● Running now";
+    const live=p.on&&p.to>=today;
+    return `<div class="card svc${live?"":" off"}"><h3>${esc(p.name)}</h3><button type="button" class="sw" role="switch" aria-checked="${p.on}" aria-label="Switch ${esc(p.name)} on" data-ptog="${esc(p.id)}"></button><div class="pct">${p.pct}% off</div><div class="meta">${pmDate(p.from)} – ${pmDate(p.to)}</div><div class="nt">${p.passes.length?p.passes.map(nm).map(esc).join(", "):"Every pass"}</div><div class="st">${st}</div><div class="acts"><button type="button" data-pedit="${esc(p.id)}">✎ Edit</button><button type="button" data-pdel="${esc(p.id)}">🗑 Delete</button></div></div>`}).join("")||`<p class="empty">No promotions. Add one to give a discount on chosen passes for a set of dates.</p>`;
+}
+async function savePromo(pm){
+  const j=await api({op:"savePromo",promo:pm});
+  if(!j.ok)throw new Error(j.error||"Could not save");
+  D.promos=j.promos;renderPromos();return j;
+}
+$("promoList").addEventListener("click",async e=>{
+  const t=e.target.closest("[data-ptog]"),ed=e.target.closest("[data-pedit]"),dl=e.target.closest("[data-pdel]");
+  if(t){const p=D.promos.find(x=>x.id===t.dataset.ptog);if(!p)return;t.disabled=true;
+    try{await savePromo({...p,on:!p.on});toast(`${p.name} is ${!p.on?"switched on":"switched off"}`)}catch(err){toast(err.message);t.disabled=false}return}
+  if(ed)return openPromo(D.promos.find(x=>x.id===ed.dataset.pedit));
+  if(dl){deleting={promo:D.promos.find(x=>x.id===dl.dataset.pdel)};$("delTitle").textContent="Delete promotion?";$("delText").textContent=`"${deleting.promo.name}" will stop applying to new bookings. Past bookings keep their discount.`;$("dErr").textContent="";$("delDlg").showModal()}
+});
+function openPromo(p){
+  pmEdit=p||null;$("promoTitle").textContent=p?"Edit promotion":"Add a promotion";
+  $("pmName").value=p?p.name:"";$("pmPct").value=p?p.pct:"";$("pmFrom").value=p?p.from:"";$("pmTo").value=p?p.to:"";$("pmOn").checked=p?p.on:true;$("pmErr").textContent="";
+  $("pmPasses").innerHTML=D.services.map(s=>`<label><input type="checkbox" value="${esc(s.id)}"${p&&p.passes.includes(s.id)?" checked":""}>${esc(s.name)}</label>`).join("");
+  $("promoDlg").showModal();if(!p)$("pmName").focus();
+}
+$("addPromo").onclick=()=>openPromo(null);
+$("pmSave").onclick=async()=>{
+  const pm={id:pmEdit?pmEdit.id:"",name:$("pmName").value.trim(),pct:+$("pmPct").value,from:$("pmFrom").value,to:$("pmTo").value,on:$("pmOn").checked,passes:[...$("pmPasses").querySelectorAll("input:checked")].map(i=>i.value)};
+  if(pm.name.length<2)return $("pmErr").textContent="Give the promotion a name.";
+  if(!(pm.pct>=1&&pm.pct<=100))return $("pmErr").textContent="The discount must be between 1% and 100%.";
+  if(!pm.from||!pm.to)return $("pmErr").textContent="Pick the first and last day.";
+  if(pm.to<pm.from)return $("pmErr").textContent="The last day is before the first day.";
+  if(!pm.passes.length)return $("pmErr").textContent="Tick at least one pass.";
+  $("pmSave").disabled=true;$("pmSave").textContent="Saving…";
+  try{await savePromo(pm);$("promoDlg").close();toast(pmEdit?"Promotion saved":"Promotion added")}catch(err){$("pmErr").textContent=err.message}
+  $("pmSave").disabled=false;$("pmSave").textContent="Save";
+};
 function renderServices(){
   $("svcList").innerHTML=D.services.map(s=>`<div class="card svc${s.on?"":" off"}"><h3>${esc(s.name)}</h3><button type="button" class="sw" role="switch" aria-checked="${s.on}" aria-label="Show ${esc(s.name)} on the website" data-tog="${esc(s.id)}"></button><div class="meta">${s.type==="day"?"All day":fmt(s.mins)+" mins"} &nbsp;|&nbsp; <b>${naira(s.price)}</b></div>${s.note?`<div class="nt">${esc(s.note)}</div>`:""}<div class="st">${s.on?"● On the website":"○ Hidden"}</div><div class="acts"><button type="button" data-edit="${esc(s.id)}">✎ Edit</button><button type="button" data-del="${esc(s.id)}">🗑 Delete</button></div></div>`).join("")||`<p class="empty">No services yet. Add one to start taking bookings.</p>`;
 }
@@ -717,6 +787,7 @@ $("sSave").onclick=async()=>{
 };
 $("dGo").onclick=async()=>{
   $("dGo").disabled=true;
+  if(deleting&&deleting.promo){try{const j=await api({op:"deletePromo",id:deleting.promo.id});if(!j.ok)throw new Error(j.error);D.promos=j.promos;renderPromos();$("delDlg").close();toast("Promotion deleted")}catch(err){$("dErr").textContent=err.message||"Could not delete"}$("dGo").disabled=false;return}
   if(deleting&&deleting.kitten){try{await kApi({op:"deleteKitten",id:deleting.kitten.id});$("delDlg").close();toast("Kitten deleted")}catch(err){$("dErr").textContent=err.message||"Could not delete"}$("dGo").disabled=false;return}
   try{const j=await api({op:"deleteService",id:deleting.id});if(!j.ok)throw new Error(j.error);D.services=j.services;renderServices();$("delDlg").close();toast("Service deleted")}catch(err){$("dErr").textContent=err.message||"Could not delete"}
   $("dGo").disabled=false;

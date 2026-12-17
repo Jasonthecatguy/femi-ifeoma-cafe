@@ -101,9 +101,9 @@ h2{font-size:clamp(40px,6vw,84px)}
       <div class="blob"></div>
       <figure class="pol p1" style="margin:0"><span class="tape"></span><a href="/gift-cards/" aria-label="Gift cards"><img src="/img/b_giftcard.webp" alt="Ginger cat in the café carrying a Fémi &amp; Ifẹọma gift card in its mouth"></a><figcaption>gift card ready!</figcaption></figure>
             <img class="pile" src="/img/cats_group.webp" alt="A pile of eight cats of different breeds on a round cat bed">
-      <a class="sticker" href="#offer" aria-label="Cat Shrine: 20% off the Solo pass, 8 to 30 December">
-        <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text font-family="Inter Tight,sans-serif" font-weight="800" font-size="15" letter-spacing="3.2" fill="#3E6C61"><textPath href="#circ">CAT SHRINE ✦ 8 – 30 DEC ✦ SOLO PASS ✦</textPath></text></svg>
-        <b>20%<small>OFF</small></b>
+      <a class="sticker" href="#offer" data-promo-wrap data-promo-aria aria-label="Cat Shrine: 20% off the Solo pass, 8 to 30 December">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text font-family="Inter Tight,sans-serif" font-weight="800" font-size="15" letter-spacing="3.2" fill="#3E6C61"><textPath href="#circ" data-promo="ring">CAT SHRINE ✦ 8 – 30 DEC ✦ SOLO PASS ✦</textPath></text></svg>
+        <b><span data-promo="pct">20%</span><small>OFF</small></b>
       </a>
       <svg class="star" style="left:46%;top:-2%;width:9%;color:var(--or)" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0c2 12 8 18 20 20-12 2-18 8-20 20-2-12-8-18-20-20C12 18 18 12 20 0z" fill="currentColor"/></svg>
       <svg class="star" style="left:0;top:52%;width:6%;color:var(--gr)" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0c2 12 8 18 20 20-12 2-18 8-20 20-2-12-8-18-20-20C12 18 18 12 20 0z" fill="currentColor"/></svg>
@@ -203,7 +203,7 @@ h2{font-size:clamp(40px,6vw,84px)}
 .offer .ph .pol img{aspect-ratio:4/5}
 @media(max-width:860px){.offer .wrap{grid-template-columns:minmax(0,1fr)}.offer .ph{width:min(320px,80%)}}
 </style>
-<section class="offer" id="offer" aria-labelledby="offer-h">
+<section class="offer" id="offer" aria-labelledby="offer-h" data-promo-wrap>
   <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30C120 0 240 0 360 24s240 36 360 12 240-48 360-24 240 36 360 18V60z" fill="#F85E28"/></svg>
   <div class="band">
     <svg class="deco" aria-hidden="true" preserveAspectRatio="none"><defs><symbol id="paw" viewBox="0 0 100 100"><g><path d="M50 50c15 0 30 15 30 30 0 11-9 15-17 13-6-1-8-4-13-4s-7 3-13 4c-8 2-17-2-17-13 0-15 15-30 30-30z"/><ellipse cx="20" cy="38" rx="9" ry="12" transform="rotate(-22 20 38)"/><ellipse cx="38" cy="20" rx="9" ry="12" transform="rotate(-6 38 20)"/><ellipse cx="62" cy="20" rx="9" ry="12" transform="rotate(6 62 20)"/><ellipse cx="80" cy="38" rx="9" ry="12" transform="rotate(22 80 38)"/></g></symbol><pattern id="paws" width="140" height="140" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><use href="#paw" x="10" y="10" width="34" height="34" fill="#FFF0E9" opacity=".14"/><use href="#paw" x="80" y="80" width="26" height="26" fill="#FFF0E9" opacity=".1"/></pattern></defs><rect width="100%" height="100%" fill="url(#paws)"/></svg>
@@ -215,12 +215,12 @@ h2{font-size:clamp(40px,6vw,84px)}
     <svg class="spark s3" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0c2 12 8 18 20 20-12 2-18 8-20 20-2-12-8-18-20-20C12 18 18 12 20 0z" fill="#0C0C0C"/></svg>
     <div class="wrap">
     <div>
-      <div class="big" aria-hidden="true">20<span>%</span></div>
-      <h2 id="offer-h">The Cat Shrine is open</h2>
-      <p>20% off the Solo pass, 8 – 30 December 2026. Open 10am – 8pm. <span class="clock" id="offer-left"></span></p>
+      <div class="big" aria-hidden="true" data-promo="big">20<span>%</span></div>
+      <h2 id="offer-h" data-promo="title">The Cat Shrine is open</h2>
+      <p><span data-promo="line">20% off the Solo pass, 8 – 30 December 2026.</span> Open 10am – 8pm. <span class="clock" id="offer-left" data-promo="left" hidden></span></p>
       <a class="btn bc" href="/book/">Book a visit →</a>
     </div>
-    <div class="ph"><span class="badge2" aria-hidden="true">solo<b>pass!</b></span><span class="pill2" aria-hidden="true">8 – 30 Dec</span><figure class="pol" style="margin:0"><span class="tape"></span><img src="/img/p_eight.webp" alt="Eight cats posing together on cream blocks"><figcaption>the whole gang says hi</figcaption></figure></div>
+    <div class="ph"><span class="badge2" aria-hidden="true" data-promo="badge">20%<b>off!</b></span><span class="pill2" aria-hidden="true" data-promo="dates">8 – 30 Dec</span><figure class="pol" style="margin:0"><span class="tape"></span><img src="/img/p_eight.webp" alt="Eight cats posing together on cream blocks"><figcaption>the whole gang says hi</figcaption></figure></div>
   </div></div>
   <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0V30c120 30 240 30 360 6s240-36 360-12 240 48 360 24 240-36 360-18V0z" fill="#F85E28"/></svg>
 </section>
@@ -429,7 +429,7 @@ h2{font-size:clamp(40px,6vw,84px)}
       <details><summary>How long is a visit?</summary><p>The Solo, Kids and PlayDate passes are 60 minutes each. The Co-work pass is 600 minutes, so you can stay and work for the day.</p></details>
       <details><summary>When are you open?</summary><p>Monday to Saturday 10am – 8pm, and Sunday 12pm – 8pm.</p></details>
       <details><summary>Can I eat and drink there?</summary><p>Yes. There are snacks, coffee and drinks on the menu, from ₦500. Add them in the planner to see your total.</p></details>
-      <details><summary>What is the Cat Shrine offer?</summary><p>20% off the Solo pass from 8 to 30 December 2026. It doesn't apply to the Kids, PlayDate or Co-work passes. The discount is applied automatically when you book a Solo pass for a date in that period.</p></details>
+      <details data-promo-wrap><summary data-promo="faqq">What is the Cat Shrine offer?</summary><p data-promo="faq">20% off the Solo pass from 8 to 30 December 2026. It doesn't apply to the Kids, PlayDate or Co-work passes. The discount is applied automatically when you book a Solo pass for a date in that period.</p></details>
       <details><summary>Where are you?</summary><p>84 Adetola Street, Aguda, Surulere, Lagos.</p></details>
     </div>
   </div>
@@ -474,8 +474,8 @@ const lagos=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Lagos"}
 const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const t12=t=>{const h=+t.slice(0,2);return (h%12||12)+(h<12?"am":"pm")};
-const tk=["Coffee","Cats","Co-work","PlayDates","Kids welcome","Surulere, Lagos","Cat Shrine 20% off"];
-$("tickrow").innerHTML=[...tk,...tk,...tk,...tk].map(t=>`<span>${esc(t)} <i>✦</i></span>`).join("");
+window.onFiPromo=w=>{const tk=["Coffee","Cats","Co-work","PlayDates","Kids welcome","Surulere, Lagos"].concat(w?[`${w.name} ${w.pct}% off`]:[]);
+$("tickrow").innerHTML=[...tk,...tk,...tk,...tk].map(t=>`<span>${esc(t)} <i>✦</i></span>`).join("")};window.onFiPromo(null);
 const PMETA={};P.forEach(p=>PMETA[p.id]=p);
 const drawPasses=()=>{$("plist").innerHTML=P.map(p=>`<article class="pass">${p.lab?`<span class="lab">${esc(p.lab)}</span>`:""}<img src="/img/${p.img}" alt=""><div class="body"><h3>${esc(p.name)}</h3><div class="price">${naira(p.price)} <small>· ${esc(p.dur)}</small></div><p>${esc(p.txt)}</p><a class="btn bo" href="/book/?pass=${encodeURIComponent(p.id)}">Book this pass</a></div></article>`).join("")};
 drawPasses();
@@ -496,9 +496,6 @@ $("days").innerHTML=H.map((h,i)=>`<div class="day${i===idx?" now":""}"><b>${h[0]
 const hr=lagos.getHours()+lagos.getMinutes()/60,open=hr>=H[idx][2]&&hr<20;
 $("sdot").classList.toggle("off",!open);
 $("stext").textContent=open?"Open now · until 8pm":hr<H[idx][2]?`Closed · opens ${H[idx][1].split(" – ")[0]} today`:"Closed · see you tomorrow";
-const end=new Date("2026-12-30T20:00:00+01:00"),left=Math.ceil((end-new Date())/864e5);
-$("offer-left").textContent=left>1?`${left} days left`:left===1?"Last day!":"";
-if(left<=0){$("offer").hidden=true;document.querySelector(".sticker").hidden=true}
 /* live names, prices and on/off from the admin Services page */
 fiServices(list=>{
   if(!list||!list.length)return;
