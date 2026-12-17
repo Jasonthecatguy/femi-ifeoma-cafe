@@ -195,7 +195,7 @@ function calc(){
   const p=P.find(x=>x.id===st.pass)||P[0],lines=[],gross=p.price*st.ppl;let pay=gross;
   lines.push([`${p.name} × ${st.ppl}`,naira(gross),""]);
   if(p.id==="solo")lines.push([`Includes souvenir merch, a coffee and cake${st.ppl>1?" each":""}`,"Included","inc"]);
-  if(inShrine(st.date)&&p.type!=="day"){const d=Math.round(gross*.2);pay-=d;lines.push(["Cat Shrine 20% off","−"+naira(d),"disc"])}
+  if(inShrine(st.date)&&p.id==="solo"){const d=Math.round(gross*.2);pay-=d;lines.push(["Cat Shrine 20% off","−"+naira(d),"disc"])}
   const snacks=[];let sn=0;
   Object.entries(st.cart||{}).forEach(([k,q])=>{const it=[...M.s,...M.d].find(x=>x[0]===k);if(it&&q>0){sn+=it[1]*q;snacks.push([it[0].trim(),q]);lines.push([`${it[0].trim()} × ${q} (pay at café)`,naira(it[1]*q),"sn"])}});
   return {p,lines,pay,snacks,sn};
