@@ -171,8 +171,8 @@
       <div class="blob"></div>
       <figure class="pol p1"><span class="tape"></span><a href="/gift-cards/" aria-label="Gift cards"><img src="/img/b_giftcard.webp" alt="Ginger cat in the café carrying a Fémi &amp; Ifẹọma gift card in its mouth"></a><figcaption>gift card ready!</figcaption></figure>
       <img class="pile" src="/img/cats_group.webp" alt="A pile of eight cats of different breeds on a round cat bed">
-      <a class="sticker" id="sticker" href="/book/" aria-label="Cat Shrine: 20% off every visit, 8 to 30 December">
-        <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text font-family="Inter Tight,sans-serif" font-weight="800" font-size="15" letter-spacing="3.2" fill="#3E6C61"><textPath href="#circ">CAT SHRINE ✦ 8 – 30 DEC ✦ EVERY VISIT ✦</textPath></text></svg>
+      <a class="sticker" id="sticker" href="/book/" aria-label="Cat Shrine: 20% off cat lounge visits, 8 to 30 December">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text font-family="Inter Tight,sans-serif" font-weight="800" font-size="15" letter-spacing="3.2" fill="#3E6C61"><textPath href="#circ">CAT SHRINE ✦ 8 – 30 DEC ✦ CAT LOUNGE ✦</textPath></text></svg>
         <b>20%<small>OFF</small></b>
       </a>
       <svg class="star" style="left:46%;top:-2%;width:9%;color:var(--or)" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0c2 12 8 18 20 20-12 2-18 8-20 20-2-12-8-18-20-20C12 18 18 12 20 0z" fill="currentColor"/></svg>
@@ -181,7 +181,7 @@
   </div>
 </section>
 
-<div class="tickwrap"><a class="ticker" href="/book/" aria-label="Cat Shrine offer: 20% off every visit, 8 to 30 December. Book now."><span class="row" id="tickrow" aria-hidden="true"></span></a></div>
+<div class="tickwrap"><a class="ticker" href="/book/" aria-label="Cat Shrine offer: 20% off cat lounge visits, 8 to 30 December. Book now."><span class="row" id="tickrow" aria-hidden="true"></span></a></div>
 
 <section class="revs" aria-labelledby="rev-h">
   <div class="wrap">
@@ -302,7 +302,7 @@ const PROMO_END="2026-12-30",inShrine=d=>d>="2026-12-08"&&d<=PROMO_END,promoOn=y
 
 /* offer ticker */
 const endDay=new Date("2026-12-30T20:00:00+01:00"),left=Math.ceil((endDay-new Date())/864e5);
-const tk=promoOn?["Cat Shrine: 20% off every visit","8 – 30 Dec",left>1?`${left} days left`:"Last day!","Book now"]:["Coffee","Cats","Co-work","PlayDates","Kids welcome","Surulere, Lagos"];
+const tk=promoOn?["Cat Shrine: 20% off cat lounge visits","8 – 30 Dec",left>1?`${left} days left`:"Last day!","Book now"]:["Coffee","Cats","Co-work","PlayDates","Kids welcome","Surulere, Lagos"];
 $("tickrow").innerHTML=[...tk,...tk,...tk,...tk].map(t=>`<span>${esc(t)} <i>✦</i></span>`).join("");
 if(!promoOn)$("sticker").hidden=true;
 
